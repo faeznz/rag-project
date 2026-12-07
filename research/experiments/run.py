@@ -1,6 +1,5 @@
 """Smoke tanpa kunci atau run Dev setelah review. Semua inferensi lokal."""
 import argparse
-import csv
 import json
 import platform
 import re
@@ -148,6 +147,7 @@ def main():
                     contexts, trace = index.search(question, rank) if index else (q.get("oracle", []) if arm == "C" else [], {})
                     row.update(trace=trace, contexts=contexts, retrieval_seconds=time.perf_counter()-t)
                     prompt = "\n\n".join([f"[{c['id']}] {c['text']}" for c in contexts] + ["Pertanyaan: " + question])
+                    row["prompt"] = prompt
                     result = generate(args.model, SYSTEM, prompt, 200)
                     if (result["prompt_eval_count"] or 0) >= OPTIONS["num_ctx"] - 200:
                         raise ValueError("Prompt mendekati batas; konteks aktual tidak terjamin")

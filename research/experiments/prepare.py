@@ -40,14 +40,15 @@ def extract():
                 # Offset kata dalam blok + ID blok menjaga lokasi asal; urutan PDF
                 # adalah baseline, bukan transkripsi semantik tabel/gambar.
                 buf, refs = [], []
+                first_chunk = len(chunks)
+
                 def flush():
                     if buf:
-                        chunks.append(dict(id=f"{doc_id}:p{n}:c{len(page_chunks)+1}",
+                        chunks.append(dict(id=f"{doc_id}:p{n}:c{len(chunks)-first_chunk+1}",
                                            doc=doc_id, page=n, blocks=list(refs), text="\n".join(buf)))
-                        page_chunks.append(1)
                     buf.clear()
                     refs.clear()
-                page_chunks = []
+
                 for bid, _, text in blocks:
                     words = text.split()
                     for start in range(0, len(words), 150):
@@ -78,7 +79,6 @@ def extract():
                             if values:
                                 chunks.append(dict(id=f"{doc_id}:p{n}:t{ti}r{ri}", doc=doc_id,
                                                    page=n, cells=refs, text="\n".join(values)))
-                                page_chunks.append(1)
                 raw = "\n".join(b[2] for b in blocks)
                 flags = []
                 if len(raw.strip()) < 100:
@@ -87,7 +87,7 @@ def extract():
                     flags.append("rujukan_tabel_gambar")
                 if not raw.strip() or page.get_images():
                     flags.append("periksa_visual")
-                audit.append([doc_id, n, len(raw), len(page_chunks), "|".join(flags)])
+                audit.append([doc_id, n, len(raw), len(chunks)-first_chunk, "|".join(flags)])
     (data / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     write_jsonl(work / "pages.jsonl", pages)
     write_jsonl(work / "chunks.jsonl", chunks)

@@ -24,3 +24,5 @@ rank() {
 embed & a=$!
 rank & b=$!
 wait "$a" && wait "$b"
+cd .models
+shasum -a 256 -c ../experiments/models.sha256
