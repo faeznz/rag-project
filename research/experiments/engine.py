@@ -1,0 +1,92 @@
+"""Utilitas eksperimen lokal, terpisah dari aplikasi."""
+import hashlib
+import json
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = "gemma3:1b"  # Kandidat smoke, belum ditetapkan untuk Test
+OPTIONS = {"seed": 17, "temperature": 0, "num_ctx": 4096}
+CONTEXT_PROMPT = """Write one short English sentence identifying the topic of the target passage
+within the supplied page excerpt. Use only that excerpt. Do not add thresholds, advice,
+or an answer to any question. Return just the sentence."""
+SYSTEM = """Jawab singkat dalam bahasa Indonesia tentang pedoman nodul paru ACR Lung-RADS 2022,
+Fleischner 2017, BTS 2015 beserta koreksinya, dan ESTI 2025. Koreksi premis yang keliru.
+Jika tidak cukup informasi, nyatakan keterbatasannya. Jika ada kutipan sumber, dasarkan
+jawaban pada kutipan dan cantumkan ID sumber di dekat klaim. Jangan mengarang sitasi."""
+
+
+def digest(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+def ollama(endpoint, payload=None):
+    body = None if payload is None else json.dumps(payload).encode()
+    req = urllib.request.Request("http://127.0.0.1:11434/api/" + endpoint, data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as res:
+        return json.load(res)
+
+
+def generate(model, system, prompt, limit):
+    result = ollama("generate", dict(model=model, system=system, prompt=prompt, stream=False,
+                                     options={**OPTIONS, "num_predict": limit}, keep_alive="2m"))
+    if not result.get("response", "").strip():
+        raise ValueError("Respons kosong dari generator")
+    return {k: result.get(k) for k in ("response", "done_reason", "prompt_eval_count",
+                                        "eval_count", "total_duration", "load_duration")}
+
+
+def corpus(smoke=False):
+    items = [json.loads(s) for s in (ROOT / "work/chunks.jsonl").read_text().splitlines()]
+    if smoke:
+        # Sampel mekanis, sebelum pemeringkatan: dua chunk pertama setiap PDF.
+        seen = {}
+        subset = []
+        for item in items:
+            doc = item["doc"]
+            seen[doc] = seen.get(doc, 0) + 1
+            if seen[doc] <= 2:
+                subset.append(item)
+        return subset
+    return items
+
+
+def page_contexts():
+    pages = [json.loads(s) for s in (ROOT / "work/pages.jsonl").read_text().splitlines()]
+    return {(p["doc"], p["page"]): " ".join(" ".join(b[2].split()) for b in p["blocks"])
+            for p in pages}
+
+
+def enriched(item, pages, model, revision):
+    source = item["text"]
+    page = pages[item["doc"], item["page"]]
+    pos = page.find(source.split("\n")[0][:80])
+    # Tetangga lokal di halaman sebagai proksi bagian, bukan seluruh artikel.
+    start = max(0, pos - 850)
+    prompt = (f"Document: {item['doc']}, page {item['page']}\nPage excerpt: {page[start:start+2300]}"
+              f"\nTarget passage:\n{source}\nEnd of passage. In one sentence, what is its topic within this page?")
+    key = digest(json.dumps([revision, OPTIONS, CONTEXT_PROMPT, prompt, 48], sort_keys=True))
+    cache = ROOT / "work/enrichment" / (key + ".json")
+    if not cache.exists():
+        cache.parent.mkdir(exist_ok=True)
+        result = generate(model, CONTEXT_PROMPT, prompt, 48)
+        cache.write_text(json.dumps(dict(id=item["id"], model=model, revision=revision, **result), ensure_ascii=False))
+    return json.loads(cache.read_text())["response"]
+
+
+def model_digest(model):
+    return next(r["digest"] for r in ollama("tags")["models"] if r["name"] == model)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--model", default=MODEL)
+    args = parser.parse_args()
+    pages, rev = page_contexts(), model_digest(args.model)
+    items = corpus(args.smoke)
+    for item in items:
+        enriched(item, pages, args.model, rev)
+    print(f"{len(items)} pengantar tersedia; {args.model} {rev}")

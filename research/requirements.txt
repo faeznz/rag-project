@@ -1,0 +1,7 @@
+# Lingkungan reproduksi smoke (Python 3.12, macOS arm64).
+PyMuPDF==1.25.4
+numpy==2.0.2
+onnxruntime==1.20.0
+tokenizers==0.21.4
+faiss-cpu==1.16.1
+rank-bm25==0.2.2

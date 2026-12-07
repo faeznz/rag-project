@@ -1,0 +1,37 @@
+[
+  {
+    "doc": "ACR22",
+    "file": "knowledge/lungrads2022_acr.pdf",
+    "pages": 2,
+    "bytes": 665034,
+    "sha256": "3eca605a00ab4bf8985ecffd3bd614dcee5980578e309cd5599246394cea61bd"
+  },
+  {
+    "doc": "BTS15",
+    "file": "knowledge/bts2015.pdf",
+    "pages": 64,
+    "bytes": 9374092,
+    "sha256": "93797cd8e56be654a6778d75a4734694198e584c4284bcf1851caeb0e8d52367"
+  },
+  {
+    "doc": "BTS15C",
+    "file": "knowledge/bts2015_koreksi.pdf",
+    "pages": 1,
+    "bytes": 276871,
+    "sha256": "64f2f3ee7c2d4c55d810fbd1f36a9448bd75002cf3e5cb2ffd3886f19a3bfee5"
+  },
+  {
+    "doc": "FLE17",
+    "file": "knowledge/fleischner2017.pdf",
+    "pages": 16,
+    "bytes": 1984583,
+    "sha256": "1071a1b8d3ea1f1303c97a1f0e9e875b1c1ee8178f0ade76cc312c64ebc67db6"
+  },
+  {
+    "doc": "ESTI25",
+    "file": "knowledge/Nodule-management-recommendation-European-Society-of-Thoracic-Imaging-2025.pdf",
+    "pages": 13,
+    "bytes": 3492849,
+    "sha256": "ba63c692ceb0efd54b95fc01cdce0ac68cca6d7c629f8828f8c20e41edb7f993"
+  }
+]
