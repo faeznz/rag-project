@@ -14,6 +14,19 @@ Secara terpisah, [probe B0 pada seluruh korpus](probe_B0.json) berhasil membangu
 
 Percobaan awal prompt pengayaan menghasilkan respons kosong. Setelah instruksi eksplisit diletakkan kembali sesudah kutipan target, 10 pengantar smoke berhasil dibuat. Sebagian pengantar memberi deskripsi dokumen yang terlalu umum; ada yang menyebut angka/tahun walau tidak diminta. Audit kesetiaan pengantar dan truncation pada Dev sebelum menetapkan model pengayaan. Teks pengantar tidak menjadi bukti generator. B0 dan B bisa memberikan jawaban sama pada smoke: dengan sepuluh chunk dan kapasitas calon 20, semua chunk masuk reranker. Ini menguji jalur perangkat lunak, **bukan uji yang bisa mengidentifikasi manfaat pengayaan**.
 
+## Ulangan smoke dengan API
+
+Pada [run API](smoke_api_v2/run.json), `cx/gpt-6-luna` dipakai untuk sepuluh pengantar indeks B dan jawaban A/B0/B; embedding dan reranker tetap lokal. Hash sampel korpus dan soal identik dengan smoke Gemma. Ketiga [respons](smoke_api_v2/responses.jsonl) berstatus `ok`, berakhir `stop`, dan tidak memperlihatkan pengulangan seperti keluaran Gemma. B0 dan B menyertakan sitasi dan menjawab berbeda meskipun prompt akhirnya identik; perbedaan itu tidak dapat diatribusikan pada pengayaan. Validitas sitasi belum dinilai. API melaporkan 289 completion tokens untuk A meski `max_tokens=200` diminta; penerapan batas dan cara server menghitung token perlu diperiksa sebelum eksperimen utama.
+
+Perintah dari root repositori (gunakan direktori keluaran baru untuk setiap run):
+
+```sh
+uv run --no-project --env-file .env research/.venv/bin/python research/experiments/run.py \
+  --smoke --provider api --out research/results/smoke_api_ulangan
+```
+
+Percobaan API pertama (`smoke_api_v1`) berhenti dengan HTTP 403; run lengkap di atas menggunakan header eksplisit untuk klien dan tipe respons JSON.
+
 ## Belum diukur
 
 Belum ada hasil QA Dev terverifikasi, statistik antarpenilai, anotasi per klaim, skor Test, atau kesimpulan efektivitas. Review manusia atas soal, bukti dan keluarga aturan menjadi langkah berikutnya. Anggaran kerja manusia dan kinerja lokal pada beban penuh harus diukur sebelum ukuran Test dikunci.

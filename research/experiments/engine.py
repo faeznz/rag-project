@@ -1,6 +1,8 @@
 """Utilitas eksperimen lokal, terpisah dari aplikasi."""
 import hashlib
 import json
+import os
+import time
 import urllib.request
 from pathlib import Path
 
@@ -28,7 +30,26 @@ def ollama(endpoint, payload=None):
         return json.load(res)
 
 
-def generate(model, system, prompt, limit):
+def generate(model, system, prompt, limit, provider="ollama"):
+    if provider == "api":
+        url = os.environ["BACKUP_CHAT_BASE_URL"].rstrip("/") + "/chat/completions"
+        payload = dict(model=model, temperature=OPTIONS["temperature"], seed=OPTIONS["seed"],
+                       max_tokens=limit, messages=[{"role": "system", "content": system},
+                                                   {"role": "user", "content": prompt}])
+        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
+            "Content-Type": "application/json", "Accept": "application/json", "User-Agent": "research-smoke/1.0",
+            "Authorization": "Bearer " + os.environ["BACKUP_CHAT_API_KEY"]})
+        start = time.monotonic_ns()
+        with urllib.request.urlopen(req, timeout=180) as res:
+            result = json.load(res)
+        choice = (result.get("choices") or [{}])[0]
+        text = (choice.get("message") or {}).get("content")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"Respons API kosong (finish_reason={choice.get('finish_reason')})")
+        usage = result.get("usage") or {}
+        return dict(response=text, done_reason=choice.get("finish_reason"), api_model=result.get("model"),
+                    prompt_eval_count=usage.get("prompt_tokens"), eval_count=usage.get("completion_tokens"),
+                    total_duration=time.monotonic_ns()-start)
     result = ollama("generate", dict(model=model, system=system, prompt=prompt, stream=False,
                                      options={**OPTIONS, "num_predict": limit}, keep_alive="2m"))
     if not result.get("response", "").strip():
@@ -58,7 +79,7 @@ def page_contexts():
             for p in pages}
 
 
-def enriched(item, pages, model, revision):
+def enriched(item, pages, model, revision, provider="ollama"):
     source = item["text"]
     page = pages[item["doc"], item["page"]]
     pos = page.find(source.split("\n")[0][:80])
@@ -70,7 +91,7 @@ def enriched(item, pages, model, revision):
     cache = ROOT / "work/enrichment" / (key + ".json")
     if not cache.exists():
         cache.parent.mkdir(exist_ok=True)
-        result = generate(model, CONTEXT_PROMPT, prompt, 48)
+        result = generate(model, CONTEXT_PROMPT, prompt, 48, provider)
         cache.write_text(json.dumps(dict(id=item["id"], model=model, revision=revision, **result), ensure_ascii=False))
     return json.loads(cache.read_text())["response"]
 

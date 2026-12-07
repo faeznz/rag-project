@@ -1,6 +1,7 @@
-"""Smoke tanpa kunci atau run Dev setelah review. Semua inferensi lokal."""
+"""Smoke tanpa kunci atau run Dev setelah review. Retrieval selalu lokal."""
 import argparse
 import json
+import os
 import platform
 import re
 import resource
@@ -109,15 +110,24 @@ def main():
     choice.add_argument("--smoke", action="store_true")
     choice.add_argument("--dev", type=Path, help="JSON rilis Dev hasil telaah")
     cli.add_argument("--out", type=Path, required=True)
-    cli.add_argument("--model", default=MODEL)
+    cli.add_argument("--model")
+    cli.add_argument("--provider", choices=["ollama", "api"], default="ollama")
     args = cli.parse_args()
+    if args.provider == "api":
+        for key in ("BACKUP_CHAT_BASE_URL", "BACKUP_CHAT_MODEL", "BACKUP_CHAT_API_KEY"):
+            if not os.getenv(key):
+                cli.error(f"{key} belum diatur")
+        args.model = args.model or os.environ["BACKUP_CHAT_MODEL"]
+    else:
+        args.model = args.model or MODEL
     questions = ([{"id": "SMOKE", "pertanyaan": "Pedoman apa yang membahas skrining dengan LDCT?"}]
                  if args.smoke else reviewed_questions(args.dev))
     chunks = corpus(args.smoke)
-    rev = model_digest(args.model)
+    rev = (model_digest(args.model) if args.provider == "ollama" else
+           "api-alias:" + digest(os.environ["BACKUP_CHAT_BASE_URL"] + "|" + args.model))
     pages = page_contexts()
     args.out.mkdir(parents=True, exist_ok=False)
-    meta = dict(mode="smoke" if args.smoke else "Dev", model=args.model, revision=rev, options=OPTIONS,
+    meta = dict(mode="smoke" if args.smoke else "Dev", provider=args.provider, model=args.model, revision=rev, options=OPTIONS,
                 system=SYSTEM, chunks=len(chunks), platform=platform.platform(),
                 corpus_hash=digest(json.dumps(chunks, ensure_ascii=False)),
                 questions_hash=digest(json.dumps(questions, ensure_ascii=False)), index_seconds={})
@@ -133,7 +143,7 @@ def main():
             index = None
             if arm in ("B0", "B"):
                 before = time.perf_counter()
-                texts = bases if arm == "B0" else [enriched(c, pages, args.model, rev) + "\n" + base
+                texts = bases if arm == "B0" else [enriched(c, pages, args.model, rev, args.provider) + "\n" + base
                                                    for c, base in zip(chunks, bases)]
                 index = Index(chunks, texts, enc)
                 meta["index_seconds"][arm] = time.perf_counter() - before
@@ -148,7 +158,7 @@ def main():
                     row.update(trace=trace, contexts=contexts, retrieval_seconds=time.perf_counter()-t)
                     prompt = "\n\n".join([f"[{c['id']}] {c['text']}" for c in contexts] + ["Pertanyaan: " + question])
                     row["prompt"] = prompt
-                    result = generate(args.model, SYSTEM, prompt, 200)
+                    result = generate(args.model, SYSTEM, prompt, 200, args.provider)
                     if (result["prompt_eval_count"] or 0) >= OPTIONS["num_ctx"] - 200:
                         raise ValueError("Prompt mendekati batas; konteks aktual tidak terjamin")
                     row.update(status="ok", **result)
