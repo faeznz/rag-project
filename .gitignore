@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.env
+artifacts/
+Dataset_Nodul_Paru_v1.1/
