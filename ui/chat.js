@@ -11,6 +11,9 @@ const error = get('error');
 const reset = get('reset');
 const send = get('send');
 const history = [];
+const conversation = document.querySelector('.conversation');
+const prompts = document.querySelector('.prompts');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let toastTimer;
 function notify(text, problem = false) {
   const toast = get('toast');
@@ -30,7 +33,10 @@ function showTheme() {
   theme.setAttribute('aria-pressed', String(dark));
 }
 showTheme();
-theme.addEventListener('click', () => { dark = !dark; showTheme(); });
+theme.addEventListener('click', () => {
+  dark = !dark;
+  showTheme();
+});
 mode.addEventListener('change', () => { get('mode-help').textContent = modeHelp[mode.value]; });
 input.addEventListener('input', () => { input.setCustomValidity(''); });
 
@@ -41,13 +47,30 @@ function node(tag, text, className = '') {
   return element;
 }
 
-function addTurn(question, result) {
-  const turn = node('article', '');
+function reveal(element, block = 'nearest') {
+  if (!get('panel-chat').hidden) {
+    element.scrollIntoView({block, behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+}
+
+function startTurn(question) {
+  const turn = node('article', '', 'turn');
   turn.append(node('h2', 'Pertanyaan'), node('p', question, 'message'));
-  const reply = node('div', '', 'reply');
+  const pending = node('div', '', 'reply pending');
+  pending.setAttribute('aria-hidden', 'true');
+  pending.append(node('span', 'Menelusuri pedoman'), node('span', '', 'typing-dots'));
+  for (let i = 0; i < 3; i++) pending.lastElementChild.append(node('i', ''));
+  turn.append(pending);
+  get('empty').hidden = true;
+  transcript.append(turn);
+  reveal(pending, 'end');
+  return pending;
+}
+
+function appendAnswer(container, result, title, heading = 'h2') {
   const ids = new Map(result.sources.map((source, i) => [source.id, `[${i + 1}]`]));
   const text = result.answer.replace(/\[([a-z0-9_]+-\d{4,})\]/g, (match, id) => ids.get(id) ?? match);
-  reply.append(node('h2', 'Jawaban'), node('p', text, 'message'));
+  container.append(node(heading, title), node('p', text, 'message'));
   if (result.sources.length) {
     const list = node('ol', '');
     for (const source of result.sources) {
@@ -55,12 +78,19 @@ function addTurn(question, result) {
         `${source.file}, baris ${source.start}–${source.end}`].filter(Boolean).join(' · ');
       list.append(node('li', location));
     }
-    reply.append(node('h2', 'Sumber'), list);
+    container.append(node(heading, 'Sumber'), list);
   }
-  turn.append(reply);
-  transcript.append(turn);
-  get('empty').hidden = true;
-  turn.scrollIntoView({block: 'nearest'});
+}
+
+function finishTurn(pending, result) {
+  const conversationBounds = conversation.getBoundingClientRect();
+  const bounds = pending.getBoundingClientRect();
+  const follow = bounds.bottom > Math.max(0, conversationBounds.top)
+    && bounds.top < Math.min(innerHeight, conversationBounds.bottom);
+  const reply = node('div', '', 'reply reply-arrival');
+  appendAnswer(reply, result, 'Jawaban');
+  pending.replaceWith(reply);
+  if (follow) reveal(reply.firstElementChild, 'nearest');
 }
 
 reset.addEventListener('click', () => {
@@ -74,6 +104,7 @@ reset.addEventListener('click', () => {
   notify('Percakapan dihapus.');
   reset.disabled = true;
   input.focus();
+  refreshSuggestions();
 });
 
 form.addEventListener('submit', async event => {
@@ -87,9 +118,11 @@ form.addEventListener('submit', async event => {
   }
   const selected = mode.value;
   error.hidden = true;
-  status.textContent = 'Mencari bukti dalam pedoman dan menyusun jawaban…';
+  status.textContent = 'Menelusuri pedoman.';
   send.disabled = reset.disabled = mode.disabled = true;
   input.readOnly = true;
+  input.value = '';
+  const pending = startTurn(question);
   try {
     const response = await fetch('/api/chat', {
       method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
@@ -98,19 +131,19 @@ form.addEventListener('submit', async event => {
     if (response.status === 401) throw new Error('Akses ditolak. Muat ulang halaman dan masuk kembali.');
     const data = await response.json();
     if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Pertanyaan tidak dapat diproses.');
-    addTurn(question, data);
+    finishTurn(pending, data);
     history.push(question);
     if (history.length > 6) history.shift();
-    input.value = '';
-    status.textContent = 'Jawaban tersedia di bagian percakapan.';
-    notify('Jawaban tersedia.');
+    status.textContent = '';
   } catch (failure) {
+    pending.parentElement.remove();
+    get('empty').hidden = transcript.childElementCount > 0;
+    input.value = question;
     status.textContent = '';
     const message = failure instanceof TypeError || failure instanceof SyntaxError
       ? 'Server tidak dapat dihubungi. Periksa koneksi lalu coba lagi.' : failure.message;
     error.textContent = `Gagal menjawab. ${message} Pertanyaan tetap ada di kolom.`;
     error.hidden = false;
-    notify('Gagal menjawab. Detail tersedia di bawah kolom pertanyaan.', true);
   } finally {
     send.disabled = mode.disabled = false;
     input.readOnly = false;
@@ -290,13 +323,16 @@ function selectTab(selected) {
   }
   const view = selected.id.slice(4);
   get('room-name').textContent = view === 'chat' ? 'Asisten pedoman' : selected.textContent;
-  if (view !== 'chat') inspect(view);
+  if (view === 'qa') {
+    if (!qaLoaded && !qaRequest) loadQa();
+  } else if (view !== 'chat') inspect(view);
 }
 
 for (const [i, tab] of tabs.entries()) {
   tab.addEventListener('click', () => selectTab(tab));
   tab.addEventListener('keydown', event => {
     const next = {ArrowLeft: (i - 1 + tabs.length) % tabs.length, ArrowRight: (i + 1) % tabs.length,
+      ArrowUp: (i - 1 + tabs.length) % tabs.length, ArrowDown: (i + 1) % tabs.length,
       Home: 0, End: tabs.length - 1}[event.key];
     if (next === undefined) return;
     event.preventDefault();
@@ -305,6 +341,181 @@ for (const [i, tab] of tabs.entries()) {
   });
 }
 filter.addEventListener('change', () => { pages.sources = 1; inspect('sources'); });
+
+const qaSummary = get('qa-summary');
+const qaList = get('qa-list');
+const qaStatusNames = {answer: 'Menjawab', abstain: 'Tidak menjawab', correct_premise: 'Mengoreksi premis', clarify: 'Meminta klarifikasi'};
+const qaReviews = new Map();
+const qaTests = new Map();
+let qaRequest;
+let qaLoaded = false;
+let qaPage = 1;
+let qaFilters = {split: 'all', language: 'id', q: ''};
+
+async function qaJson(url, options) {
+  const response = await fetch(url, options);
+  if (response.status === 401) throw new Error('Masuk kembali untuk membuka Uji QA.');
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Permintaan QA gagal.');
+  return data;
+}
+
+function qaReviewControls(review) {
+  const panel = node('section', '', 'qa-review');
+  panel.append(node('h4', 'Penilaian manual'));
+  const facts = review.reference.key_facts;
+  if (facts.length) {
+    const checklist = node('fieldset', '', 'qa-checklist');
+    const tally = node('p', '', 'muted');
+    tally.setAttribute('role', 'status');
+    const updateTally = () => { tally.textContent = `${review.checked.size}/${facts.length} fakta ditandai.`; };
+    checklist.append(node('legend', 'Fakta acuan (Inggris)'));
+    facts.forEach((fact, i) => {
+      const label = node('label', '');
+      const box = node('input', '');
+      box.type = 'checkbox';
+      box.checked = review.checked.has(i);
+      box.addEventListener('change', () => {
+        if (box.checked) review.checked.add(i);
+        else review.checked.delete(i);
+        updateTally();
+      });
+      label.append(box, node('span', fact));
+      checklist.append(label);
+    });
+    updateTally();
+    panel.append(checklist, tally);
+  } else {
+    panel.append(node('p', 'Soal ini tidak memiliki daftar fakta acuan. Bandingkan perilaku dengan jawaban acuan.', 'muted'));
+  }
+  const grade = node('label', 'Penilaian keseluruhan', 'qa-grade');
+  const select = node('select', '');
+  for (const choice of ['', 'Sesuai', 'Sebagian sesuai', 'Tidak sesuai']) {
+    select.add(new Option(choice || 'Belum dinilai', choice));
+  }
+  select.value = review.grade;
+  select.addEventListener('change', () => { review.grade = select.value; });
+  grade.append(select);
+  panel.append(node('p', facts.length
+    ? 'Centang fakta acuan yang disebut dengan benar. Periksa juga apakah sitasi mendukung klaimnya.'
+    : 'Nilai apakah model menahan diri atau meminta klarifikasi sesuai acuan.', 'muted'), grade);
+  return panel;
+}
+
+function renderQaResult(host, review) {
+  const {result, reference} = review;
+  const matches = result.status === reference.status;
+  const badge = node('p', matches ? 'Status sesuai' : 'Status tidak sesuai', 'qa-verdict');
+  badge.dataset.match = String(matches);
+  const comparison = node('div', '', 'qa-comparison');
+  const model = node('section', '');
+  appendAnswer(model, result, 'Hasil model', 'h4');
+  model.children[0].after(node('p', `Status: ${qaStatusNames[result.status] ?? result.status}`, 'muted'));
+  const expected = node('section', '');
+  expected.append(node('h4', 'Jawaban acuan (Inggris)'),
+    node('p', `Status yang diharapkan: ${qaStatusNames[reference.status] ?? reference.status}`, 'muted'),
+    node('p', reference.answer || 'Tidak ada jawaban acuan.', 'message'));
+  if (reference.evidence.length) {
+    const evidence = node('ul', '');
+    for (const source of reference.evidence) {
+      const location = [source.doc, source.page ? `hlm. ${source.page}` : '', source.locator].filter(Boolean).join(' · ');
+      const item = node('li', location);
+      if (source.quote) item.append(node('blockquote', source.quote, 'message'));
+      evidence.append(item);
+    }
+    expected.append(node('h4', 'Bukti acuan'), evidence);
+  }
+  comparison.append(model, expected);
+  host.replaceChildren(badge, comparison, qaReviewControls(review));
+}
+
+function qaRow(row, language) {
+  const item = node('li', '', 'qa-card');
+  const header = node('div', '', 'qa-row-heading');
+  const info = node('div', '');
+  info.append(node('p', `${row.id} · ${row.split} · ${row.type}`, 'muted'), node('h3', row.question));
+  const test = node('button', 'Tes');
+  test.type = 'button';
+  test.setAttribute('aria-label', `Tes ${row.id}`);
+  const status = node('p', '', 'muted qa-status');
+  status.setAttribute('role', 'status');
+  const result = node('div', '');
+  const key = `${row.id}:${language}`;
+  const saved = qaReviews.get(key);
+  if (saved) renderQaResult(result, saved);
+  async function showTest(task) {
+    test.disabled = true;
+    status.textContent = 'Menjalankan tes…';
+    try {
+      renderQaResult(result, await task);
+      status.textContent = 'Tes selesai.';
+    } catch (failure) {
+      status.textContent = `Tes gagal. ${failure.message}`;
+    } finally {
+      test.disabled = false;
+    }
+  }
+  const pending = qaTests.get(key);
+  if (pending) showTest(pending);
+  test.addEventListener('click', () => {
+    if (qaTests.has(key)) return;
+    const task = qaJson(`/api/qa/${encodeURIComponent(row.id)}/test`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({language}),
+    }).then(data => {
+      const review = {...data, checked: new Set(), grade: ''};
+      qaReviews.set(key, review);
+      return review;
+    }).finally(() => qaTests.delete(key));
+    qaTests.set(key, task);
+    showTest(task);
+  });
+  header.append(info, test);
+  item.append(header, status, result);
+  return item;
+}
+
+async function loadQa() {
+  qaRequest?.abort();
+  const request = new AbortController();
+  qaRequest = request;
+  const filters = qaFilters;
+  qaSummary.textContent = 'Memuat soal QA…';
+  qaList.replaceChildren();
+  get('qa-pages').hidden = true;
+  try {
+    const data = await qaJson(`/api/qa?${new URLSearchParams({page: qaPage, ...filters})}`, {signal: request.signal});
+    if (request.signal.aborted) return;
+    const lastPage = Math.ceil(data.total / data.page_size);
+    qaSummary.textContent = data.total ? `${data.total} soal ditemukan.` : 'Tidak ada soal yang cocok.';
+    qaList.replaceChildren(...data.rows.map(row => qaRow(row, filters.language)));
+    get('qa-page').textContent = `Halaman ${qaPage} dari ${lastPage}`;
+    get('qa-prev').disabled = qaPage <= 1;
+    get('qa-next').disabled = qaPage >= lastPage;
+    get('qa-pages').hidden = lastPage < 2;
+    qaLoaded = true;
+  } catch (failure) {
+    if (!request.signal.aborted) {
+      qaLoaded = false;
+      qaSummary.textContent = failure.message;
+    }
+  } finally {
+    if (qaRequest === request) qaRequest = undefined;
+  }
+}
+
+get('qa-filters').addEventListener('submit', event => {
+  event.preventDefault();
+  qaFilters = {split: get('qa-split').value, language: get('qa-language').value, q: get('qa-query').value};
+  qaPage = 1;
+  loadQa();
+});
+for (const [id, delta] of [['qa-prev', -1], ['qa-next', 1]]) {
+  get(id).addEventListener('click', () => {
+    qaPage += delta;
+    qaSummary.focus();
+    loadQa();
+  });
+}
 
 const deskRefresh = get('desk-refresh');
 const deskStatus = get('desk-status');
@@ -344,12 +555,33 @@ get('desk-sources').addEventListener('click', () => {
 });
 refreshDesk();
 
-document.querySelector('.prompts').addEventListener('click', event => {
+let loadingSuggestions = false;
+async function refreshSuggestions() {
+  if (loadingSuggestions) return;
+  loadingSuggestions = true;
+  try {
+    const response = await fetch('/api/suggestions');
+    if (!response.ok) return;
+    const {questions} = await response.json();
+    const buttons = [...prompts.querySelectorAll('button')];
+    if (!Array.isArray(questions) || questions.length !== buttons.length
+        || !questions.every(question => typeof question === 'string' && question.trim())) return;
+    if (prompts.contains(document.activeElement)) return;
+    buttons.forEach((button, i) => { button.textContent = questions[i]; });
+  } catch {
+    // Contoh bawaan tetap bisa dipilih jika jaringan atau server bermasalah.
+  } finally {
+    loadingSuggestions = false;
+  }
+}
+
+prompts.addEventListener('click', event => {
   if (!event.target.matches('button') || input.readOnly) return;
   input.value = event.target.textContent;
   input.setCustomValidity('');
   input.focus();
 });
+refreshSuggestions();
 
 get('compose').addEventListener('click', () => {
   selectTab(get('tab-chat'));

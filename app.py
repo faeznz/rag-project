@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import os
 import secrets
@@ -7,6 +8,9 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from itertools import count
 from pathlib import Path
+from random import sample
+from threading import Lock
+from time import monotonic
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
@@ -15,11 +19,66 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field, StringConstraints
 
 import rag
-from corpus import DOCUMENTS
+from corpus import CORPUS, DOCUMENTS
 from rag import ModelError, Retriever, answer, build, embedding_model
 
 log = logging.getLogger('uvicorn.error')
 INDEX_POLL_SECONDS = 2
+QA_FILE = CORPUS.parent / '3_QA/rilis/qa_full_150_release.jsonl'
+SUGGESTION_EXAMPLES = (
+    'Apa itu Lung-RADS?',
+    'Kapan pedoman Fleischner digunakan?',
+)
+FALLBACK_SUGGESTIONS = SUGGESTION_EXAMPLES + (
+    'Apa tujuan kategori Lung-RADS dalam skrining kanker paru?',
+    'Apa perbedaan cakupan Lung-RADS dan pedoman Fleischner?',
+    'Jenis nodul apa yang dibahas dalam pedoman Fleischner?',
+    'Bagaimana pedoman Fleischner membedakan nodul solid dan subsolid?',
+)
+
+
+class Suggestions:
+    def __init__(self):
+        self.questions = FALLBACK_SUGGESTIONS
+        self.refresh_after = 0.0
+        self.lock = Lock()
+
+    def choose(self):
+        if monotonic() >= self.refresh_after and self.lock.acquire(blocking=False):
+            try:
+                if monotonic() >= self.refresh_after:
+                    try:
+                        self.questions = self.generate()
+                    except ModelError as exc:
+                        self.refresh_after = monotonic() + max(60, getattr(exc, 'retry_in', 0))
+                    else:
+                        self.refresh_after = monotonic() + 3600
+            finally:
+                self.lock.release()
+        return sample(self.questions, 2)
+
+    @staticmethod
+    def generate():
+        result = rag.chat(
+            'Buat 8 pertanyaan pembuka pendek, beragam dan alami dalam bahasa Indonesia untuk '
+            'menelusuri ACR Lung-RADS v2022 atau Fleischner Society 2017. Gunakan contoh sebagai '
+            'inspirasi tanpa menyalinnya dan seimbangkan kedua topik. Jangan memberi jawaban, saran '
+            'klinis, atau memakai kasus pasien. Maksimum 140 karakter per pertanyaan. '
+            'Kembalikan hanya objek JSON dengan kunci questions berisi array string.',
+            {'examples': SUGGESTION_EXAMPLES}, structured=True, max_tokens=700,
+        )
+        entries = result.get('questions') if isinstance(result, dict) else None
+        if not isinstance(entries, list):
+            raise ModelError('Format saran pertanyaan tidak valid.')
+        unique = {}
+        for item in entries[:16]:
+            if isinstance(item, str):
+                text = ' '.join(item.split())
+                if 8 <= len(text) <= 140 and text.endswith('?'):
+                    unique.setdefault(text.casefold(), text)
+        if len(unique) < 4:
+            raise ModelError('Saran pertanyaan valid terlalu sedikit.')
+        return tuple(unique.values())
 
 
 def load_or_build(variant, model, progress, activity):
@@ -75,6 +134,7 @@ async def watch_index(app, variant, stop):
 async def lifespan(app):
     strategy = os.getenv('RAG_STRATEGY', 'contextual')
     app.state.strategy = strategy
+    app.state.suggestions = Suggestions()
     app.state.index_events = deque(maxlen=60)
     app.state.index_event_sequence = count(1)
     app.state.index_progress = None
@@ -112,6 +172,10 @@ class ChatRequest(BaseModel):
     question: Question
     mode: Literal['mandiri', 'lanjutan'] = 'mandiri'
     history: list[Question] = Field(default_factory=list, max_length=6)
+
+
+class QATestRequest(BaseModel):
+    language: Literal['id', 'en']
 
 
 @app.get('/', dependencies=[Depends(authenticate)], response_class=FileResponse)
@@ -179,9 +243,13 @@ def inspect(view: Literal['embedding', 'sources', 'config'], response: Response,
     return {'documents': docs, 'rows': rows, 'total': total, 'page_size': PAGE_SIZE}
 
 
-@app.post('/api/chat', dependencies=[Depends(authenticate)])
-def ask(payload: ChatRequest, response: Response):
+@app.get('/api/suggestions', dependencies=[Depends(authenticate)])
+def suggestions(response: Response):
     response.headers['Cache-Control'] = 'no-store'
+    return {'questions': app.state.suggestions.choose()}
+
+
+def run_answer(question, history=()):
     strategy = app.state.strategy
     if strategy not in {'dense', 'hybrid', 'rerank', 'contextual'}:
         raise HTTPException(503, 'RAG_STRATEGY tidak valid.')
@@ -190,6 +258,50 @@ def ask(payload: ChatRequest, response: Response):
         headers = {'Retry-After': str(max(1, int(INDEX_POLL_SECONDS)))} if state in {'starting', 'building'} else None
         raise HTTPException(503, detail, headers=headers)
     try:
-        return answer(search, payload.question, strategy, payload.history if payload.mode == 'lanjutan' else ())
+        return answer(search, question, strategy, history)
     except ModelError as exc:
         raise HTTPException(502, str(exc)) from None
+
+
+@app.post('/api/chat', dependencies=[Depends(authenticate)])
+def ask(payload: ChatRequest, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return run_answer(payload.question, payload.history if payload.mode == 'lanjutan' else ())
+
+
+def qa_cases():
+    try:
+        with QA_FILE.open(encoding='utf-8-sig') as file:
+            return [json.loads(line) for line in file if line.strip()]
+    except (OSError, ValueError):
+        raise HTTPException(503, 'Dataset QA rilis tidak bisa dibaca di server.') from None
+
+
+@app.get('/api/qa', dependencies=[Depends(authenticate)])
+def list_qa(response: Response, page: PageNumber = 1, split: Literal['all', 'dev', 'test'] = 'all',
+            language: Literal['id', 'en'] = 'id', q: Annotated[str, Query(max_length=200)] = ''):
+    response.headers['Cache-Control'] = 'no-store'
+    needle = q.strip().casefold()
+    matches = []
+    for case in qa_cases():
+        text = case['question'][language]
+        if split != 'all' and case['split'] != split:
+            continue
+        if needle not in case['qa_id'].casefold() and needle not in text.casefold():
+            continue
+        matches.append({'id': case['qa_id'], 'split': case['split'], 'type': case['question_type'],
+                        'question': text})
+    rows, total = page_rows(matches, page)
+    return {'rows': rows, 'total': total, 'page_size': PAGE_SIZE}
+
+
+@app.post('/api/qa/{qa_id}/test', dependencies=[Depends(authenticate)])
+def test_qa(qa_id: str, payload: QATestRequest, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    case = next((row for row in qa_cases() if row['qa_id'] == qa_id), None)
+    if case is None:
+        raise HTTPException(404, 'Soal QA tidak ditemukan.')
+    result = run_answer(case['question'][payload.language])
+    return {'result': result, 'reference': {'answer': case['gold']['answer'],
+            'key_facts': case['gold']['key_facts'], 'status': case['expected_behavior'],
+            'evidence': case['evidence']}}

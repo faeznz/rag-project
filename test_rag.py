@@ -95,6 +95,96 @@ class PipelineTest(unittest.TestCase):
         self.assertIsNone(locate('bts2015', 'BTS FIGURE 1')['page'])
         self.assertEqual({c['page'] for c in chunks if c['doc'] == 'bts2015_koreksi'}, {1})
 
+    def test_suggestions_use_chat_model_and_sample_from_cached_questions(self):
+        questions = [
+            'Apa tujuan Lung-RADS?', 'Bagaimana kategori Lung-RADS disusun?',
+            'Apa cakupan pedoman Fleischner?', 'Apa yang dibahas Fleischner tentang nodul subsolid?',
+        ]
+        content = json.dumps({'questions': [*questions, questions[0].upper(), None, 'Bukan pertanyaan']})
+        response = {'choices': [{'message': {'content': content}}]}
+        env = {'RAG_USER': 'test', 'RAG_PASSWORD': 'test-password', 'RAG_STRATEGY': 'disabled'}
+        with (patch.dict(os.environ, env), patch.object(rag, 'api', return_value=response) as api,
+              patch.object(app, 'sample', side_effect=[questions[:2], questions[2:]]) as choose,
+              TestClient(app.app) as client):
+            self.assertEqual(client.get('/api/suggestions').status_code, 401)
+            for expected in (questions[:2], questions[2:]):
+                result = client.get('/api/suggestions', auth=('test', 'test-password'))
+                self.assertEqual(result.json(), {'questions': expected})
+                self.assertEqual(result.headers['Cache-Control'], 'no-store')
+            api.assert_called_once()
+            self.assertEqual(api.call_args.args, ('chat/completions', rag.CHAT))
+            self.assertEqual(json.loads(api.call_args.kwargs['messages'][1]['content'])['examples'],
+                             list(app.SUGGESTION_EXAMPLES))
+            self.assertEqual([call.args for call in choose.call_args_list], [(tuple(questions), 2)] * 2)
+
+    def test_suggestions_fall_back_and_back_off_on_invalid_model_response(self):
+        suggestions = app.Suggestions()
+        with (patch.object(rag, 'chat', return_value={'questions': ['Terlalu sedikit?']}) as chat,
+              patch.object(app, 'monotonic', return_value=100)):
+            for _ in range(2):
+                selected = suggestions.choose()
+                self.assertEqual(len(set(selected)), 2)
+                self.assertTrue(set(selected).issubset(app.FALLBACK_SUGGESTIONS))
+            chat.assert_called_once()
+
+    def test_lung_rads_category_overview_supplies_whole_table_to_chat(self):
+        chunks, _ = chunk_corpus()
+        retriever = rag.Retriever.__new__(rag.Retriever)
+        retriever.chunks = chunks
+        table = [chunk for chunk in chunks if chunk['doc'] == 'lungrads2022_acr' and chunk['page'] == 1]
+        by_section = {chunk['section'].split(':', 1)[0]: chunk['id'] for chunk in table}
+        cited = [by_section[section] for section in ('Lung-RADS 2', 'Lung-RADS 3', 'Lung-RADS 4A', 'Lung-RADS 4B')]
+        reply = {'status': 'answer', 'answer': 'Ringkasan ' + ' '.join(f'[{cid}]' for cid in cited),
+                 'sources': cited}
+        question = 'Bagaimana Lung-RADS v2022 menggambarkan kategori temuan nodul?'
+        with (patch.object(retriever, 'search') as search,
+              patch.object(rag, 'chat', return_value=reply) as chat):
+            result = rag.answer(retriever, question, 'hybrid')
+            search.assert_not_called()
+            expected = [chunk['id'] for chunk in table]
+            self.assertGreater(len(expected), 5)
+            self.assertEqual([chunk['id'] for chunk in chat.call_args.args[1]['excerpts']], expected)
+            self.assertEqual(result['retrieved'], expected)
+            self.assertEqual([chunk['id'] for chunk in result['sources']], cited)
+        for targeted in (
+            'Apa kriteria kategori 2 pada Lung-RADS v2022?',
+            'Apa beda kategori 4A dan 4B pada Lung-RADS?',
+            'Apa saja kategori Lung-RADS v1.1?',
+            'Apa bedanya kategori Lung-RADS v2022 dan Fleischner?',
+        ):
+            with self.subTest(targeted=targeted):
+                self.assertEqual(rag.lung_rads_overview(targeted, chunks), [])
+
+    def test_qa_release_filters_and_tests_only_the_selected_question(self):
+        env = {'RAG_USER': 'test', 'RAG_PASSWORD': 'test-password', 'RAG_STRATEGY': 'disabled'}
+        auth = ('test', 'test-password')
+        model = {'status': 'answer', 'answer': 'Jawaban simulasi', 'sources': [], 'retrieved': []}
+        with (patch.dict(os.environ, env), patch.object(app, 'run_answer', return_value=model) as run,
+              TestClient(app.app) as client):
+            self.assertEqual(client.get('/api/qa').status_code, 401)
+            self.assertEqual(client.post('/api/qa/QA-A-001/test', json={'language': 'en'}).status_code, 401)
+            cases = client.get('/api/qa', auth=auth).json()
+            self.assertEqual(cases['total'], 150)
+            self.assertEqual(len(cases['rows']), cases['page_size'])
+            self.assertEqual(client.get('/api/qa?split=dev', auth=auth).json()['total'], 30)
+            filtered = client.get('/api/qa?split=test&q=qa-a-001&language=en', auth=auth).json()
+            row, = filtered['rows']
+            self.assertEqual(row['id'], 'QA-A-001')
+            self.assertIn('nodule growth', row['question'])
+            self.assertNotIn('gold', row)
+            self.assertEqual(client.post('/api/qa/invalid/test', auth=auth, json={'language': 'en'}).status_code, 404)
+            run.assert_not_called()
+            response = client.post('/api/qa/QA-A-001/test', auth=auth, json={'language': 'en'})
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()['result'], model)
+            self.assertEqual(response.json()['reference']['status'], 'answer')
+            self.assertTrue(response.json()['reference']['evidence'])
+            self.assertEqual(response.json()['reference']['key_facts'],
+                             ['increase in mean diameter > 1.5 mm', 'within a 12-month interval'])
+            run.assert_called_once_with(row['question'])
+            with patch.object(app, 'QA_FILE', app.QA_FILE.with_name('missing.jsonl')):
+                self.assertEqual(client.get('/api/qa', auth=auth).status_code, 503)
+
     def test_private_chat_and_both_modes_with_mock_openrouter(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(rag, 'ARTIFACTS', Path(tmp)), patch.dict(
                 os.environ, {'RAG_USER': 'test', 'RAG_PASSWORD': 'test-password', 'RAG_STRATEGY': 'contextual'}):

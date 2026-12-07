@@ -42,6 +42,8 @@ Atur `RAG_PASSWORD` juga sebelum menjalankan server. Username default `researche
 
 Buka http://127.0.0.1:8000 dan masuk melalui dialog browser. Mode dan tema dapat diubah dari halaman. Riwayat percakapan hanya ada di tab; muat ulang halaman atau klik **Hapus percakapan** untuk mengosongkannya.
 
+Chat menampilkan dua saran pertanyaan acak bertopik Lung-RADS dan Fleischner. Model chat aktif menyusun kumpulan saran yang dipakai bersama hingga satu jam per proses server. Pembuatan kumpulan baru memakai satu panggilan chat jika berhasil; saran bawaan tersedia jika model tidak bisa digunakan. Tidak ada pertanyaan pengguna atau isi korpus yang dikirim untuk membuat saran.
+
 Tab **Embedding** menampilkan cuplikan vektor indeks aktif per chunk dan hingga 60 aktivitas terbaru dari build saat ini, termasuk hasil pengayaan dan cuplikan vektor per batch. Selama build, tab memperbarui log setiap dua detik. Log aktivitas disimpan di memori server. Tab **Sumber** menampilkan potongan teks korpus dengan filter pedoman dan lokasi asal. Tab **Konfigurasi** menampilkan strategi, ID model, dan parameter chunking tanpa kredensial.
 
 Untuk pipeline lengkap, mulai server dengan `RAG_STRATEGY=contextual` (default). Build pertama melakukan hingga satu panggilan pengayaan per chunk yang belum ada di cache, lalu embedding secara batch. Saat embedding berubah, pengayaan yang sudah tersimpan digunakan kembali. Panggilan API menggunakan kredit OpenRouter. `OPENROUTER_ZDR=1` mengharuskan rute ZDR dan menolak pengumpulan data; panggilan akan gagal jika tidak ada rute yang cocok. Gunakan hanya teks yang boleh diproses oleh penyedia.
@@ -49,6 +51,8 @@ Untuk pipeline lengkap, mulai server dengan `RAG_STRATEGY=contextual` (default).
 API privat melalui HTTP Basic: `POST /api/chat` dengan JSON `{"question":"Pertanyaan Anda","mode":"mandiri"}`. Untuk `"mode":"lanjutan"`, kirim `"history"` sebagai daftar hingga enam pertanyaan terdahulu, dari terlama ke terbaru. Mode mandiri mengabaikan riwayat. Respons memuat jawaban, status, ID chunk yang ditemukan dan lokasi sitasi. Kode memvalidasi ID sitasi; dukungan substantif tetap perlu dinilai.
 
 ## Evaluasi penelitian
+
+Tab **Uji QA** membaca `Dataset_Nodul_Paru_v1.1/3_QA/rilis/qa_full_150_release.jsonl`. Pilih bahasa dan split, lalu klik **Tes** pada satu soal untuk menjalankan pipeline aktif dalam mode mandiri. Kecocokan status ditandai otomatis; periksa fakta kunci dan sitasi untuk memberi penilaian manual **Sesuai**, **Sebagian sesuai**, atau **Tidak sesuai**. Penilaian tersimpan selama tab browser tidak dimuat ulang. Label, bukti, dan jawaban acuan tidak menjadi input model saat tes, dan file QA tidak masuk indeks. Setiap klik menjalankan satu tes melalui penyedia yang dikonfigurasi.
 
 Siapkan JSONL soal independen. Tiap baris berisi `id`, `split` (`dev`/`test`), `language` (`id`/`en`), `question`, dan `evidence` (daftar `{doc,start,end,quote}`; kosong jika di luar cakupan). `doc` adalah nama berkas tanpa `.txt`; `start` dan `end` merujuk ke rentang baris kutipan di file korpus. Simpan `gold_key_facts` dan `expected_behavior` untuk penilaian jawaban terpisah. Jangan kirim label tersebut ke chatbot.
 
