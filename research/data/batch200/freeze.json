@@ -1,0 +1,22 @@
+{
+  "frozen_utc": "2026-12-09T04:37:03.252452+00:00",
+  "sha256_soal": "edb3ea52816e444153a99d5ce1e391c53cbee88050851eae78b11762ab5967ef",
+  "sha256_rumusan": "230af364b6805550450f570e9e3fd93036e7e2d28997b60e2f00adfe7d91681d",
+  "jumlah": 200,
+  "arms": [
+    "A",
+    "B0",
+    "B"
+  ],
+  "penugasan": 600,
+  "pembuat": "GPT-6.2 Astra",
+  "jumlah_per_sumber": {
+    "ACR22": 50,
+    "BTS15": 60,
+    "BTS15C+BTS15": 4,
+    "FLE17": 40,
+    "ESTI25": 40,
+    "KORPUS": 6
+  },
+  "keluarga_awal": 42
+}

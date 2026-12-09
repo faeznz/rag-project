@@ -1,5 +1,7 @@
 # RAG Pedoman Nodul Paru
 
+Untuk **penelitian 200 soal** (A/B0/B), lihat [direktori penelitian](research/README.md). Petunjuk di bawah ini untuk aplikasi web dan dataset prototipe.
+
 Prototipe penelitian privat. Input pembangunan indeks hanya lima file `.txt` di `Dataset_Nodul_Paru_v1.1/2_Korpus_Teks/`. QA, chunk dan indeks bawaan tidak dibaca.
 
 ## Jalankan lokal

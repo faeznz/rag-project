@@ -1,0 +1,31 @@
+{
+  "pertanyaan": 200,
+  "penugasan": 600,
+  "status_teknis": {
+    "A": {
+      "ok": 199,
+      "gagal_teknis": 1
+    },
+    "B0": {
+      "ok": 200
+    },
+    "B": {
+      "ok": 200
+    }
+  },
+  "token_dilaporkan": {
+    "A": {
+      "prompt_eval_count": 30601,
+      "eval_count": 77318
+    },
+    "B0": {
+      "prompt_eval_count": 231033,
+      "eval_count": 26520
+    },
+    "B": {
+      "prompt_eval_count": 232389,
+      "eval_count": 27275
+    }
+  },
+  "verifikasi_klinis": "belum_dilakukan"
+}

@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -30,12 +31,22 @@ def ollama(endpoint, payload=None):
         return json.load(res)
 
 
+def messages(system, prompt):
+    return ([] if system is None else [{"role": "system", "content": system}]) + [{"role": "user", "content": prompt}]
+
+
+def direct_question(text):
+    header, sep, question = text.partition(". ")
+    if not sep or not header.startswith("Acuan: ") or not question.strip():
+        raise ValueError("Format pertanyaan beku tidak dikenali")
+    return question
+
+
 def generate(model, system, prompt, limit, provider="ollama"):
     if provider == "api":
         url = os.environ["BACKUP_CHAT_BASE_URL"].rstrip("/") + "/chat/completions"
         payload = dict(model=model, temperature=OPTIONS["temperature"], seed=OPTIONS["seed"],
-                       max_tokens=limit, messages=[{"role": "system", "content": system},
-                                                   {"role": "user", "content": prompt}])
+                       max_tokens=limit, messages=messages(system, prompt))
         req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
             "Content-Type": "application/json", "Accept": "application/json", "User-Agent": "research-smoke/1.0",
             "Authorization": "Bearer " + os.environ["BACKUP_CHAT_API_KEY"]})
@@ -50,8 +61,11 @@ def generate(model, system, prompt, limit, provider="ollama"):
         return dict(response=text, done_reason=choice.get("finish_reason"), api_model=result.get("model"),
                     prompt_eval_count=usage.get("prompt_tokens"), eval_count=usage.get("completion_tokens"),
                     total_duration=time.monotonic_ns()-start)
-    result = ollama("generate", dict(model=model, system=system, prompt=prompt, stream=False,
-                                     options={**OPTIONS, "num_predict": limit}, keep_alive="2m"))
+    payload = dict(model=model, prompt=prompt, stream=False,
+                   options={**OPTIONS, "num_predict": limit}, keep_alive="2m")
+    if system is not None:
+        payload["system"] = system
+    result = ollama("generate", payload)
     if not result.get("response", "").strip():
         raise ValueError("Respons kosong dari generator")
     return {k: result.get(k) for k in ("response", "done_reason", "prompt_eval_count",
@@ -79,7 +93,7 @@ def page_contexts():
             for p in pages}
 
 
-def enriched(item, pages, model, revision, provider="ollama"):
+def enrichment_input(item, pages, revision):
     source = item["text"]
     page = pages[item["doc"], item["page"]]
     pos = page.find(source.split("\n")[0][:80])
@@ -89,9 +103,23 @@ def enriched(item, pages, model, revision, provider="ollama"):
               f"\nTarget passage:\n{source}\nEnd of passage. In one sentence, what is its topic within this page?")
     key = digest(json.dumps([revision, OPTIONS, CONTEXT_PROMPT, prompt, 48], sort_keys=True))
     cache = ROOT / "work/enrichment" / (key + ".json")
+    return prompt, cache
+
+
+def enriched(item, pages, model, revision, provider="ollama"):
+    prompt, cache = enrichment_input(item, pages, revision)
     if not cache.exists():
         cache.parent.mkdir(exist_ok=True)
-        result = generate(model, CONTEXT_PROMPT, prompt, 48, provider)
+        for attempt in range(3):
+            try:
+                result = generate(model, CONTEXT_PROMPT, prompt, 48, provider)
+                break
+            except urllib.error.HTTPError as exc:
+                if attempt == 2 or exc.code not in (429, 502, 503, 504):
+                    raise
+                delay = exc.headers.get("Retry-After", "")
+                time.sleep(int(delay) if delay.isdigit() else 2**(attempt+1))
+        result["attempts_last_execution"] = attempt + 1
         cache.write_text(json.dumps(dict(id=item["id"], model=model, revision=revision, **result), ensure_ascii=False))
     return json.loads(cache.read_text())["response"]
 

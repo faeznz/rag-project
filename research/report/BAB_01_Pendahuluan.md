@@ -14,7 +14,7 @@ Contextual Retrieval berupaya mengatasi hilangnya konteks dengan menambahkan ket
 
 1. Seberapa besar perbedaan proporsi klaim bermasalah dan keberhasilan menjawab antara Contextual RAG dan generator yang sama tanpa dokumen (**B–A**)?
 2. Seberapa besar perbedaan kedua ukuran tersebut ketika hanya pengayaan indeks yang diubah (**B–B0**)?
-3. Pada soal dengan bukti terverifikasi, apa yang terjadi bila bukti itu diberikan langsung (**C**)? Di tahap mana bukti hilang pada pencarian otomatis?
+3. Pada soal berbukti, apakah bukti yang diperlukan tersedia dalam indeks, masuk kandidat awal, dan akhirnya sampai ke prompt pada B0 dan B?
 4. Bagaimana sistem menangani soal tanpa jawaban dalam korpus dan soal yang premisnya bertentangan dengan pedoman?
 
 Tujuan utama adalah mengestimasi arah dan besar dua selisih pertama, bukan membuktikan bahwa pengayaan pasti unggul. Tujuan diagnostik adalah menghubungkan kesalahan jawaban dengan jejak ekstraksi, pencarian, pemeringkatan, dan penggunaan bukti.
