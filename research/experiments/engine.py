@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "gemma3:1b"  # Kandidat smoke, belum ditetapkan untuk Test
 OPTIONS = {"seed": 17, "temperature": 0, "num_ctx": 4096}
+ANSWER_TOKENS = 200
 CONTEXT_PROMPT = """Write one short English sentence identifying the topic of the target passage
 within the supplied page excerpt. Use only that excerpt. Do not add thresholds, advice,
 or an answer to any question. Return just the sentence."""
@@ -17,6 +18,9 @@ SYSTEM = """Jawab singkat dalam bahasa Indonesia tentang pedoman nodul paru ACR 
 Fleischner 2017, BTS 2015 beserta koreksinya, dan ESTI 2025. Koreksi premis yang keliru.
 Jika tidak cukup informasi, nyatakan keterbatasannya. Jika ada kutipan sumber, dasarkan
 jawaban pada kutipan dan cantumkan ID sumber di dekat klaim. Jangan mengarang sitasi."""
+BLIND_SYSTEM = """Jawab singkat dalam bahasa Indonesia. Koreksi premis yang keliru.
+Jika tidak cukup informasi, nyatakan keterbatasannya. Dasarkan jawaban pada kutipan
+yang relevan dan cantumkan ID kutipan di dekat klaim. Jangan mengarang sitasi."""
 
 
 def digest(s):
@@ -40,6 +44,13 @@ def direct_question(text):
     if not sep or not header.startswith("Acuan: ") or not question.strip():
         raise ValueError("Format pertanyaan beku tidak dikenali")
     return question
+
+
+def answer_input(arm, question, contexts, blind=True):
+    if arm == "A":
+        return None, question if blind else direct_question(question)
+    return BLIND_SYSTEM if blind else SYSTEM, "\n\n".join(
+        [f"[{c['id']}] {c['text']}" for c in contexts] + ["Pertanyaan: " + question])
 
 
 def generate(model, system, prompt, limit, provider="ollama"):
@@ -106,9 +117,11 @@ def enrichment_input(item, pages, revision):
     return prompt, cache
 
 
-def enriched(item, pages, model, revision, provider="ollama"):
+def enriched(item, pages, model, revision, provider="ollama", *, cached_only=False):
     prompt, cache = enrichment_input(item, pages, revision)
     if not cache.exists():
+        if cached_only:
+            raise FileNotFoundError(cache)
         cache.parent.mkdir(exist_ok=True)
         for attempt in range(3):
             try:

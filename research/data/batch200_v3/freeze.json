@@ -1,0 +1,13 @@
+{
+  "frozen_utc": "2026-12-09T12:01:40.045834+00:00",
+  "sha256_asal": "edb3ea52816e444153a99d5ce1e391c53cbee88050851eae78b11762ab5967ef",
+  "sha256_soal": "9b8ec94e98fad0076b83a6e8b2ca1d510b1e8faf8de27844af4668ee1495f859",
+  "arms": [
+    "A",
+    "B0",
+    "B"
+  ],
+  "jumlah": 200,
+  "penugasan": 600,
+  "format": "blind_v3"
+}

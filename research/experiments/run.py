@@ -19,8 +19,14 @@ import onnxruntime as ort
 from rank_bm25 import BM25Okapi
 from tokenizers import Tokenizer
 
-from engine import ROOT, MODEL, OPTIONS, SYSTEM, corpus, digest, direct_question, enriched, generate, messages, model_digest, page_contexts
-from freeze200 import ARMS, load_batch, sha
+if __package__:
+    from .engine import (ANSWER_TOKENS, ROOT, MODEL, OPTIONS, SYSTEM, BLIND_SYSTEM, answer_input,
+                         corpus, digest, enriched, generate, messages, model_digest, page_contexts)
+    from .freeze200 import ARMS, load_batch, sha
+else:
+    from engine import (ANSWER_TOKENS, ROOT, MODEL, OPTIONS, SYSTEM, BLIND_SYSTEM, answer_input,
+                        corpus, digest, enriched, generate, messages, model_digest, page_contexts)
+    from freeze200 import ARMS, load_batch, sha
 
 
 class Encoder:
@@ -53,6 +59,14 @@ class Encoder:
 
 def tokenize(text):
     return re.findall(r"\w+|[<>≤≥]", text.casefold())
+
+
+def raw_representation(chunk):
+    return f"{chunk['doc']} p.{chunk['page']}\n{chunk['text']}"
+
+
+def retrieval_models():
+    return Encoder("e5", "model.onnx"), Encoder("rerank", "model_qint8_arm64.onnx")
 
 
 class Index:
@@ -126,6 +140,9 @@ def main():
     else:
         args.model = args.model or MODEL
     questions = load_batch(args.batch200)
+    blind = set(questions[0]) == {'id', 'pertanyaan'}
+    if blind and args.reuse_rag_from:
+        cli.error('Rilis tanpa acuan harus menggunakan jawaban baru')
     chunks = corpus()
     rev = (model_digest(args.model) if args.provider == "ollama" else
            "api-alias:" + digest(os.environ["BACKUP_CHAT_BASE_URL"] + "|" + args.model))
@@ -133,12 +150,12 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     meta = dict(mode="Batch200_draf", provider=args.provider, model=args.model, revision=rev, options=OPTIONS,
                 arms=ARMS, started_utc=datetime.now(timezone.utc).isoformat(), enrich_workers=args.enrich_workers,
-                system=SYSTEM, chunks=len(chunks), platform=platform.platform(),
+                system=BLIND_SYSTEM if blind else SYSTEM, chunks=len(chunks), platform=platform.platform(),
                 corpus_hash=digest(json.dumps(chunks, ensure_ascii=False)),
                 questions_hash=digest(json.dumps(questions, ensure_ascii=False)), index_seconds={})
     jobs = schedule(questions, ARMS)
-    meta["prompt_A"] = "user_only_without_source_prefix"
-    meta.update(batch_sha256=sha(args.batch200), max_tokens_diminta=200,
+    meta["prompt_A"] = "shared_blind_question" if blind else "user_only_without_source_prefix"
+    meta.update(batch_sha256=sha(args.batch200), max_tokens_diminta=ANSWER_TOKENS,
                 verifikasi="ditunda", model_embedding="intfloat/multilingual-e5-small",
                 reranker="cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", rrf_k=60, kandidat=20, top_k=5)
     if args.resume_missing_from:
@@ -155,7 +172,10 @@ def main():
     meta["assignments"] = [(a, q["id"]) for a, q in jobs]
     inherited = []
     if args.reuse_rag_from:
-        from audit200 import audit
+        if __package__:
+            from .audit200 import audit
+        else:
+            from audit200 import audit
         audit([args.reuse_rag_from])
         previous = json.loads((args.reuse_rag_from / "run.json").read_text())
         if any(meta[k] != previous[k] for k in ("batch_sha256", "corpus_hash", "revision", "model", "provider", "system", "options", "max_tokens_diminta")):
@@ -171,9 +191,8 @@ def main():
     save_meta()
     needs_index = {arm for arm, _ in jobs} & {"B0", "B"}
     if needs_index:
-        enc = Encoder("e5", "model.onnx")
-        rank = Encoder("rerank", "model_qint8_arm64.onnx")
-    bases = [f"{c['doc']} p.{c['page']}\n{c['text']}" for c in chunks]
+        enc, rank = retrieval_models()
+    bases = [raw_representation(c) for c in chunks]
     indexes = {}
     for arm in ARMS:
         if arm in needs_index:
@@ -201,15 +220,15 @@ def main():
                 t = time.perf_counter()
                 contexts, trace = index.search(question, rank) if index else ([], {})
                 row.update(trace=trace, contexts=contexts, retrieval_seconds=time.perf_counter()-t)
-                system = None if arm == "A" else SYSTEM
-                prompt = direct_question(question) if arm == "A" else "\n\n".join(
-                    [f"[{c['id']}] {c['text']}" for c in contexts] + ["Pertanyaan: " + question])
-                if arm == "A":
+                system, prompt = answer_input(arm, question, contexts, blind)
+                if blind and index:
+                    row['retrieval_query'] = question
+                if blind or arm == "A":
                     row["messages"] = messages(system, prompt)
                 row["prompt"] = prompt
-                result = generate(args.model, system, prompt, 200, args.provider)
+                result = generate(args.model, system, prompt, ANSWER_TOKENS, args.provider)
                 row.update(result)
-                if (result["prompt_eval_count"] or 0) >= OPTIONS["num_ctx"] - 200:
+                if (result["prompt_eval_count"] or 0) >= OPTIONS["num_ctx"] - ANSWER_TOKENS:
                     raise ValueError("Prompt mendekati batas; konteks aktual tidak terjamin")
                 row.update(status="ok")
             except (ValueError, OSError, RuntimeError) as exc:

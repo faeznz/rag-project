@@ -5,12 +5,17 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from engine import corpus, direct_question
-from freeze200 import ARMS, BASE, load_batch, sha
+from engine import BLIND_SYSTEM, corpus, direct_question, messages
+from freeze200 import ARMS, BASE, BLIND, load_batch, sha
+
+
+def batch_path(run):
+    meta = json.loads((run / 'run.json').read_text())
+    return (BLIND if meta.get('prompt_A') == 'shared_blind_question' else BASE) / 'soal.csv'
 
 
 def audit(runs):
-    path = BASE / "soal.csv"
+    path = batch_path(runs[0])
     qs = {q["id"]: q["pertanyaan"] for q in load_batch(path)}
     chunks = {c["id"]: c["text"] for c in corpus()}
     expected = {(qid, a) for qid in qs for a in ARMS}
@@ -19,6 +24,9 @@ def audit(runs):
     actual, snapshots = set(), []
     for i, run in enumerate(runs):
         meta = json.loads((run / "run.json").read_text())
+        blind = meta.get('prompt_A') == 'shared_blind_question'
+        if blind and (meta.get('reuse_rag_from') or meta['system'] != BLIND_SYSTEM):
+            raise ValueError('Run tanpa acuan menggunakan konfigurasi yang keliru')
         if (meta.get("batch_sha256") != sha(path) or meta.get("arms") != ARMS or
                 (i == len(runs)-1 and not meta.get("finished_utc"))):
             raise ValueError(f"Run belum selesai atau bukan rilis yang dimaksud: {run}")
@@ -45,8 +53,11 @@ def audit(runs):
                     raise ValueError(f"Konteks tidak sesuai: {key}")
                 if any(chunks[c["id"]] != c["text"] for c in ctx):
                     raise ValueError(f"Teks bukan potongan asli: {key}")
-                prompt = direct_question(qs[key[0]]) if direct else "\n\n".join(
+                prompt = qs[key[0]] if blind and arm == 'A' else direct_question(qs[key[0]]) if direct else "\n\n".join(
                     [f"[{c['id']}] {c['text']}" for c in ctx] + ["Pertanyaan: " + qs[key[0]]])
+                if blind and (r.get('messages') != messages(None if arm == 'A' else BLIND_SYSTEM, prompt)
+                              or (arm != 'A' and r.get('retrieval_query') != qs[key[0]])):
+                    raise ValueError(f"Pesan atau kueri tidak sesuai rilis tanpa acuan: {key}")
                 if prompt != r["prompt"] or not r["response"].strip():
                     raise ValueError(f"Prompt atau isi respons tidak sesuai: {key}")
             for k in ("prompt_eval_count", "eval_count"):
@@ -66,17 +77,18 @@ if __name__ == "__main__":
     args = cli.parse_args()
     result = json.dumps(audit(args.runs), indent=2) + "\n"
     if args.csv:
-        if not all(json.loads((p / "run.json").read_text()).get("prompt_A") == "user_only_without_source_prefix" for p in args.runs):
+        blind = batch_path(args.runs[0]).parent == BLIND
+        if not blind and not all(json.loads((p / "run.json").read_text()).get("prompt_A") == "user_only_without_source_prefix" for p in args.runs):
             cli.error("Ekspor ini khusus skenario A langsung")
         rows = {(r["id"], r["arm"]): r for p in args.runs
                 for r in map(json.loads, (p / "responses.jsonl").read_text().splitlines())}
         with args.csv.open("x", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["id", "pertanyaan_A", "pertanyaan_B0_B", "status_generasi", "jawaban_A", "jawaban_B0", "jawaban_B"])
-            for q in load_batch(BASE / "soal.csv"):
+            w.writerow(["id", *(["pertanyaan"] if blind else ["pertanyaan_A", "pertanyaan_B0_B"]), "status_generasi", "jawaban_A", "jawaban_B0", "jawaban_B"])
+            for q in load_batch(batch_path(args.runs[0])):
                 answers = [rows[q["id"], a] for a in ARMS]
                 failed = [r["arm"] for r in answers if r["status"] != "ok"]
-                w.writerow([q["id"], direct_question(q["pertanyaan"]), q["pertanyaan"],
+                w.writerow([q["id"], *([] if blind else [direct_question(q["pertanyaan"])]), q["pertanyaan"],
                             "gagal: " + ",".join(failed) if failed else "lengkap",
                             *[r.get("response", "") for r in answers]])
     if args.out:

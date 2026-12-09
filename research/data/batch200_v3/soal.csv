@@ -1,0 +1,201 @@
+id,pertanyaan
+Q001,Seluruh lapangan paru dapat dinilai pada CT skrining awal dan tidak terlihat nodul. Apa kategori pemeriksaan dan kapan skrining berikutnya?
+Q002,Satu-satunya nodul pada LDCT memiliki kalsifikasi konsentris berbentuk cincin. Apakah ukuran nodul saja seharusnya menentukan tingkat kecurigaannya?
+Q003,Artefak gerak membuat sebagian paru tidak dapat dinilai. Apa kategori dan pemeriksaan lanjutan?
+Q004,Pada CT skrining dijumpai nodul berisi lemak tanpa kelainan lain. Bagaimana membedakan kategorinya dari nodul solid kecil tanpa ciri jinak?
+Q005,"Jika film lama sedang dicari untuk perbandingan, apakah tindakan untuk kategori 0 sama seperti ketika paru tidak dapat dievaluasi secara teknis?"
+Q006,Nodul solid tunggal berdiameter rata-rata 5 mm ditemukan pada skrining pertama. Apa kategori dan interval LDCT yang dianjurkan?
+Q007,Nodul solid 5 mm tidak ada pada LDCT tahun sebelumnya. Mengapa jadwalnya bisa berbeda dari nodul 5 mm pada pemeriksaan awal?
+Q008,Pada skrining pertama ditemukan nodul solid tepat 8 mm tanpa fitur tambahan yang mencurigakan. Di sisi mana dari ambang kategori ia berada?
+Q009,Berapa kategori untuk nodul solid baru 7 mm dan kapan LDCT berikutnya jika tidak ada temuan lain?
+Q010,Bandingkan pilihan evaluasi untuk nodul solid 15 mm saat baseline dengan nodul solid baru 8 mm. Apakah keduanya masuk kategori yang sama?
+Q011,"Pada skrining awal, nodul part-solid berdiameter total 9 mm mempunyai komponen solid 3 mm. Bagaimana menentukan kategori dan interval kontrol?"
+Q012,Nodul part-solid berukuran total 11 mm dengan komponen solid tepat 6 mm ditemukan saat baseline. Pengukuran manakah yang menentukan perpindahan dari kategori 3?
+Q013,"Jika komponen solid baru 4 mm muncul di dalam nodul part-solid yang telah dipantau, bagaimana kategori temuannya?"
+Q014,Pada skrining pertama terlihat satu nodul ground-glass murni berdiameter rata-rata 32 mm. Kapan peserta dipanggil kembali bila tidak ada fitur lain?
+Q015,Nodul nonsolid 31 mm sudah stabil pada pemeriksaan serial. Apakah ukuran tersebut dengan sendirinya membuatnya tetap kategori 3?
+Q016,Lesi 4A bukan di jalan napas mengecil saat LDCT tiga bulan. Apa kategori berikutnya dan interval pemeriksaan menurut skema bertingkat?
+Q017,Nodul kategori 3 tetap stabil pada kontrol enam bulan. Apakah kontrol harus terus dilakukan setiap enam bulan?
+Q018,"Setelah pemeriksaan diagnostik yang sesuai, lesi yang tadinya 4B terbukti jinak. Bagaimana mencatat kategorinya pada skrining?"
+Q019,Seorang pembaca hendak menawarkan PET/CT untuk setiap nodul 4A. Syarat ukuran apa yang membatasi pilihan tersebut?
+Q020,"Untuk kategori 4B, faktor klinis apa selain gambaran CT yang menentukan pilihan di antara pemeriksaan diagnostik dan rujukan?"
+Q021,Bagaimana mengambil sumbu dan menghitung diameter rata-rata bila bidang koronal paling baik menunjukkan ukuran sebenarnya?
+Q022,"Jika perangkat melaporkan volume 113,4 mm³, bagaimana presisi pencatatan volume dibandingkan dengan diameter?"
+Q023,"Diameter rata-rata meningkat tepat 1,5 mm dalam dua belas bulan. Apakah ini memenuhi definisi pertumbuhan berdasarkan diameter?"
+Q024,"Diameter meningkat sedikit hingga melampaui batas ukuran kategori yang lebih tinggi, tetapi tidak mencapai definisi pertumbuhan tahunan. Kriteria mana yang dipakai?"
+Q025,"Nodul solid membesar pada beberapa putaran skrining tanpa pernah bertambah lebih dari 1,5 mm dalam setahun. Apakah PET yang tidak avid cukup untuk mengabaikan pola itu?"
+Q026,Tujuh nodul baru muncul bersama konsolidasi lobar dan radiolog lebih mencurigai infeksi. Apa pilihan kategori sementara dan jendela kontrol?
+Q027,"Setelah LDCT kontrol untuk dugaan inflamasi, bagaimana menetapkan kategori bila sebagian kelainan menghilang tetapi satu nodul tetap mencurigakan?"
+Q028,Apakah pola tree-in-bud tanpa fitur lain selalu harus memicu skrining ulang dalam satu sampai tiga bulan?
+Q029,Sebuah nodul baru memenuhi ukuran 4B dan morfologinya lebih mendukung keganasan daripada infeksi. Apakah kebaruannya mewajibkan penetapan kategori 0 dahulu?
+Q030,Apa perbedaan maksud penetapan kategori 0 untuk dugaan infeksi dan untuk menunggu citra pembanding?
+Q031,Temuan endobronkial tunggal pada bronkus segmental terlihat pada skrining awal dan bukan sekret. Kategori serta interval kontrol apa yang digunakan?
+Q032,"Pada pemeriksaan tiga bulan, nodul jalan napas proksimal masih ada. Apa perubahan kategori dan evaluasi klinis yang umumnya dipertimbangkan?"
+Q033,Bagaimana adanya udara di dalam kelainan jalan napas proksimal memengaruhi penilaian jika tidak ada nodul jaringan lunak di bawahnya?
+Q034,Beberapa opasitas tubular pada cabang subsegmental tidak disertai massa obstruktif. Apakah semuanya harus diklasifikasikan 4A?
+Q035,Bandingkan penilaian awal nodul jalan napas subsegmental dengan nodul jalan napas segmental bila keduanya tidak menunjukkan pertumbuhan yang diketahui.
+Q036,Apakah kista unilokular dengan dinding seragam 1 mm tanpa fitur lain memerlukan kategori nodul skrining?
+Q037,Kista unilokular memiliki bagian dinding nodular setebal 3 mm dan komponen kistik dominan. Bagaimana menggolongkannya saat baseline?
+Q038,Sebuah kista yang sebelumnya unilokular sekarang mempunyai septa internal. Bagaimana perubahan arsitektur ini diperlakukan?
+Q039,Kista multilokular menunjukkan opasitas ground-glass baru di dalamnya pada CT berikutnya. Apakah ini masih dinilai seperti kista multilokular pada baseline?
+Q040,Apa perbedaan cara mengukur lesi kaviter yang didominasi dinding tebal dan kista dengan nodul eksophitik yang mencurigakan?
+Q041,"Satu nodul baru 8 mm menempel pada pleura, padat, licin, dan berbentuk lentiform. Kriteria apa yang memungkinkan kategori jinak meskipun ini nodul baru?"
+Q042,Nodul yang memenuhi ukuran kategori 3 juga memperlihatkan spikulasi dan limfadenopati. Bagaimana dua temuan tambahan itu memengaruhi pengkodean?
+Q043,Kelainan nonnodular yang bermakna secara klinis tetapi tidak berkaitan dengan kanker paru ditemukan pada skrining negatif. Bagaimana mencatatnya tanpa mengubah kategori nodul?
+Q044,Apakah temuan insidental yang sudah diketahui dan sedang dievaluasi selalu memerlukan pengubah S pada setiap skrining?
+Q045,"Jika temuan insidental yang sudah dikenal berubah secara tidak terduga menjadi mencurigakan, apa implikasinya bagi penggunaan kembali pengubah S?"
+Q046,"Dua nodul pada satu pemeriksaan masing-masing memenuhi kategori 2 dan 4A. Apakah harus diterbitkan dua kategori pemeriksaan atau satu, dan atas dasar apa?"
+Q047,CT diperoleh pada 10 Maret tetapi laporan selesai 20 Maret. Tanggal mana yang menjadi acuan untuk menjadwalkan kontrol enam bulan?
+Q048,"Dalam audit program, bagaimana hasil kategori 3 dihitung meskipun deskriptornya adalah probably benign?"
+Q049,Nodul ground-glass tumbuh pelan selama beberapa putaran lalu mulai memperlihatkan komponen solid. Mengapa aturan untuk GGN murni tidak lagi cukup?
+Q050,Pasien sudah didiagnosis kanker paru dan menjalani PET/CT untuk penentuan stadium. Apakah pemeriksaan itu masih dihitung sebagai skrining?
+Q051,Bagaimana membandingkan jalur diagnostik untuk nodul tak disengaja dengan nodul yang ditemukan pada skrining?
+Q052,"Pada pasien kanker paru yang masih layak menjalani terapi radikal, apakah nodul lain yang ditemukan bersamaan otomatis merupakan metastasis?"
+Q053,Apa peran riwayat keganasan sebelumnya dalam keputusan untuk memeriksa sebuah nodul lebih lanjut?
+Q054,"Pada pasien dengan nodul multipel, ukuran nodul mana yang digunakan sebagai dasar awal penilaian risiko?"
+Q055,"Seorang mantan perokok berusia 56 tahun memiliki nodul 10 mm. Model prediksi awal apa yang direkomendasikan, dan versi model yang mana?"
+Q056,Nodul memiliki kalsifikasi sentral yang jelas. Apakah surveilans radiologis rutin dianjurkan untuk temuan ini?
+Q057,"Nodul 8 mm yang homogen, licin, dan triangular berada 5 mm dari fisura. Fitur gabungan apa yang dapat meniadakan kebutuhan kontrol?"
+Q058,"Apakah semua lesi yang menyerupai kelenjar getah bening intrapulmoner harus dilepas, termasuk yang besar pada pasien dengan kanker ekstrapulmoner?"
+Q059,Nodul solid berukuran 90 mm³ tanpa ciri morfologi jinak ditemukan pada pasien tanpa kanker terdahulu. Apa langkah awal dalam jalur berdasarkan volume?
+Q060,"Bila diameter mencapai 8 mm, mengapa penilaian tidak cukup hanya menetapkan jadwal CT berdasarkan ukuran?"
+Q061,Risiko awal keganasan suatu nodul diperkirakan 6%. Bagaimana cara menilai laju pertumbuhannya?
+Q062,"Untuk nodul solid 7 mm yang dipantau, pada waktu apa CT ulang digunakan untuk memperkirakan volume doubling time?"
+Q063,"Pada nodul solid 5,5 mm yang dinilai dengan diameter, kapan CT ulang untuk penilaian VDT bila tidak ada faktor khusus lain?"
+Q064,Volume naik dari 100 ke 118 mm³ dalam satu tahun. Apakah angka itu saja memenuhi definisi pertumbuhan bermakna?
+Q065,Apa tindak lanjut diagnostik yang dapat ditawarkan bila perhitungan VDT suatu nodul solid adalah 320 hari?
+Q066,Nodul solid stabil secara volumetrik setelah satu tahun. Kapan pasien dapat dilepas dari pemantauan?
+Q067,"Jika pertumbuhan nodul solid dipantau hanya dengan diameter dua dimensi, berapa total durasi CT tindak lanjut dibandingkan penggunaan volumetri?"
+Q068,Pasien mempunyai nodul dengan VDT 500 hari. Dua pilihan apa yang patut dibicarakan dan apa peran preferensi pasien?
+Q069,VDT terukur 750 hari pada pasien lanjut usia. Apakah ada satu pilihan wajib antara pulang dari surveilans dan melanjutkan CT?
+Q070,Bagaimana menafsirkan laju pertumbuhan nodul pada pasien yang sedang mendapat terapi untuk kanker primer ekstrapulmoner?
+Q071,Apa rekomendasi tindak lanjut untuk SSN berdiameter maksimum 4 mm pada pemeriksaan awal?
+Q072,"Untuk SSN yang layak dinilai ulang, bagaimana ketebalan irisan dan waktu CT konfirmasi pertama?"
+Q073,SSN 8 mm tidak berubah pada CT tiga bulan. Alat apa yang dipakai untuk memperkirakan kemungkinan keganasan?
+Q074,"Selain ukuran total SSN, karakteristik radiologis apa yang dapat mempertajam perkiraan risiko keganasannya?"
+Q075,Bagaimana jadwal CT dosis rendah untuk SSN persisten dengan perkiraan risiko keganasan di bawah sekitar 10%?
+Q076,Apa pilihan yang perlu didiskusikan bila SSN persisten diperkirakan berisiko ganas di atas sekitar 10%?
+Q077,"Selain diameter, besaran apa yang dapat membantu menilai pertumbuhan SSN?"
+Q078,GGN murni bertambah 3 mm dan pasien memilih observasi. Berapa lama paling lambat CT berikutnya dianjurkan?
+Q079,Bagaimana munculnya komponen solid pada GGN murni menggeser pilihan antara observasi dan pengobatan?
+Q080,"Pada SSN dengan keganasan yang sudah dibuktikan secara patologis, bagaimana menimbang terapi dibandingkan observasi?"
+Q081,"Risiko Brock melebihi 10%, tetapi nodul berada di bawah ambang deteksi PET setempat. Mengapa nilai risiko saja belum cukup untuk menawarkan PET-CT?"
+Q082,Bagaimana mendeskripsikan serapan FDG yang setara dengan blood pool mediastinum dalam skala ordinal?
+Q083,"Apa perbedaan antara serapan FDG intens dan serapan moderat, serta apa yang harus dinyatakan tentang metode analisis dalam laporan PET?"
+Q084,Model mana yang digunakan untuk menghitung ulang risiko keganasan setelah tersedia hasil PET-CT?
+Q085,"Setelah PET-CT dan penilaian ulang, risiko keganasan adalah 35%. Apa pilihan diagnosis atau surveilans yang dapat dibicarakan?"
+Q086,"Bila risiko pasca-PET melebihi 70%, pilihan apa yang diutamakan untuk pasien yang layak operasi?"
+Q087,"Apa peran MRI, SPECT, atau CT kontras dinamis untuk menentukan keganasan bila PET-CT tersedia sebagai alternatif?"
+Q088,Bronchus sign terlihat pada CT suatu nodul. Metode pengambilan sampel apa yang layak dipertimbangkan?
+Q089,Sebutkan teknik pendamping yang dapat meningkatkan hasil diagnostik bronkoskopi untuk nodul paru.
+Q090,"Jika hasil biopsi perkutan diperkirakan tidak mengubah rencana tata laksana, apakah biopsi rutin tetap dianjurkan?"
+Q091,Komplikasi khusus apa yang perlu dipertimbangkan sebelum biopsi jarum transtorasik?
+Q092,"Pada probabilitas keganasan awal yang tinggi, bagaimana menafsirkan biopsi pertama yang negatif dan apakah pengulangan dapat dipertimbangkan?"
+Q093,"Jika reseksi nodul dipilih, mana yang lebih dianjurkan: torakoskopi berbantuan video atau operasi terbuka?"
+Q094,"Pada pasien yang layak operasi, bagaimana hasil frozen section yang mengonfirmasi kanker setelah reseksi baji memengaruhi tindakan definitif pada anestesi yang sama?"
+Q095,Dalam situasi apa segmentektomi anatomis dipertimbangkan untuk mempertahankan jaringan paru yang masih berfungsi?
+Q096,"Pasien tidak layak operasi, probabilitas keganasan tinggi, dan biopsi tidak diagnostik. Opsi terapi lokal apa yang dapat dipertimbangkan bila secara teknis sesuai?"
+Q097,Apa alternatif radioterapi bila pasien berprobabilitas tinggi tidak layak operasi maupun SABR atau ablasi frekuensi radio?
+Q098,Apakah antibiotik dianjurkan hanya untuk menguji apakah nodul paru indeterminate akan menghilang?
+Q099,Apakah kortikosteroid inhalasi dianjurkan untuk nodul paru indeterminate?
+Q100,Apa kedudukan biomarker dalam penilaian klinis rutin nodul dibandingkan penggunaannya sebagai topik penelitian?
+Q101,Informasi apa yang harus disampaikan kepada pasien dan pengasuh tentang kemungkinan sebuah nodul merupakan kanker?
+Q102,"Bila pasien sangat cemas sebelum diagnosis pasti, dukungan tenaga kesehatan khusus apa yang dapat ditawarkan?"
+Q103,Bagaimana jadwal surveilans dan jumlah CT ulang sebaiknya dikomunikasikan kepada pasien?
+Q104,Kapan gejala peringatan kanker paru perlu dijelaskan kepada pasien berisiko tinggi yang masuk program observasi?
+Q105,"Untuk pasien perokok yang sedang dipantau, dukungan apa yang dianjurkan selain memberikan hasil CT?"
+Q106,Berapa ketebalan irisan maksimum yang direkomendasikan untuk pencitraan CT tindak lanjut nodul?
+Q107,Teknik rekonstruksi apa yang dapat meningkatkan deteksi dan karakterisasi nodul di luar pembacaan irisan aksial biasa?
+Q108,Kapan pengukuran diameter dapat menggantikan volumetri dalam penilaian pertumbuhan?
+Q109,"Faktor bentuk, lokasi, dan waktu apa yang perlu dipertimbangkan sebelum melaporkan bahwa nodul tumbuh?"
+Q110,Apakah hasil segmentasi nodul otomatis boleh langsung dijadikan pengukuran final tanpa pemeriksaan oleh petugas pencitraan?
+Q111,Sebuah unit melepas semua nodul solid 4 mm tanpa memeriksa riwayat kanker. Apa yang harus diubah dalam kebijakan itu?
+Q112,Mengapa komposisi peserta dalam studi skrining membatasi penerapan ambang pelepasan pada pasien dengan kanker aktif?
+Q113,Apakah CT tindak lanjut wajib dilakukan untuk setiap nodul di bawah ambang ukuran pada setiap penyintas kanker?
+Q114,"Saat menjelaskan risiko nodul pada pasien dengan kanker ekstrapulmoner, seberapa kuat dan konsisten bukti yang tersedia?"
+Q115,Pada CT trauma seorang pasien berusia 29 tahun ditemukan nodul insidental. Apakah tabel tindak lanjut untuk dewasa dapat langsung diterapkan?
+Q116,Mengapa seorang pasien yang sedang mengalami imunosupresi tidak otomatis mengikuti tabel nodul insidental biasa?
+Q117,Bagaimana adanya kanker primer yang berpotensi bermetastasis membatasi penggunaan tabel rekomendasi?
+Q118,Seorang peserta program skrining memiliki nodul yang secara ukuran cocok dengan tabel untuk nodul insidental. Apakah konteks penemuannya memungkinkan penggunaan tabel tersebut?
+Q119,"Mengapa pembaca diberi rentang interval tindak lanjut, bukan satu tanggal wajib untuk semua pasien dengan ukuran nodul yang sama?"
+Q120,"Apa tujuan rekonstruksi irisan tipis yang berdekatan pada CT toraks orang dewasa, termasuk CT yang tidak ditujukan khusus untuk nodul?"
+Q121,"Untuk nodul insidental kecil yang diukur manual, apakah sumbu panjang dan pendek boleh diambil dari dua bidang rekonstruksi berbeda?"
+Q122,Bagaimana memilih bidang pengukuran jika ukuran anatomi terpanjang tampak lebih jelas pada bidang sagital dibandingkan aksial?
+Q123,"Dalam pelaporan diameter manual, mengapa mencantumkan dua angka desimal tidak dianjurkan dan ke presisi apa hasil dibulatkan?"
+Q124,Mengapa rekonstruksi multiplanar membantu membedakan nodul sejati dari jaringan parut linier?
+Q125,"Pada pasien dengan CT lama lima tahun lalu dan satu CT tahun lalu, citra mana saja yang sebaiknya dibandingkan dengan CT sekarang?"
+Q126,Apa keterbatasan membandingkan diameter nodul kecil pada pemeriksaan lama beririsan tebal dengan pemeriksaan baru beririsan tipis?
+Q127,Apa alasan menyesuaikan dosis dengan habitus tubuh saat melakukan CT tindak lanjut nodul?
+Q128,"Untuk pasien berukuran tubuh standar, sasaran CTDIvol apa yang disebutkan untuk CT surveilans dan mengapa sasaran itu tidak berlaku seragam pada semua habitus?"
+Q129,Bagaimana perubahan teknik rekonstruksi antar-pemeriksaan dapat mempersulit interpretasi pertumbuhan yang kecil?
+Q130,Seorang dewasa berisiko rendah memiliki nodul solid soliter 4 mm tanpa morfologi mencurigakan pada CT insidental. Apakah CT rutin diperlukan?
+Q131,"Pada perokok berisiko tinggi, nodul solid soliter 5 mm berada di lobus atas dan berbatas tidak teratur. Apakah ada opsi tindak lanjut meski ukurannya kecil?"
+Q132,Apa jadwal awal dan pertimbangan kontrol kedua untuk nodul solid tunggal 7 mm pada pasien berisiko rendah?
+Q133,"Pada nodul solid tunggal 7 mm, apa perbedaan rekomendasi CT pada 18–24 bulan antara pasien berisiko tinggi dan rendah?"
+Q134,"Untuk nodul solid soliter insidental berukuran 12 mm, apa pilihan evaluasi selain langsung melakukan biopsi?"
+Q135,"Pada pasien berisiko rendah tanpa kanker primer, semua nodul solid multipel berukuran di bawah 6 mm. Bagaimana rekomendasi pemantauannya?"
+Q136,"Pada pasien berisiko tinggi dengan beberapa nodul solid yang semuanya di bawah 6 mm, kapan CT tambahan dapat dipilih?"
+Q137,Bagaimana jadwal kontrol awal berubah jika di antara nodul solid multipel terdapat satu nodul 7 mm?
+Q138,"Dalam nodul multipel, apakah istilah dominan selalu berarti yang paling besar, dan apakah nodul lain boleh diabaikan saat kontrol?"
+Q139,Seorang pasien dengan nodul solid multipel juga menunjukkan bukti klinis infeksi. Mengapa jalur surveilans standar belum tentu sesuai?
+Q140,Apa rekomendasi rutin bagi nodul ground-glass murni soliter berdiameter 4 mm yang ditemukan secara insidental?
+Q141,Dalam keadaan apa GGN murni yang mendekati 6 mm masih dapat dipertimbangkan untuk kontrol jangka panjang meski belum mencapai ambang rutin?
+Q142,"Untuk GGN murni tunggal 9 mm, kapan CT pertama untuk memastikan persistensi dan bagaimana interval setelah itu?"
+Q143,Mengapa stabilitas GGN murni pada pemeriksaan jangka pendek belum cukup sebagai dasar untuk menghentikan seluruh pemantauan?
+Q144,"Pada GGN yang diikuti, perubahan selain diameter total apa yang dapat meningkatkan kekhawatiran mengenai progresi menjadi lesi invasif?"
+Q145,Sebuah nodul part-solid tunggal 12 mm dengan komponen solid 3 mm terlihat untuk pertama kali. Kapan CT konfirmasi persistensi dilakukan?
+Q146,"Jika nodul part-solid persisten dan komponen solid tetap kurang dari 6 mm, sampai berapa lama surveilans tahunan dianjurkan?"
+Q147,Apakah komponen solid persisten 7 mm mempunyai tingkat kecurigaan yang sama dengan komponen solid persisten 3 mm?
+Q148,"Ditemukan beberapa nodul subsolid, semuanya berdiameter kurang dari 6 mm. Apa jadwal untuk menilai persistensi dan opsi kontrol berikutnya?"
+Q149,"Setelah kontrol awal, bagaimana memilih nodul yang menentukan tata laksana jika terdapat beberapa nodul subsolid dan setidaknya satu berukuran 6 mm atau lebih?"
+Q150,Bagaimana adanya emfisema pada CT memengaruhi penilaian risiko keganasan suatu nodul?
+Q151,"Apa arti satu kali pelipatan volume bagi diameter nodul berbentuk mendekati bola, dan mengapa ini penting saat membaca CT serial?"
+Q152,"Dalam memilih prosedur diagnostik invasif untuk nodul insidental, apa peran pembahasan multidisiplin?"
+Q153,Pada CT abdomen insidental hanya basis paru terlihat dan terdapat nodul 7 mm. Bagaimana menindaklanjuti temuan ini bila toraks belum diperiksa lengkap?
+Q154,"Jika nodul diketahui hanya pada satu lobus, apakah CT parsial lobus itu disarankan untuk seluruh pemeriksaan tindak lanjut?"
+Q155,"Apa tujuan membedakan hasil skrining negatif, indeterminate, dan positif dalam merencanakan tindak lanjut?"
+Q156,Bagaimana cara penetapan risiko oleh pembaca yang memilih kategori morfologi berbeda dari cara kerja model regresi multivariabel?
+Q157,Sebutkan informasi selain morfologi nodul yang dapat ikut menentukan estimasi risiko dalam model seperti Brock.
+Q158,Apa perbedaan input antara model prediksi risiko berbasis fitur yang diisi radiolog dan model deep learning berbasis citra?
+Q159,Apakah kinerja penelitian deep learning yang menjanjikan berarti algoritme tersebut sudah menjadi komponen wajib protokol skrining nodul paru?
+Q160,"Jika fisura di samping nodul tampak tertarik, jenis perubahan arsitektur apa yang dinilai mencurigakan?"
+Q161,Mengapa spikulasi pada paru yang sudah mengalami fibrosis atau emfisema tidak boleh diperlakukan sebagai bukti spesifik keganasan?
+Q162,"Untuk nodul part-solid, parameter morfologi apa yang paling berkaitan dengan kemungkinan invasi?"
+Q163,"Bila komponen solid mencakup lebih dari 80% diameter total nodul part-solid, bagaimana mengklasifikasikannya?"
+Q164,"Pada kista paru, perubahan dinding seperti apa dari waktu ke waktu yang menimbulkan kecurigaan lebih tinggi?"
+Q165,Mengapa laju pertumbuhan tinggi saja dapat menyesatkan pada lesi yang merupakan kelenjar getah bening intrapulmoner?
+Q166,"Saat menilai dugaan kelenjar getah bening intrapulmoner, bagaimana letak relatif terhadap karina membantu menghindari salah klasifikasi?"
+Q167,Pola kalsifikasi apa yang mendukung granuloma atau hamartoma dibandingkan kecurigaan keganasan?
+Q168,Nilai atenuasi intranodular seperti apa yang mendukung adanya lemak?
+Q169,"Dalam algoritme skrining, mengapa sebuah nodul yang relatif besar tetap perlu dinilai ciri jinaknya sebelum diputuskan positif berdasarkan ukuran?"
+Q170,Apa makna diameter efektif ketika volume suatu nodul dikonversi menjadi ukuran diameter?
+Q171,Mengapa pendekatan menghitung volume dari diameter ortogonal dapat memberi estimasi terlalu tinggi pada nodul yang bentuknya tidak teratur?
+Q172,"Jika volume nodul menjadi dua kali lipat, apakah diameternya juga diharapkan menjadi dua kali lipat?"
+Q173,Apa keuntungan volumetri dalam mendeteksi pertumbuhan asimetris yang terutama terjadi di sumbu z?
+Q174,Mengapa sedikit perbedaan diameter manual antara dua pembaca tidak selalu menunjukkan pertumbuhan sejati?
+Q175,Mengapa perangkat volumetri dapat memasukkan jaringan sekitar dan melebihkan ukuran suatu nodul yang menempel pada pembuluh darah?
+Q176,Bagaimana rendahnya perbedaan atenuasi antara komponen nonsolid dan paru sekitar memengaruhi segmentasi otomatis?
+Q177,"Untuk volumetri berbasis ambang densitas, mengapa kernel rekonstruksi lunak umumnya lebih disukai daripada kernel keras?"
+Q178,"Jika program skrining mengganti vendor perangkat lunak, dalam keadaan apa pengukuran sebelumnya perlu dihitung ulang?"
+Q179,"Untuk komponen solid nodul part-solid yang sulit disegmentasi, pengaturan jendela dan pendekatan pengukuran manual apa yang disarankan?"
+Q180,Berapa interval skrining berikutnya jika CT awal tidak menunjukkan nodul?
+Q181,"Nodul solid baseline 80 mm³ tanpa tanda mencurigakan dijumpai di program skrining. Apakah hasilnya negatif, indeterminate, atau positif?"
+Q182,"Pada ukuran kurang dari 100 mm³, bagaimana munculnya tanda morfologi mencurigakan mengubah interval dibandingkan nodul tanpa tanda tersebut?"
+Q183,Bandingkan tindak lanjut nodul solid baseline 180 mm³ dengan dan tanpa tanda mencurigakan.
+Q184,"Untuk nodul solid baseline 520 mm³ tanpa ciri jinak, mana yang dianjurkan: skrining tahunan atau evaluasi lebih lanjut?"
+Q185,Mengapa satu nilai ambang VDT tidak diterapkan secara identik pada semua lama interval pemeriksaan?
+Q186,"Pada nodul solid yang sudah diketahui, VDT 230 hari dihitung dari pemeriksaan tiga bulan. Bagaimana membandingkannya dengan kriteria pertumbuhan bermakna?"
+Q187,Nodul solid yang sudah ada memperlihatkan VDT 410 hari pada kontrol enam bulan. Bagaimana menginterpretasikan hasil ini bila tidak ada fitur lain?
+Q188,"Jika volumetri tidak dapat dipercaya, perubahan diameter rata-rata seperti apa dalam maksimal satu tahun dapat digunakan sebagai tanda pertumbuhan substansial?"
+Q189,Sebuah nodul tumbuh lambat dan VDT-nya tumpang tindih dengan hamartoma. Apakah pertumbuhan merupakan sinonim keganasan?
+Q190,Nodul 5 mm disebut baru tetapi ternyata sudah tampak pada CT sebelumnya dan terlewat dalam laporan. Jalur baseline atau jalur nodul baru yang digunakan?
+Q191,Pada skrining ulang terdapat nodul solid yang benar-benar baru sebesar 36 mm³. Berapa interval yang dianjurkan?
+Q192,"Untuk nodul solid baru yang dipantau tiga bulan, perubahan volume relatif berapa yang dicantumkan sebagai alasan work-up?"
+Q193,Nodul nonsolid yang sebelumnya dipantau sekarang membentuk inti solid. Apa peran diskusi multidisiplin?
+Q194,Apakah skrining tahunan wajib berlanjut bila peserta mengalami komorbiditas yang membatasi harapan hidup sehingga deteksi dini tidak lagi bermanfaat?
+Q195,Berapa nilai klaim tarif INA-CBG dalam rupiah untuk surveilans satu nodul paru di rumah sakit kelas B Indonesia?
+Q196,"Formulir rujukan elektronik provinsi mana yang diwajibkan bagi peserta skrining di Jawa Barat, dan berapa nomor formulirnya?"
+Q197,Berapa nomor seri pemindai CT yang terpasang di RS Persahabatan pada Desember 2026?
+Q198,Berapa harga tender perangkat lunak volumetri untuk rumah sakit pemerintah Indonesia tahun anggaran 2027?
+Q199,Berapa jumlah peserta program skrining Kota Bandung yang mendapat hasil positif sepanjang 2025?
+Q200,"Tanpa citra atau data pasien lain, berapa volume persis nodul milik peserta bernomor rekam medis fiktif X-407?"

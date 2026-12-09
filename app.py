@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field, StringConstraints
 import rag
 from corpus import CORPUS, DOCUMENTS
 from rag import ModelError, Retriever, answer, build, embedding_model
+from research.experiments import web as research_web
 
 log = logging.getLogger('uvicorn.error')
 INDEX_POLL_SECONDS = 2
@@ -132,7 +133,7 @@ async def watch_index(app, variant, stop):
 
 @asynccontextmanager
 async def lifespan(app):
-    strategy = os.getenv('RAG_STRATEGY', 'contextual')
+    strategy = os.getenv('RAG_STRATEGY', 'research')
     app.state.strategy = strategy
     app.state.suggestions = Suggestions()
     app.state.index_events = deque(maxlen=60)
@@ -143,6 +144,8 @@ async def lifespan(app):
     task = None
     if strategy in {'dense', 'hybrid', 'rerank', 'contextual'}:
         task = asyncio.create_task(watch_index(app, 'contextual' if strategy == 'contextual' else 'raw', stop))
+    elif strategy == 'research':
+        app.state.index = (None, None, 'on_demand', 'Indeks penelitian dimuat saat dipakai.')
     else:
         app.state.index = (None, None, 'failed', 'RAG_STRATEGY tidak valid.')
     try:
@@ -170,6 +173,7 @@ def authenticate(credentials: Annotated[HTTPBasicCredentials, Depends(security)]
 
 class ChatRequest(BaseModel):
     question: Question
+    arm: Literal['A', 'B0', 'B'] | None = None
     mode: Literal['mandiri', 'lanjutan'] = 'mandiri'
     history: list[Question] = Field(default_factory=list, max_length=6)
 
@@ -178,13 +182,26 @@ class QATestRequest(BaseModel):
     language: Literal['id', 'en']
 
 
+UI_DIST = Path(__file__).with_name('ui') / 'dist'
+
+
 @app.get('/', dependencies=[Depends(authenticate)], response_class=FileResponse)
-@app.get('/ui/{asset}', dependencies=[Depends(authenticate)], response_class=FileResponse)
-def page(asset: Literal['index.html', 'style.css', 'chat.js', 'Cantarell-Regular.otf', 'Cantarell-Bold.otf', 'Cantarell-LICENSE.txt'] = 'index.html'):
-    return FileResponse(Path(__file__).with_name('ui') / asset, headers={
+def page():
+    index = UI_DIST / 'index.html'
+    if not index.is_file():
+        raise HTTPException(503, 'Frontend belum dibangun. Jalankan npm --prefix ui run build.')
+    return FileResponse(index, headers={
         'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     })
+
+
+@app.get('/ui/{asset}', dependencies=[Depends(authenticate)], response_class=FileResponse)
+def ui_asset(asset: str):
+    file = UI_DIST / 'ui' / asset
+    if Path(asset).name != asset or file.suffix not in {'.js', '.css', '.otf'} or not file.is_file():
+        raise HTTPException(404, 'Aset tidak ditemukan.')
+    return FileResponse(file, headers={'X-Content-Type-Options': 'nosniff'})
 
 
 @app.get('/health', dependencies=[Depends(authenticate)])
@@ -266,6 +283,14 @@ def run_answer(question, history=()):
 @app.post('/api/chat', dependencies=[Depends(authenticate)])
 def ask(payload: ChatRequest, response: Response):
     response.headers['Cache-Control'] = 'no-store'
+    if payload.arm is not None or app.state.strategy == 'research':
+        try:
+            return research_web.answer_question(payload.arm or 'B0', payload.question)
+        except research_web.NotReady as exc:
+            raise HTTPException(503, str(exc)) from None
+        except Exception as exc:
+            log.warning('Chat eksperimen %s gagal (%s).', payload.arm or 'B0', type(exc).__name__)
+            raise HTTPException(502, 'Metode ini gagal dijalankan. Periksa model atau aset penelitian di server, lalu coba lagi.') from None
     return run_answer(payload.question, payload.history if payload.mode == 'lanjutan' else ())
 
 

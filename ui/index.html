@@ -2,112 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lung-RADS | Pedoman Nodul Paru</title>
-  <link rel="stylesheet" href="/ui/style.css">
-  <script src="/ui/chat.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Chat Pedoman Nodul Paru</title>
+  <script type="module" src="/src.jsx"></script>
 </head>
 <body>
-  <div id="toast" class="toast" role="status" aria-atomic="true"></div>
-  <main class="margin workspace">
-    <div class="desk">
-    <nav class="rail" aria-label="Navigasi ruang kerja">
-    <p class="product">Lung-RADS</p>
-    <button class="compose" id="compose" type="button"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7m-4 7 9-9 4 4-9 9-5 1 1-5Zm7-7 4 4"/></svg>Tulis pertanyaan</button>
-    <div class="tabs" role="tablist" aria-label="Ruang kerja">
-      <button id="tab-chat" role="tab" type="button" aria-selected="true" aria-controls="panel-chat"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.8-3.5A8 8 0 1 1 20 11.5ZM9 10h6m-6 4h4"/></svg>Chat</button>
-      <button id="tab-embedding" role="tab" type="button" aria-selected="false" aria-controls="panel-embedding" tabindex="-1"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>Embedding</button>
-      <button id="tab-sources" role="tab" type="button" aria-selected="false" aria-controls="panel-sources" tabindex="-1"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-2-5.5-2.5-9-1v13c3.5-1.5 6.5-1 9 1 2.5-2 5.5-2.5 9-1V5c-3.5-1.5-6.5-1-9 1Zm0 0v13"/></svg>Sumber</button>
-      <button id="tab-qa" role="tab" type="button" aria-selected="false" aria-controls="panel-qa" tabindex="-1"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3h6v4H9zM8 14l3 3 5-6"/></svg>Uji QA</button>
-      <button id="tab-config" role="tab" type="button" aria-selected="false" aria-controls="panel-config" tabindex="-1"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h3m4 0h9M9 4v4m8 2v4m-6 2v4"/></svg>Konfigurasi</button>
-    </div>
-    <button id="theme" type="button" aria-pressed="false"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.4A8.7 8.7 0 1 1 9.6 3.4a8.7 8.7 0 0 0 11 11Z"/></svg>Tema gelap</button>
-    </nav>
-    <div class="reading">
-    <header class="room-heading"><div><h1 id="room-name">Asisten pedoman</h1><span>Penelitian nodul paru</span></div><button id="reset" type="button" disabled>Hapus percakapan</button></header>
-    <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
-    <section aria-label="Percakapan" class="conversation">
-       <div id="empty" class="welcome"><i class="assistant-mark" aria-hidden="true">✦</i><div><strong>Apa yang ingin Anda telusuri?</strong><p>Tanyakan tentang skrining atau temuan nodul insidental. Sumber pedoman akan muncul di bawah jawaban.</p></div></div>
-      <div id="transcript"></div>
-      <p class="sr-only" id="status" role="status"></p>
-    </section>
-    <p id="error" role="alert" hidden></p>
-    <div class="prompts" aria-label="Contoh pertanyaan"><button type="button">Apa itu Lung-RADS?</button><button type="button">Kapan pedoman Fleischner digunakan?</button></div>
-     <form id="chat">
-       <label class="sr-only" for="question">Pertanyaan Anda</label>
-       <input id="question" type="text" enterkeyhint="send" placeholder="Tulis pertanyaan tentang pedoman…" maxlength="2000" required aria-describedby="privacy">
-       <button id="send" type="submit" aria-label="Kirim pertanyaan" title="Kirim pertanyaan"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m21 3-7 18-4-7-7-4 18-7ZM10 14l6-6"/></svg></button>
-     </form>
-     <p class="muted" id="privacy">Untuk penelitian. Jangan masukkan identitas pasien.</p>
-    </div>
-    <section id="panel-embedding" role="tabpanel" aria-labelledby="tab-embedding" hidden>
-      <div class="inspect-heading"><h2>Vektor indeks aktif</h2><button type="button" data-refresh="embedding">Muat ulang</button></div>
-      <p class="muted">Cuplikan hingga 12 komponen pertama per chunk, dalam urutan indeks FAISS.</p>
-      <div class="inspect" data-view="embedding"></div>
-      <section class="build-log" aria-labelledby="build-log-title">
-        <h3 id="build-log-title">Log aktivitas indeks</h3>
-        <p class="muted">Pembaruan setiap 2 detik selama proses berjalan. Aktivitas terbaru muncul di atas.</p>
-        <p id="build-log-empty">Belum ada aktivitas indeks pada sesi ini.</p>
-        <ol id="build-events" aria-label="Aktivitas indeks terbaru"></ol>
-      </section>
-    </section>
-    <section id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
-      <div class="inspect-heading"><h2>Korpus pedoman</h2><button type="button" data-refresh="sources">Muat ulang</button></div>
-      <p class="muted">Buka satu potongan untuk membaca teks korpus dan melihat lokasinya.</p>
-      <div class="mode inspect-filter">
-        <label for="source-doc">Pedoman</label>
-        <select id="source-doc"><option value="">Semua pedoman</option></select>
-      </div>
-      <div class="inspect" data-view="sources"></div>
-    </section>
-    <section id="panel-config" role="tabpanel" aria-labelledby="tab-config" hidden>
-      <div class="inspect-heading"><h2>Pengaturan yang digunakan server</h2><button type="button" data-refresh="config">Muat ulang</button></div>
-      <p class="muted">Ubah pengaturan model melalui file .env di server.</p>
-      <div class="inspect" data-view="config"></div>
-    </section>
-    <section id="panel-qa" role="tabpanel" aria-labelledby="tab-qa" hidden>
-      <h2>Dataset QA pedoman</h2>
-      <p class="muted">Tes satu soal dengan model aktif. Status dibandingkan otomatis; fakta dan sitasi tetap dinilai secara manual.</p>
-      <form id="qa-filters" class="qa-filters">
-        <div><label for="qa-query">Cari soal</label><input type="search" id="qa-query" maxlength="200" placeholder="ID atau teks pertanyaan"></div>
-        <div><label for="qa-split">Split</label><select id="qa-split"><option value="all">Semua</option><option value="dev">Dev</option><option value="test">Test</option></select></div>
-        <div><label for="qa-language">Bahasa soal</label><select id="qa-language"><option value="id">Indonesia</option><option value="en">Inggris</option></select></div>
-        <button type="submit">Tampilkan</button>
-      </form>
-      <p id="qa-summary" class="muted" role="status" tabindex="-1"></p>
-      <ul id="qa-list" class="qa-list"></ul>
-      <div id="qa-pages" class="actions" hidden>
-        <button id="qa-prev" type="button">Sebelumnya</button>
-        <span id="qa-page"></span>
-        <button id="qa-next" type="button">Berikutnya</button>
-      </div>
-    </section>
-    </div>
-    <aside class="context" aria-label="Informasi ruang kerja">
-      <section class="context-card">
-        <h2>Pengaturan asisten</h2>
-        <p class="field-name">Model jawaban</p><p class="field-value" id="desk-chat-model">Memuat model…</p>
-        <label for="mode">Mode pencarian</label>
-        <select id="mode" aria-describedby="mode-help"><option value="mandiri">Mandiri</option><option value="lanjutan">Lanjutan</option></select>
-        <p id="mode-help" class="muted">Cari berdasarkan pertanyaan saat ini saja.</p>
-        <p class="field-name">Model embedding</p><p class="field-value" id="desk-model">Memuat model…</p>
-        <p class="index-state" id="desk-status" role="status">Memeriksa status indeks…</p>
-        <button id="desk-refresh" type="button">Periksa status</button>
-      </section>
-      <section class="context-card scope">
-        <h2>Sumber pedoman</h2>
-        <ul>
-          <li>ACR Lung-RADS v2022</li>
-          <li>Fleischner Society 2017</li>
-          <li>BTS 2015 dan koreksinya</li>
-          <li>ESTI 2025</li>
-        </ul>
-        <button id="desk-sources" type="button">Telusuri sumber</button>
-        <p id="coverage" class="muted" aria-live="polite"></p>
-      </section>
-    </aside>
-    </div>
-    <noscript>Aktifkan JavaScript untuk mengirim pertanyaan.</noscript>
-  </main>
+  <div id="root"></div>
+  <noscript>Aktifkan JavaScript untuk mengirim pertanyaan.</noscript>
 </body>
 </html>

@@ -1,22 +1,47 @@
 # RAG Pedoman Nodul Paru
 
-Untuk **penelitian 200 soal** (A/B0/B), lihat [direktori penelitian](research/README.md). Petunjuk di bawah ini untuk aplikasi web dan dataset prototipe.
+Chat menjalankan tiga metode dari [eksperimen Batch 200 v3](research/protocol/batch200.md). Pilih metode di sebelah tombol **Kirim**:
 
-Prototipe penelitian privat. Input pembangunan indeks hanya lima file `.txt` di `Dataset_Nodul_Paru_v1.1/2_Korpus_Teks/`. QA, chunk dan indeks bawaan tidak dibaca.
+- **A:** kirim satu pertanyaan langsung ke model, tanpa RAG.
+- **B0 (bawaan):** cari kutipan dengan indeks teks asli.
+- **B:** cari kutipan dengan indeks yang diperkaya pengantar konteks. Model tetap menerima teks kutipan asli.
 
 ## Jalankan lokal
 
+Isi `BACKUP_CHAT_BASE_URL`, `BACKUP_CHAT_MODEL`, `BACKUP_CHAT_API_KEY`, dan `RAG_PASSWORD` di `.env`. Salin `.env.example` jika belum ada. Untuk memakai versi pustaka eksperimen yang sama, gunakan Python 3.12:
+
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python rag.py chunk --target 256 --overlap 32
-python -m unittest -v
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r research/requirements.txt
 ```
 
-`artifacts/corpus.json` menyimpan chunk dan metadata, termasuk rentang baris 1-based dan hash sumber. Halaman yang tidak diketahui bernilai `null`. Khusus transkripsi ESTI yang dikumpulkan dalam satu bagian, posisi sisipan tidak dianggap sebagai halaman figur asli.
+Jika aset penelitian belum ada, siapkan korpus dan model ONNX. B0 dapat membangun indeks saat pertama kali dipilih. Untuk B, pakai cache pengayaan lengkap dari eksperimen dengan konfigurasi API yang sama, atau siapkan sebelum membuka chat:
 
-Isi `OPENROUTER_API_KEY` dan `RAG_PASSWORD` di `.env`. Jika file belum ada, salin `.env.example` menjadi `.env`. Aplikasi, CLI indeks, dan evaluator membaca `.env` otomatis. Variabel yang sudah diatur di shell didahulukan.
+```sh
+.venv/bin/python research/experiments/prepare.py
+sh research/experiments/download_models.sh
+.venv/bin/python -m research.experiments.web --prepare B
+```
+
+Persiapan B dapat memanggil API untuk setiap chunk yang belum ada di cache. Jika batch penelitian sedang menyiapkan pengayaan yang sama, tunggu sampai selesai sebelum menjalankan persiapan B. Metode A tidak memerlukan korpus atau model ONNX.
+
+## Frontend
+
+Gunakan Node.js 20.19+ atau 22.12+.
+
+```sh
+npm --prefix ui ci
+npm --prefix ui run build
+.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+Buka http://127.0.0.1:8000 dan login sebagai `researcher` (atau nilai `RAG_USER`) dengan `RAG_PASSWORD`. Setiap pesan diproses mandiri seperti eksperimen v3; riwayat di layar tidak dikirim ke model. Untuk dev frontend, jalankan `npm --prefix ui run dev` di terminal lain, login di http://127.0.0.1:5173/health, lalu buka http://127.0.0.1:5173/. Jika FastAPI memakai port lain, atur `RAG_DEV_BACKEND`, misalnya `RAG_DEV_BACKEND=http://127.0.0.1:8001 npm --prefix ui run dev`.
+
+API chat privat menerima `POST /api/chat` dengan JSON `{"question":"Pertanyaan Anda","arm":"B0"}`. Respons memuat metode, jawaban mentah, dan lokasi kutipan yang cocok dengan hasil pencarian.
+
+## Pipeline prototipe lama
+
+Bagian ini untuk pemanggil API lama dan evaluator, bukan untuk pilihan metode di composer. Korpus lama memakai lima berkas `.txt` di `Dataset_Nodul_Paru_v1.1/2_Korpus_Teks/`. Siapkan dengan `.venv/bin/python rag.py chunk --target 256 --overlap 32` dan isi `OPENROUTER_API_KEY` di `.env`.
 
 Untuk memilih model, ubah ID di `.env`:
 
@@ -32,7 +57,7 @@ Server memeriksa `OPENROUTER_EMBED_MODEL` setiap dua detik. Saat model berubah, 
 
 Setelah mengganti model chat atau reranker, mulai ulang aplikasi. Untuk memperkaya ulang chunk dengan LLM baru, jalankan `python rag.py index contextual` saat server berhenti. Pilih model chat yang mendukung keluaran JSON serta model embedding dan reranker yang mendukung endpoint masing-masing di OpenRouter.
 
-Untuk memulai dengan biaya lebih kecil:
+Untuk mengaktifkan strategi lama bagi permintaan API yang tidak mengirim `arm`, mulai server dengan strategi eksplisit, misalnya:
 
 ```sh
 RAG_STRATEGY=hybrid .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8000
@@ -42,19 +67,15 @@ Gunakan `.venv/bin/python -m uvicorn` agar server memakai dependensi proyek, ter
 
 Atur `RAG_PASSWORD` juga sebelum menjalankan server. Username default `researcher`, dapat diganti dengan `RAG_USER`. Untuk akses dari VPS, gunakan SSH tunnel atau reverse proxy HTTPS. Jangan membuka port HTTP Basic langsung ke internet.
 
-Buka http://127.0.0.1:8000 dan masuk melalui dialog browser. Mode dan tema dapat diubah dari halaman. Riwayat percakapan hanya ada di tab; muat ulang halaman atau klik **Hapus percakapan** untuk mengosongkannya.
+Untuk inspeksi teknis lewat HTTP Basic, gunakan `GET /api/inspect/embedding`, `GET /api/inspect/sources`, atau `GET /api/inspect/config`.
 
-Chat menampilkan dua saran pertanyaan acak bertopik Lung-RADS dan Fleischner. Model chat aktif menyusun kumpulan saran yang dipakai bersama hingga satu jam per proses server. Pembuatan kumpulan baru memakai satu panggilan chat jika berhasil; saran bawaan tersedia jika model tidak bisa digunakan. Tidak ada pertanyaan pengguna atau isi korpus yang dikirim untuk membuat saran.
-
-Tab **Embedding** menampilkan cuplikan vektor indeks aktif per chunk dan hingga 60 aktivitas terbaru dari build saat ini, termasuk hasil pengayaan dan cuplikan vektor per batch. Selama build, tab memperbarui log setiap dua detik. Log aktivitas disimpan di memori server. Tab **Sumber** menampilkan potongan teks korpus dengan filter pedoman dan lokasi asal. Tab **Konfigurasi** menampilkan strategi, ID model, dan parameter chunking tanpa kredensial.
-
-Untuk pipeline lengkap, mulai server dengan `RAG_STRATEGY=contextual` (default). Build pertama melakukan hingga satu panggilan pengayaan per chunk yang belum ada di cache, lalu embedding secara batch. Saat embedding berubah, pengayaan yang sudah tersimpan digunakan kembali. Panggilan API menggunakan kredit OpenRouter. `OPENROUTER_ZDR=1` mengharuskan rute ZDR dan menolak pengumpulan data; panggilan akan gagal jika tidak ada rute yang cocok. Gunakan hanya teks yang boleh diproses oleh penyedia.
+Untuk pipeline lama dengan pengayaan, mulai server dengan `RAG_STRATEGY=contextual`. Build pertama melakukan hingga satu panggilan pengayaan per chunk yang belum ada di cache, lalu embedding secara batch. Saat embedding berubah, pengayaan yang sudah tersimpan digunakan kembali. Panggilan API menggunakan kredit OpenRouter. `OPENROUTER_ZDR=1` mengharuskan rute ZDR dan menolak pengumpulan data; panggilan akan gagal jika tidak ada rute yang cocok. Gunakan hanya teks yang boleh diproses oleh penyedia.
 
 API privat melalui HTTP Basic: `POST /api/chat` dengan JSON `{"question":"Pertanyaan Anda","mode":"mandiri"}`. Untuk `"mode":"lanjutan"`, kirim `"history"` sebagai daftar hingga enam pertanyaan terdahulu, dari terlama ke terbaru. Mode mandiri mengabaikan riwayat. Respons memuat jawaban, status, ID chunk yang ditemukan dan lokasi sitasi. Kode memvalidasi ID sitasi; dukungan substantif tetap perlu dinilai.
 
 ## Evaluasi penelitian
 
-Tab **Uji QA** membaca `Dataset_Nodul_Paru_v1.1/3_QA/rilis/qa_full_150_release.jsonl`. Pilih bahasa dan split, lalu klik **Tes** pada satu soal untuk menjalankan pipeline aktif dalam mode mandiri. Kecocokan status ditandai otomatis; periksa fakta kunci dan sitasi untuk memberi penilaian manual **Sesuai**, **Sebagian sesuai**, atau **Tidak sesuai**. Penilaian tersimpan selama tab browser tidak dimuat ulang. Label, bukti, dan jawaban acuan tidak menjadi input model saat tes, dan file QA tidak masuk indeks. Setiap klik menjalankan satu tes melalui penyedia yang dikonfigurasi.
+API evaluasi privat membaca `Dataset_Nodul_Paru_v1.1/3_QA/rilis/qa_full_150_release.jsonl`. Gunakan `GET /api/qa` untuk daftar soal dan `POST /api/qa/{qa_id}/test` dengan JSON `{"language":"id"}` atau `{"language":"en"}` untuk menguji satu soal dalam mode mandiri. Respons memuat hasil model dan acuan untuk dibandingkan. Label, bukti, dan jawaban acuan tidak menjadi input model saat tes, dan file QA tidak masuk indeks.
 
 Siapkan JSONL soal independen. Tiap baris berisi `id`, `split` (`dev`/`test`), `language` (`id`/`en`), `question`, dan `evidence` (daftar `{doc,start,end,quote}`; kosong jika di luar cakupan). `doc` adalah nama berkas tanpa `.txt`; `start` dan `end` merujuk ke rentang baris kutipan di file korpus. Simpan `gold_key_facts` dan `expected_behavior` untuk penilaian jawaban terpisah. Jangan kirim label tersebut ke chatbot.
 
