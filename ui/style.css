@@ -1,65 +1,46 @@
-@font-face {font-family:Cantarell;src:url('./Cantarell-Regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
-@font-face {font-family:Cantarell;src:url('./Cantarell-Bold.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
-:root {
-  color-scheme:light dark;
-  --sheet:#fff; --side:#f5f7fa; --ink:#202737; --muted:#505c6e;
-  --tint:#edf6ff; --accent:#254d87; --edge:#6c798b;
-  --send-bg:#fbe8df; --send-ink:#972d14;
+@import "tailwindcss" source(none);
+@source "./src.jsx";
+@source "./components";
+
+@font-face {font-family:Cantarell;src:url('./Cantarell-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face {font-family:Cantarell;src:url('./Cantarell-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+@theme {
+  --font-sans: Cantarell, system-ui, sans-serif;
+  --color-accent: #ff3f17;
+  --color-accent-ink: #992b13;
+  --color-background: white;
+  --color-input: #817a74;
+  --color-muted-foreground: #625c57;
+  --color-ring: var(--color-accent-ink);
 }
-@media (prefers-color-scheme:dark) {
-  :root {
-    --sheet:#20252e; --side:#282f3b; --ink:#f5f6fb; --muted:#c1c8d7;
-    --tint:#2c3949; --accent:#b9d7ff; --edge:#8996aa;
-    --send-bg:#593325; --send-ink:#ffc3ab;
-  }
+
+@layer base {
+  :root {color-scheme:only light}
+  body {@apply bg-white font-sans text-neutral-900;overflow-wrap:anywhere}
+  :focus-visible {@apply outline-2 outline-offset-2 outline-accent-ink}
+  button:enabled, select:enabled {@apply cursor-pointer}
 }
-* {box-sizing:border-box}
-body {margin:0;background:var(--sheet);color:var(--ink);font:1rem/1.55 Cantarell,system-ui,sans-serif;overflow-wrap:anywhere}
-.chat-page {
-  display:grid;grid-template-rows:auto minmax(8rem,1fr) auto;
-  max-width:50rem;height:100dvh;margin-inline:auto;
-  padding-inline:clamp(.85rem,4vw,2rem);
+
+@layer components {
+  .chat-page {@apply mx-auto grid h-dvh grid-rows-[auto_minmax(5rem,1fr)_auto] px-4 sm:px-8 lg:w-[70%] lg:px-0}
+  .room-heading {@apply flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black/10 py-2 sm:py-3}
+  .room-heading h1 {@apply text-lg font-bold tracking-tight sm:text-xl}
+  #reset {@apply min-h-11 rounded-lg px-3 text-sm text-neutral-600 enabled:hover:bg-neutral-100 disabled:text-neutral-400}
+  .conversation {@apply overflow-auto py-5 leading-relaxed focus-visible:-outline-offset-2}
+  .welcome {@apply grid min-h-full content-center gap-2 text-center}
+  .welcome h2 {@apply text-xl font-bold tracking-tight sm:text-2xl}
+  .welcome p {@apply text-neutral-600}
+  .turn + .turn {@apply mt-7}
+  .turn h2,.reply h3 {@apply text-sm font-bold text-neutral-600}
+  .turn > h2 {@apply text-right}
+  .message {@apply mt-1 whitespace-pre-wrap}
+  .turn > .message {@apply ml-auto w-fit max-w-[90%] rounded-2xl rounded-tr-sm bg-accent/8 px-4 py-2}
+  .reply {@apply mt-4 px-1 py-2}
+  .reply h3 {@apply mt-4}
+  .reply ol {@apply mt-1 list-decimal pl-5 text-sm text-neutral-600}
+  .pending {@apply text-neutral-600}
+  .composer {@apply w-full pt-3; padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+  #error:not(:empty) {@apply mb-2 rounded-lg bg-accent/8 px-3 py-2 text-sm text-accent-ink}
+  #privacy {@apply mt-2 text-center text-xs leading-relaxed text-neutral-600}
 }
-.room-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;padding-block:.75rem;border-bottom:1px solid var(--edge)}
-h1,h2,h3 {margin:0;line-height:1.3}
-h1 {font-size:clamp(1.125rem,3.5vw,1.4rem)}
-.conversation {overflow:auto;padding-block:1rem;scroll-padding-block:1rem}
-.welcome {display:grid;align-content:center;min-height:100%;padding-block:.5rem;text-align:center}
-.welcome h2 {font-size:clamp(1.2rem,4vw,1.65rem)}
-.welcome p {margin:.4rem 0 0;color:var(--muted)}
-.turn + .turn {margin-top:1.5rem}
-.turn h2,.reply h3 {font-size:.875rem;color:var(--muted)}
-.turn > h2 {text-align:right}
-.message {margin:.35rem 0 0;white-space:pre-wrap}
-.turn > .message {width:fit-content;max-width:90%;margin-inline-start:auto;padding:.6rem .9rem;border-radius:.75rem;background:var(--tint)}
-.reply {margin:1rem 0 0;padding:.8rem .9rem;border-radius:.75rem;background:var(--side)}
-.reply h3 {margin-top:.9rem}
-.reply ol {margin:.25rem 0 0;padding-inline-start:1.3rem;font-size:.875rem;color:var(--muted)}
-.pending {color:var(--muted)}
-.composer {padding-block:.65rem max(.75rem,env(safe-area-inset-bottom))}
-.composer-frame {margin:0;padding:4px;border:1px solid var(--edge);border-radius:22px}
-.composer-surface {border-radius:16px;background:var(--side)}
-.composer-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;padding:0 .45rem .45rem}
-#arm {font:inherit;color:inherit;background:var(--sheet);min-height:44px;max-width:100%;border:1px solid var(--edge);border-radius:.55rem;padding-inline:.55rem}
-#send {margin-inline-start:auto}
-button {font:inherit;color:inherit;min-height:44px;border:1px solid var(--edge);border-radius:.55rem;padding:.4rem .75rem;background:var(--sheet)}
-button {min-width:44px}
-button:not(:disabled) {cursor:pointer}
-button:not(:disabled):hover {background:var(--tint)}
-button:disabled {opacity:.65}
-:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
-.conversation:focus-visible {outline-offset:-3px}
-#question {
-  display:block;width:100%;min-width:0;min-height:48px;max-height:min(164px,max(48px,27dvh));
-  font:inherit;line-height:1.35;color:inherit;background:transparent;border:0;border-radius:16px 16px 0 0;
-  padding:.65rem .85rem;resize:none;
-}
-#question::placeholder {color:var(--muted);opacity:1}
-#send {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;background:var(--side);color:var(--muted)}
-#send:not(:disabled) {background:var(--send-bg);color:var(--send-ink);border-color:currentColor}
-#send:not(:disabled):hover {background:var(--send-ink);color:var(--send-bg)}
-#privacy,#error {font-size:.875rem;color:var(--muted)}
-#privacy {margin:.35rem 0 0}
-#error {margin:0}
-#error:not(:empty) {margin-bottom:.5rem;padding:.5rem .75rem;background:var(--side);border-radius:.55rem}
-.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

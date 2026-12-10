@@ -1,54 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AiInput, methods } from '@/components/ui/ai-input';
 import './style.css';
-
-const methods = {
-  A: 'A · Tanpa RAG',
-  B0: 'B0 · RAG standar',
-  B: 'B · RAG kontekstual',
-};
-
-function Composer({ draft, setDraft, busy, arm, setArm, onSend, inputRef }) {
-  useLayoutEffect(() => {
-    const input = inputRef.current;
-    const resize = () => {
-      input.style.height = '0';
-      input.style.height = `${input.scrollHeight}px`;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
-  }, [draft, inputRef]);
-
-  return (
-    <form className="composer-frame" onSubmit={onSend}>
-      <div className="composer-surface">
-        <label className="sr-only" htmlFor="question">Pertanyaan Anda</label>
-        <textarea id="question" ref={inputRef} rows={1} maxLength={2000} enterKeyHint="send"
-          readOnly={busy} value={draft} placeholder="Tulis pertanyaan…" aria-describedby="privacy"
-          onChange={event => setDraft(event.target.value)}
-          onKeyDown={event => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault();
-              event.currentTarget.form.requestSubmit();
-            }
-          }} />
-        <div className="composer-actions">
-          <label className="sr-only" htmlFor="arm">Metode jawaban</label>
-          <select id="arm" value={arm} disabled={busy} onChange={event => setArm(event.target.value)}>
-            {Object.entries(methods).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </select>
-          <button type="submit" id="send" aria-label="Kirim" disabled={busy || !draft.trim()}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"
-              stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-              <path d="m21 3-7 18-4-7-7-4 18-7ZM10 14l6-6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </form>
-  );
-}
 
 function Answer({ result, headingRef }) {
   const ids = new Map(result.sources.map((source, i) => [source.id, `[${i + 1}]`]));
@@ -122,6 +75,7 @@ function Chat() {
       const viewport = conversationRef.current.getBoundingClientRect();
       follow.current = bounds && bounds.bottom > Math.max(0, viewport.top) && bounds.top < Math.min(innerHeight, viewport.bottom);
       setTurns(previous => [...previous, { question, result }]);
+      return true;
     } catch (failure) {
       setDraft(draft);
       const message = failure instanceof TypeError || failure instanceof SyntaxError
@@ -162,7 +116,7 @@ function Chat() {
       </section>
       <footer className="composer">
         <p id="error" role="alert">{error}</p>
-        <Composer draft={draft} setDraft={setDraft} busy={!!pending} arm={arm} setArm={setArm} onSend={send} inputRef={inputRef} />
+        <AiInput draft={draft} setDraft={setDraft} busy={!!pending} arm={arm} setArm={setArm} onSend={send} inputRef={inputRef} />
         <p id="privacy">Untuk penelitian. Jangan masukkan identitas pasien.</p>
       </footer>
     </main>

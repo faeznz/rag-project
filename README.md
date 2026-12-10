@@ -27,6 +27,10 @@ Persiapan B dapat memanggil API untuk setiap chunk yang belum ada di cache. Jika
 
 ## Frontend
 
+Root frontend adalah `ui/` (React + Vite). Tailwind v4 memakai `ui/style.css`. `ui/components.json` menempatkan komponen shadcn di `ui/components/ui/`; alias `@/` merujuk ke `ui/` di Vite dan TypeScript. Dengan begitu CLI dan impor seperti `@/components/ui/textarea` memakai berkas yang sama. `AiInput` dipakai di halaman chat; contoh pemakaian mandiri ada di `ui/components/ui/demo.tsx`.
+
+Konfigurasi shadcn dan TypeScript sudah tersedia. Untuk menambah komponen dari direktori `ui/`, jalankan `npx shadcn@latest add <nama-komponen>`. Untuk membuat struktur yang sama pada proyek Vite React TS baru, pasang `tailwindcss @tailwindcss/vite`, aktifkan plugin di konfigurasi Vite, impor Tailwind di CSS, pasang alias `@/` di Vite dan tsconfig, lalu jalankan `npx shadcn@latest init` dan `npx shadcn@latest add textarea`.
+
 Gunakan Node.js 20.19+ atau 22.12+.
 
 ```sh
