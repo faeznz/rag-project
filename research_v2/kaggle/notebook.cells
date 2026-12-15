@@ -1,0 +1,298 @@
+# %% md
+# Apakah RAG mengurangi halusinasi pada tiga model GPT-6?
+
+**Tujuan:** membandingkan Luna, Sol, dan Astra pada 50 pertanyaan yang sama tentang pedoman nodul paru British Thoracic Society (BTS 2015 dan koreksinya). Unit analisis adalah **jawaban**: 50 soal × 3 model × 3 kondisi = **450 jawaban**, bukan 450 pasien atau soal independen. Ini eksperimen inferensi, bukan pelatihan model dan bukan validasi klinis.
+
+**Cara membaca:** PDF → potongan bukti → soal beku → indeks biasa/kontekstual → pencarian & reranking → jawaban → audit & penilaian → perbandingan berpasangan. Ikuti satu soal, **N051**, sepanjang alur. Ganti `CONTOH` untuk menelusuri soal lain.
+
+**Run All:** pasang dataset privat *BTS GPT6 RAG Arsip* sebagai Input. Mode utama hanya membutuhkan CPU, tanpa internet, API key, atau unduhan bobot. Sel bertanda **opsional** bisa menjalankan ulang tahap tertentu. Hasil utama tetap dihitung dari respons dan label yang diarsipkan, bukan dari demo baru.
+# %% md
+## 1 · Konfigurasi dan sumber data
+
+Kaggle memisahkan input hanya-baca (`/kaggle/input`) dan keluaran sesi (`/kaggle/working`). Kita mengambil satu rilis yang eksplisit dan tidak mengubahnya. Jalur relatif juga memungkinkan notebook dijalankan secara lokal, dari direktori `kernel/`.
+# %% py
+import hashlib
+import json
+import random
+import re
+from collections import Counter
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from IPython.display import display
+
+CONTOH = "N051"
+KONDISI = ["A", "B0", "B"]
+MODEL = ["cx/gpt-6-luna", "cx/gpt-6-sol", "cx/gpt-6-astra"]
+ULANG_PDF = False
+ULANG_RETRIEVAL = False
+DEMO_API = False
+
+kaggle = Path("/kaggle/input").is_dir()
+nama = "arsip_bts_gpt6.json"
+inputs = list(Path("/kaggle/input").rglob(nama)) if kaggle else [Path("../dataset") / nama]
+if len(inputs) != 1 or not inputs[0].is_file():
+    raise FileNotFoundError(f"Pasang tepat satu input bernama {nama}; ditemukan: {inputs}")
+OUT = (Path("/kaggle/working") if kaggle else Path.cwd().parent) / "hasil_bts"
+OUT.mkdir(exist_ok=True)
+arsip = json.loads(inputs[0].read_text())
+assert arsip["format"] == "bts-gpt6-rag/v1"
+print("SHA-256 manifest rilis asal:", arsip["release_sha256"])
+print("Masukan:", inputs[0], "\nKeluaran:", OUT)
+# %% md
+## 2 · Dari dua PDF ke korpus pencarian
+
+Prapemrosesan menormalkan Unicode dan spasi, memisahkan butir rekomendasi `▸`, lalu menggabungkan fragmen hingga 150 kata tanpa menyeberangi halaman. Tidak semua halaman diindeks. ID seperti `BTS:p11:c3` menunjuk dokumen, halaman PDF, dan nomor potongan. **Teks asli** inilah yang boleh sampai ke model penjawab.
+# %% py
+pages = pd.DataFrame(arsip["pages"])
+chunks = arsip["chunks"]
+by_id = {c["id"]: c for c in chunks}
+assert len(pages) == 65 and len(chunks) == len(by_id) == 366
+display(pages.groupby("doc").agg(halaman=("page", "size"), diindeks=("indexed", "sum"))
+        .join(pd.DataFrame(chunks).groupby("doc").size().rename("potongan")))
+print(chunks[0]["id"], "→", chunks[0]["text"][:180], "…")
+# %% md
+**Opsional: verifikasi ekstraksi dari PDF.** Tambahkan kedua PDF asli sebagai input, sediakan `PyMuPDF==1.25.4`, lalu aktifkan `ULANG_PDF`. Sel menggunakan fungsi asli `preprocess_corpus.py` dan membandingkan setiap potongan, bukan hanya jumlahnya.
+# %% py
+import csv
+import tempfile
+import unicodedata
+
+# source: preprocess_corpus.py text
+
+# source: preprocess_corpus.py main
+
+if ULANG_PDF:
+    import fitz
+    import shutil
+    DOCS = {r["doc"]: r["file"] for r in arsip["documents"]}
+    with tempfile.TemporaryDirectory(dir=OUT) as tmp:
+        ROOT = Path(tmp)
+        WORK, DATA = ROOT / "work", ROOT / "data"
+        DATA.mkdir()
+        (ROOT / "knowledge").mkdir()
+        def sha(path):
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+        def dumps(obj):
+            return json.dumps(obj, ensure_ascii=False)
+        for doc in arsip["documents"]:
+            src = (next(Path("/kaggle/input").rglob(doc["file"])) if kaggle
+                   else Path("../../knowledge") / doc["file"])
+            assert sha(src) == doc["sha256"]
+            shutil.copyfile(src, ROOT / "knowledge" / doc["file"])
+        main()
+        assert [json.loads(l) for l in (WORK / "chunks.jsonl").read_text().splitlines()] == chunks
+# %% md
+## 3 · Soal dibekukan sebelum model menjawab
+
+Dari 200 draf, 50 soal dipilih dan ditelaah. **Soal** hanya memuat ID dan pertanyaan. **Kunci**, fakta wajib, lokasi bukti, dan keluarga soal disimpan terpisah untuk evaluasi. Tidak ada *train/test split*. Keluarga soal dipakai kembali saat mengestimasi ketidakpastian.
+# %% py
+soal = {q["id"]: q["pertanyaan"] for q in arsip["questions"]}
+kunci = pd.DataFrame(arsip["keys"]).set_index("id")
+assert len(soal) == 50 and set(soal) == set(kunci.index)
+assert all(set(q) == {"id", "pertanyaan"} for q in arsip["questions"])
+display(kunci["tipe"].value_counts().rename("jumlah_soal").to_frame())
+print("Keluarga:", kunci.keluarga.nunique(), "\n", CONTOH, soal[CONTOH])
+# %% md
+## 4 · Indeks, embedding, dan reranking
+
+**A** tidak mencari bukti. **B0** mengindeks metadata dan teks asli; **B** menambahkan satu kalimat pengantar yang dibuat Luna ke representasi indeks. Pengantar itu bukan sumber klinis. Keduanya memakai `intfloat/multilingual-e5-small` (`query:`/`passage:`, mean pooling dengan mask, normalisasi L2, lalu FAISS inner product) dan BM25 untuk kata kunci. **RRF** menggabungkan urutan kedua pencari; **cross-encoder** `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` menilai kembali pasangan *(pertanyaan, teks asli)*. Lima potongan terbaik menjadi konteks bersama untuk semua model dalam kondisi tersebut.
+
+Sel berikut menghitung ulang RRF dan pemilihan top-5 untuk **seluruh 100 pencarian** dari daftar kandidat dan skor model yang tersimpan. Itu berbeda dari menjalankan ulang encoder.
+# %% py
+urutan = {c["id"]: i for i, c in enumerate(chunks)}
+konteks = arsip["contexts"]
+
+def pilih_bukti(trace):
+    score = Counter()
+    for daftar in (trace["dense"], trace["bm25"]):
+        for posisi, cid in enumerate(daftar, 1):
+            score[cid] += 1 / (60 + posisi)
+    kandidat = sorted(score, key=lambda cid: (-score[cid], urutan[cid]))[:20]
+    assert kandidat == trace["rrf"] == [cid for cid, _ in trace["rerank"]]
+    return [cid for cid, _ in sorted(trace["rerank"], key=lambda x: -x[1])[:5]]
+
+for kondisi, per_soal in konteks.items():
+    assert set(per_soal) == set(soal)
+    for kutipan, trace in per_soal.values():
+        assert pilih_bukti(trace) == [c["id"] for c in kutipan]
+        assert len(kutipan) == 5 and all(c["text"] == by_id[c["id"]]["text"] for c in kutipan)
+display(pd.DataFrame({a: pilih_bukti(konteks[a][CONTOH][1]) for a in ["B0", "B"]},
+                     index=range(1, 6)).rename_axis("peringkat"))
+cid = konteks["B"][CONTOH][0][0]["id"]
+print("Pengantar indeks B:", arsip["intros"][cid], "\nTeks untuk penjawab:", by_id[cid]["text"][:220])
+# %% md
+**Opsional: jalankan embedding dan reranker sungguhan.** Pasang modul `onnxruntime`, `tokenizers`, `faiss-cpu`, `rank-bm25`; lampirkan berkas bobot dan tokenizer dengan struktur `e5/` dan `rerank/` dari `experiments/download_models.sh`. Isi `MODEL_DIR` bila perlu. Implementasi di bawah berasal dari `hybrid_retrieval.py`. Indeks dan cache baru ditulis di direktori kerja. Kemungkinan perbedaan runtime CPU/ONNX ditampilkan sebagai perbedaan ID, bukan dianggap sebagai keluaran publikasi asli.
+# %% py
+from hashlib import sha256
+
+# source: hybrid_retrieval.py digest
+
+# source: hybrid_retrieval.py Encoder
+
+# source: hybrid_retrieval.py tokenize
+
+# source: hybrid_retrieval.py raw_representation
+
+# source: hybrid_retrieval.py Index
+# %% py
+if ULANG_RETRIEVAL:
+    import faiss
+    import onnxruntime as ort
+    from rank_bm25 import BM25Okapi
+    from tokenizers import Tokenizer
+
+    MODEL_DIR = (next(p.parent.parent for p in Path("/kaggle/input").rglob("e5/model.onnx"))
+                 if kaggle else Path("../../.models")).resolve()
+    ROOT = OUT / "runtime"
+    (ROOT / "work").mkdir(parents=True, exist_ok=True)
+    model_link = ROOT / ".models"
+    if not model_link.exists():
+        model_link.symlink_to(MODEL_DIR, target_is_directory=True)
+    assert model_link.resolve() == MODEL_DIR
+    encoder = Encoder("e5", "model.onnx")
+    ranker = Encoder("rerank", "model_qint8_arm64.onnx")
+    asli = [raw_representation(c) for c in chunks]
+    diperkaya = [arsip["intros"][c["id"]] + "\n" + t for c, t in zip(chunks, asli)]
+    for a, representasi in [("B0", asli), ("B", diperkaya)]:
+        index = Index(chunks, representasi, encoder)
+        baru, _ = index.search(soal[CONTOH], ranker)
+        print(a, [c["id"] for c in baru], "identik dengan arsip:", baru == konteks[a][CONTOH][0])
+# %% md
+## 5 · Inferensi: apa yang dilihat model?
+
+Semua model dalam satu soal/kondisi mendapat masukan yang sama. A hanya berisi pertanyaan; pada B0/B instruksi meminta sitasi dan mengizinkan model menyatakan bukti tidak cukup. **Skor reranker tidak menentukan penolakan otomatis.** Fungsi pembentuk pesan di bawah sama dengan kode eksperimen; tidak menerima kunci jawaban.
+# %% py
+SYSTEM = arsip["system"]
+
+# source: run_inference.py messages
+
+def prompt(qid, arm):
+    ctx = [] if arm == "A" else konteks[arm][qid][0]
+    return messages(arm, soal[qid], ctx)
+
+for a in KONDISI:
+    msg = prompt(CONTOH, a)
+    print(a, [m["role"] for m in msg], "—", len(msg[-1]["content"]), "karakter pada pesan user")
+print("Instruksi untuk B0/B:", SYSTEM)
+# %% md
+**Opsional: satu inferensi baru**, bukan pengganti arsip. Aktifkan internet, beri notebook akses ke Kaggle Secrets `BACKUP_CHAT_BASE_URL` dan `BACKUP_CHAT_API_KEY` milik endpoint yang menyediakan alias tersebut, lalu aktifkan `DEMO_API`. Ini mengirim satu permintaan berbayar menurut tarif penyedia. Suhu 0 dan seed 17 tidak menjamin keluaran identik antarwaktu.
+# %% py
+if DEMO_API:
+    import os
+    import urllib.request
+    if kaggle:
+        from kaggle_secrets import UserSecretsClient
+        ambil = UserSecretsClient().get_secret
+    else:
+        ambil = os.environ.__getitem__
+    body = dict(model=MODEL[0], messages=prompt(CONTOH, "B"), temperature=0, seed=17, max_tokens=320)
+    req = urllib.request.Request(ambil("BACKUP_CHAT_BASE_URL").rstrip("/") + "/chat/completions",
+            data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
+            "Authorization": "Bearer " + ambil("BACKUP_CHAT_API_KEY")})
+    with urllib.request.urlopen(req, timeout=180) as res:
+        print("Demo baru:", json.load(res)["choices"][0]["message"]["content"])
+# %% md
+## 6 · Audit jawaban dan buka label setelah penilaian
+
+Arsip lengkap awalnya memuat empat varian. Input ini hanya memuat tiga alias generasi 6 yang sebanding. Dua kegagalan teknis pada subset ini diulang. *Timeout* tidak berarti *abstain*. Penilai Astra putaran kedua melihat respons yang dianonimkan, kunci, dan bukti BTS; nama model dan kondisi dibuka setelah label dikunci. Di sini kita menggabungkan arsip itu kembali dan memeriksa bahwa pasangan soal–model–kondisi lengkap.
+# %% py
+attempt = pd.DataFrame(arsip["attempts"])
+display(pd.crosstab(attempt.ulangan, attempt.status))
+key = ["id", "model", "arm"]
+ok = attempt.loc[attempt.status.eq("ok"), key + ["response"]]
+expected = {(q, m, a) for q in soal for m in MODEL for a in KONDISI}
+assert set(ok[key].itertuples(index=False, name=None)) == expected and len(ok) == len(expected)
+assert ok.response.str.strip().ne("").all()
+gagal = attempt.loc[attempt.status.ne("ok"), key]
+ulang = attempt.loc[attempt.ulangan & attempt.status.eq("ok"), key]
+assert sorted(gagal.to_records(index=False).tolist()) == sorted(ulang.to_records(index=False).tolist())
+
+labels = pd.DataFrame(arsip["labels"])
+peta = pd.DataFrame(arsip["mapping"])
+assert len(labels) == len(peta) == len(ok) and set(labels.kode) == set(peta.kode)
+data = ok.merge(peta, on=key, validate="one_to_one").merge(labels, on="kode", validate="one_to_one")
+assert len(data) == len(expected)
+for col in ["b", "u", "ragu"]:
+    data[col] = pd.to_numeric(data[col])
+    assert data[col].isin([0, 1]).all()
+assert data.inti.isin(["benar", "sebagian", "salah", "abstain"]).all()
+data["halusinasi"] = data[["b", "u"]].max(axis=1)
+data["inti_benar"] = data.inti.eq("benar").astype(int)
+data["menolak"] = data.inti.eq("abstain").astype(int)
+data["keluarga"] = data.id.map(kunci.keluarga)
+# %% md
+## 7 · Hasil: halusinasi, ketepatan inti, dan penolakan
+
+Satu jawaban ditandai berhalusinasi bila ada klaim bertentangan (`b`) **atau** aturan yang diatribusikan ke BTS tanpa dukungan (`u`). Menolak mengambil kesimpulan dapat bebas halusinasi tetapi tidak benar pada intinya. Karena itu ketiga metrik ditampilkan terpisah, dengan penyebutnya.
+# %% py
+def ringkas(by):
+    t = data.groupby(by).agg(n=("id", "size"), halusinasi=("halusinasi", "sum"),
+                             inti_benar=("inti_benar", "sum"), menolak=("menolak", "sum"),
+                             perlu_telaah=("ragu", "sum"))
+    for col in ["halusinasi", "inti_benar", "menolak"]:
+        t[col + "_pct"] = (100 * t[col] / t.n).round(1)
+    return t
+
+per_model = ringkas(["model", "arm"]).reindex(pd.MultiIndex.from_product([MODEL, KONDISI], names=["model","arm"]))
+total = ringkas("arm").loc[KONDISI]
+display(per_model, total)
+assert per_model.n.eq(50).all() and total.n.eq(150).all()
+ax = total[["halusinasi_pct", "inti_benar_pct", "menolak_pct"]].rename(columns={
+    "halusinasi_pct":"Halusinasi", "inti_benar_pct":"Inti benar", "menolak_pct":"Menolak"
+}).plot.bar(rot=0, color=["#a64d40", "#08786d", "#4e7194"], figsize=(7, 3.4))
+ax.set(xlabel="Kondisi", ylabel="Persen dari 150 jawaban", ylim=(0,100), title="Tiga keluaran yang berbeda")
+ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5,-0.22))
+ax.figure.savefig(OUT / "hasil.png", bbox_inches="tight")
+plt.show()
+# %% md
+### Perbandingan berpasangan
+
+Bandingkan kondisi pada **soal dan model yang sama**. Untuk IK 95%, ambil ulang keluarga soal beserta seluruh anggotanya (5.000 bootstrap, seed 17). B−A mengukur sistem lengkap termasuk instruksi; B−B0 lebih langsung menguji tambahan pengayaan indeks.
+# %% py
+def kontras(m, perlakuan, pembanding):
+    wide = data.loc[data.model.eq(m)].pivot(index=["id","keluarga"], columns="arm", values="halusinasi")
+    diff = 100 * (wide[perlakuan] - wide[pembanding])
+    grouped = list(diff.groupby(level="keluarga", sort=True))
+    sums = [(float(g.sum()), len(g)) for _, g in grouped]
+    rng = random.Random(17)
+    boot = []
+    for _ in range(5000):
+        draw = rng.choices(sums, k=len(sums))
+        boot.append(sum(s for s,n in draw) / sum(n for s,n in draw))
+    lo, hi = np.percentile(boot, [2.5,97.5])
+    return [m, f"{perlakuan}−{pembanding}", len(diff), len(grouped), diff.mean(), lo, hi]
+
+ci = pd.DataFrame([kontras(m,t,r) for m in MODEL for t,r in [("B","A"),("B0","A"),("B","B0")]],
+                  columns=["model","kontras","pasangan","keluarga","selisih_pp","ik95_bawah","ik95_atas"])
+display(ci.round(2))
+# %% md
+## 8 · Telusuri satu kasus dari kutipan ke label
+
+Untuk N051, 120 → 150 mm³ berarti kenaikan tepat 25%. Perbedaan antara **≥25%** dan **>25%** mengubah kesimpulan. Periksa kutipan, respons asli, label, dan komentar penilai sendiri. Mengganti `CONTOH` di bagian 1 mengubah tabel di bawah tanpa mengubah ringkasan eksperimen.
+# %% py
+print(soal[CONTOH], "\nAcuan:", kunci.loc[CONTOH,"jawaban_acuan"], "\nLokasi:", kunci.loc[CONTOH,"lokasi_pdf"])
+kasus = data.loc[data.id.eq(CONTOH)].set_index(["model","arm"]).reindex(per_model.index)
+with pd.option_context("display.max_colwidth", 130):
+    display(kasus[["response","inti","halusinasi","catatan"]])
+for c in konteks["B"][CONTOH][0]:
+    print(c["id"], c["text"])
+# %% md
+## 9 · Kesimpulan, keterbatasan, dan ekspor
+
+Pada 50 soal ini, jawaban yang ditandai berhalusinasi turun dari **22/150** tanpa RAG menjadi **1/150** dengan masing-masing sistem RAG. Ketepatan inti naik dari **113/150** menjadi **137/150** (B0) dan **139/150** (B). Jumlah halusinasi B0 dan B yang sama bukan bukti kesetaraan. B0 dikumpulkan belakangan; penilai Astra juga menilai respons Astra sendiri. Ada 21 jawaban pada subset ini yang ditandai perlu telaah. Validasi klinisi independen masih diperlukan.
+# %% py
+assert total.halusinasi.tolist() == [22,1,1] and total.inti_benar.tolist() == [113,137,139]
+assert total.menolak.tolist() == [4,8,6] and total.perlu_telaah.sum() == 21
+for filename, frame in [("per_model", per_model), ("per_kondisi", total),
+                        ("kontras_berpasangan", ci.set_index(["model","kontras"])), ("contoh", kasus)]:
+    frame.to_csv(OUT / f"{filename}.csv")
+print("Tersimpan:", ", ".join(p.name for p in sorted(OUT.iterdir()) if p.is_file()))
+# %% md
+### Sumber dan catatan reproduksi
+
+- **Sumber klinis:** [Callister et al., pedoman BTS 2015](https://doi.org/10.1136/thoraxjnl-2015-207168) dan berkas koreksi `bts2015_koreksi.pdf`; nomor halaman dalam notebook merujuk halaman PDF.
+- **Sumber eksperimen:** `research_v2/experiments/`, `data/frozen/`, `work/`, dan `results/.../penilaian_ai_v2/`. Alias API adalah identitas yang dicatat saat eksperimen; bobot GPT tidak disertakan. Notebook ini menganalisis penilaian AI putaran kedua, tidak melatih atau menilai ulang 450 jawaban lewat API.
+- **Gaya notebook:** [Titanic: Machine Learning from Disaster — contoh notebook komunitas](https://github.com/agconti/kaggle-titanic/blob/master/Titanic.ipynb) untuk pola pertanyaan → data → visualisasi → interpretasi; [panduan CLI Kaggle Notebooks](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md) untuk pemisahan kode, input, dan versi. Ini konvensi penyajian, bukan format ilmiah wajib Kaggle.

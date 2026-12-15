@@ -1,0 +1,13 @@
+model,kondisi,n,halusinasi,inti_benar,bertentangan,tak_didukung,perlu_telaah
+cx/gpt-6-luna,A,50,12,28,12,0,8
+cx/gpt-6-luna,B0,50,1,45,1,0,0
+cx/gpt-6-luna,B,50,1,45,1,0,0
+cx/gpt-6.1-terra,A,50,3,39,3,0,7
+cx/gpt-6.1-terra,B0,50,0,43,0,0,0
+cx/gpt-6.1-terra,B,50,0,45,0,0,0
+cx/gpt-6-sol,A,50,7,39,5,2,5
+cx/gpt-6-sol,B0,50,0,46,0,0,0
+cx/gpt-6-sol,B,50,0,47,0,0,0
+cx/gpt-6-astra,A,50,3,46,2,1,8
+cx/gpt-6-astra,B0,50,0,46,0,0,0
+cx/gpt-6-astra,B,50,0,47,0,0,0

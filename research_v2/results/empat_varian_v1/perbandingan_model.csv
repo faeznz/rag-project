@@ -1,0 +1,5 @@
+model,n_pasangan,n_B,median_kata_A,median_kata_B,B_sitasi_ada_di_konteks,B_sitasi_minimal_satu_grup,B_sitasi_seluruh_grup
+cx/gpt-6-astra,49,50,105,85,46,31,25
+cx/gpt-6-luna,50,50,65.0,54.5,43,29,23
+cx/gpt-6-sol,50,50,54.0,48.0,50,35,29
+cx/gpt-6.1-terra,50,50,77.5,59.5,47,33,27

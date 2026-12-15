@@ -1,0 +1,1 @@
+{"jumlah_soal": 50, "penugasan": 400, "per_model": {"cx/gpt-6-luna": {"A": {"ok": 50}, "B": {"ok": 50}}, "cx/gpt-6.1-terra": {"A": {"ok": 50}, "B": {"ok": 50}}, "cx/gpt-6-sol": {"A": {"ok": 50}, "B": {"ok": 50}}, "cx/gpt-6-astra": {"A": {"ok": 49, "gagal_teknis": 1}, "B": {"ok": 50}}}}

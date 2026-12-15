@@ -23,7 +23,7 @@ research/.venv/bin/python research/experiments/audit200.py research/results/batc
 
 ```sh
 uv run --no-project --env-file .env research/.venv/bin/python research/experiments/run.py \
-  --provider api --batch200 research/data/batch200/soal.csv --reuse-rag-from research/results/batch200_v1 \
+  --provider api --batch200 research/data/batch200/soal.csv --reuse-rag-from research/results/batch200_v2 \
   --out research/results/batch200_ulangan
 ```
 

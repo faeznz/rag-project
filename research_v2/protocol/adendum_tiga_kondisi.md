@@ -1,0 +1,7 @@
+# Adendum prospektif untuk pengumpulan RAG biasa (B0)
+
+Setelah audit run A/B `empat_varian_v1` dan sebelum generasi B0, desain diperluas dengan 200 penugasan B0. Rilis awal, kunci, respons, kegagalan teknis dan lembar telaah asli dipertahankan. B0 adalah gelombang pengumpulan tambahan, bukan bagian dari pengacakan A/B awal. Perbedaan waktu dan kemungkinan perubahan layanan di balik alias perlu disebut dalam interpretasi.
+
+Untuk 50 soal dan keempat model yang sama, B0 menggunakan teks indeks asli tanpa pengantar AI. Selain itu konfigurasi retrieval, reranker, lima kutipan, instruksi, endpoint, suhu, seed, dan batas token sama dengan B. Konteks B0 ditentukan sekali per soal untuk keempat model. Run gabungan mempertahankan seluruh 400 catatan asli termasuk timeout, lalu menambahkan 200 penugasan B0. Tidak ada penggantian jawaban atas dasar isinya.
+
+Penilaian isi tetap mengikuti rubrik beku. Acak kembali seluruh respons berhasil pada satu lembar tanpa label kondisi dan model, sebelum penilaian. Per model, sajikan jumlah respons berhalusinasi / jumlah yang dinilai dan proporsinya pada A, B0 dan B. Hitung **B−A** (perbandingan utama semula), **B0−A** (RAG biasa vs tanpa RAG), dan **B−B0** (kontribusi pengayaan), dengan penyebut pasangan lengkap masing-masing, selisih poin persentase dan IK bootstrap keluarga menurut Bab III. Kegagalan teknis bukan halusinasi. IK marginal, bukan uji simultan pemeringkatan model. Tingkat halusinasi menunggu anotasi; kecocokan ID sitasi tidak menggantikannya.

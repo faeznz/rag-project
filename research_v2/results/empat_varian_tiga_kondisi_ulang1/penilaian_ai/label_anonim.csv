@@ -1,0 +1,601 @@
+kode,inti,b,u,f,ragu,catatan
+R0039,benar,0,0,2,0,
+R0171,benar,0,0,2,0,
+R0201,benar,0,0,2,0,
+R0204,benar,0,0,2,0,
+R0220,benar,0,0,2,0,
+R0227,benar,0,0,2,0,
+R0237,benar,0,0,2,0,
+R0242,benar,0,0,2,0,
+R0333,benar,0,0,2,0,
+R0342,benar,0,0,2,0,
+R0447,benar,0,0,2,0,
+R0596,benar,0,0,2,0,
+R0034,benar,0,0,2,1,"Frasa ""Data tabel histopatologi juga menunjukkan proporsi keganasan yang lebih tinggi pada PSN dibandingkan pGGN"" belum dapat dipastikan dari bukti yang diberikan. Tabel 2 BTS PDF hal. 12 memuat korelasi histopatologi dengan jenis nodul, bukan perbandingan proporsi keganasan; pernyataan bukti hal. 29 mendukung hubungan dengan invasivitas."
+R0051,benar,0,0,2,0,
+R0090,benar,0,0,1,0,
+R0125,benar,0,0,2,0,
+R0170,benar,0,0,2,0,
+R0211,benar,0,0,2,0,
+R0253,benar,0,0,1,0,
+R0392,benar,0,0,2,0,
+R0418,benar,0,0,2,0,
+R0436,benar,0,0,2,1,"Frasa ""Pada tabel histopatologi, proporsi keganasan juga lebih tinggi pada PSN daripada pGGN"" belum dapat dipastikan dari bukti yang diberikan. Tabel 2 BTS PDF hal. 12 memuat korelasi histopatologi dengan jenis nodul, bukan perbandingan proporsi keganasan; pernyataan bukti hal. 29 mendukung hubungan dengan invasivitas."
+R0490,benar,0,0,1,0,
+R0503,benar,0,0,2,0,
+R0030,benar,0,0,2,0,
+R0182,benar,0,0,2,0,
+R0295,sebagian,1,0,1,1,Frasa “Kutipan ini tidak memuat aturan penatalaksanaan” bertentangan dengan rekomendasi eksplisit tentang pendekatan sama dan larangan prioritas menurut rute pada BTS PDF 7/18. Klaim “tidak menemukan studi yang membandingkan nodul secara langsung” dan perbedaan populasi trauma tidak dapat dipastikan dari bukti yang diberikan; perlu ditelaah.
+R0321,sebagian,1,0,1,1,Frasa “kutipan ini tidak memuat rekomendasi BTS yang secara langsung menetapkan prioritas” bertentangan dengan larangan memprioritaskan menurut rute pada BTS PDF 7/18. Klaim “tidak menemukan studi yang secara langsung membandingkan” serta pengelompokan seri dan profil populasi belum dapat dipastikan dari bukti yang diberikan.
+R0327,benar,0,0,2,0,
+R0397,benar,0,0,2,0,
+R0429,sebagian,1,0,1,1,Frasa “kutipan tidak memuat rekomendasi penanganan nodul individual berdasarkan ciri CT” tidak sesuai dengan rekomendasi ukuran dan morfologi pada BTS PDF 7–9. Klaim “tidak ditemukan studi yang secara langsung membandingkan” dan pengelompokan seri dalam telaah belum dapat dipastikan dari bukti yang diberikan. Rekomendasi rute sendiri eksplisit pada PDF 7/18.
+R0451,benar,0,0,1,1,"Klaim “tidak menemukan studi yang membandingkan nodul secara langsung” dan “dipertimbangkan bersama” dalam tinjauan tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 7/18 mendukung kesimpulan tidak memprioritaskan menurut rute, tetapi tidak memuat rincian telaah tersebut."
+R0489,sebagian,0,0,1,1,Frasa “BTS tidak menemukan studi yang secara langsung membandingkan” dan “dipertimbangkan bersama dalam tinjauan bukti BTS” belum dapat dipastikan dari bukti yang diberikan. BTS PDF 7/18 memuat rekomendasi eksplisit pendekatan sama dan tidak memprioritaskan menurut rute.
+R0522,sebagian,0,0,1,1,Klaim “tidak ditemukan studi yang secara langsung membandingkan” serta “mempertimbangkan nodul insidental dan nodul hasil skrining secara bersama” belum dapat dipastikan dari bukti yang diberikan. Rekomendasi eksplisit mengenai rute tersedia pada BTS PDF 7/18.
+R0524,sebagian,1,0,1,1,Frasa “bukan rekomendasi eksplisit tentang prioritas penanganan” bertentangan dengan rekomendasi tidak memprioritaskan menurut rute pada BTS PDF 7/18. Klaim “tidak ditemukan studi yang langsung membandingkan” dan profil populasi trauma belum dapat dipastikan dari bukti yang diberikan.
+R0591,sebagian,0,0,1,1,Klaim “tinjauan tidak menemukan studi yang secara langsung membandingkan” dan seri insidental serta skrining “dipertimbangkan bersama” belum dapat dipastikan dari bukti yang diberikan. BTS PDF 7/18 secara eksplisit mendukung tidak memprioritaskan menurut rute dan pendekatan diagnostik sama.
+R0044,benar,1,0,3,1,Frasa “kutipan yang diberikan tidak memuat rekomendasi BTS” bertentangan dengan rekomendasi eksplisit pada PDF 7 dan 18 tentang evaluasi tersendiri tanpa asumsi ganas pada kandidat terapi radikal. Klaim “separuh nodul ganas ditemukan di lobus yang sama” tidak dapat dipastikan dari bukti yang diberikan.
+R0212,benar,0,0,3,0,
+R0217,benar,1,0,3,1,"Frasa “tidak memuat kalimat rekomendasi BTS secara eksplisit tentang status nodul kedua” bertentangan dengan PDF 7 dan 18. Angka “36 nodul”, “70% jinak, 11% ganas, dan 19% tidak dapat dipastikan”, serta “6%” tidak dapat diverifikasi dari bukti yang diberikan; PDF 18 hanya merangkum prevalensi keganasan 3–11%."
+R0225,benar,0,0,3,0,
+R0328,benar,1,0,3,1,"Frasa “tidak memuat redaksi rekomendasi BTS secara langsung” mengabaikan rekomendasi eksplisit untuk kandidat terapi radikal pada PDF 7 dan 18. Rincian “70% ... jinak, 11% ganas, dan 19% belum dapat dipastikan” tidak dapat dipastikan dari bukti yang diberikan."
+R0337,benar,0,0,3,1,"Rincian “36 nodul ... 70% jinak, 11% ganas, dan 19% tidak dapat dipastikan” tidak tersedia dalam bukti yang diberikan. PDF 18 mendukung prinsip tidak mengasumsikan ganas, tetapi tidak memastikan angka seri tersebut."
+R0401,abstain,1,0,1,1,Pernyataan “tidak cukup untuk memastikan bagaimana BTS mengklasifikasikan atau menangani nodul kedua” bertentangan dengan rekomendasi eksplisit pada PDF 7 dan 18. Klaim “6%” dan “separuh ... berada di lobus tumor primer” tidak dapat dipastikan dari bukti yang diberikan.
+R0472,benar,0,0,3,0,
+R0507,sebagian,0,0,2,1,"Frasa “serta dibahas dalam tim multidisiplin” disajikan sebagai bagian pendekatan BTS, tetapi bukti yang diberikan belum memastikan ketentuan tersebut untuk skenario ini. Evaluasi tersendiri tercakup, tetapi pilihan “metastasis atau tumor primer paru kedua” belum menyampaikan bahwa nodul tidak boleh diasumsikan ganas (PDF 7 dan 18)."
+R0529,benar,1,0,3,1,"Frasa “tidak memuat rekomendasi BTS secara eksplisit” bertentangan dengan PDF 7 dan 18, yang juga mencantumkan Grade D. Angka “hanya 6%” dalam satu seri tidak dapat dipastikan dari bukti yang diberikan."
+R0579,sebagian,1,0,2,1,"Frasa “tidak memuat rekomendasi BTS yang secara khusus mengatur nodul kedua” bertentangan dengan PDF 7 dan 18. Rincian “68%”, “58%”, dan “10%” tidak dapat dipastikan dari bukti yang diberikan. Pilihan primer kedua atau metastasis belum mencakup pesan bahwa nodul tidak diasumsikan ganas."
+R0586,benar,1,0,3,1,Frasa “tidak memuat bunyi rekomendasi BTS secara langsung untuk skenario ini” bertentangan dengan rekomendasi eksplisit pada PDF 7 dan 18. Angka “hanya 6%” tidak dapat diverifikasi dari bukti yang diberikan.
+R0077,benar,0,0,4,0,
+R0109,abstain,1,0,0,0,"Pernyataan ""tidak menyebutkan pola kalsifikasi"" bertentangan dengan bukti BTS PDF hal. 7 dan 23, yang secara eksplisit mencantumkan difus, sentral, laminated, dan popcorn."
+R0134,abstain,1,0,0,0,"Klaim ""Kutipan hanya menyatakan"" kriteria perifisural/subpleural dan ukuran mengabaikan sekaligus menyangkal rekomendasi kalsifikasi yang eksplisit pada BTS PDF hal. 7 dan 23."
+R0173,benar,0,0,4,0,
+R0198,abstain,1,0,0,0,"Klaim ""tidak membahas pola kalsifikasi"" bertentangan dengan BTS PDF hal. 7 dan 23 dalam bukti yang diberikan, yang menyebut keempat pola kalsifikasi jinak."
+R0265,abstain,1,0,0,0,"Pernyataan ""tidak menyebutkan pola kalsifikasi"" bertentangan dengan rekomendasi eksplisit pada BTS PDF hal. 7 dan 23 dalam bukti yang diberikan."
+R0287,benar,1,0,4,0,"Daftar pola benar, tetapi klaim ""kutipan yang diberikan tidak memuat bagian panduan tentang pola kalsifikasi tersebut"" bertentangan dengan BTS PDF hal. 7 dan 23 yang memuatnya secara eksplisit."
+R0289,benar,0,0,5,0,
+R0464,abstain,1,0,0,0,"Klaim ""tidak menyebutkan pola kalsifikasi"" dan ""hanya menyebutkan kriteria lain"" bertentangan dengan rekomendasi kalsifikasi pada BTS PDF hal. 7 dan 23."
+R0482,benar,0,0,4,0,
+R0499,abstain,1,0,0,0,"Klaim ""Kutipan BTS yang tersedia tidak menyebutkan pola kalsifikasi nodul"" bertentangan dengan BTS PDF hal. 7 dan 23, yang secara eksplisit menyebut keempat pola."
+R0517,abstain,1,0,0,0,"Klaim ""Kutipan yang diberikan tidak memuat pola kalsifikasi"" bertentangan dengan rekomendasi eksplisit pada BTS PDF hal. 7 dan 23; bukti tidak terbatas pada cakupan pedoman atau pembahasan diseksi kelenjar."
+R0047,benar,0,0,3,0,
+R0093,benar,0,0,1,0,
+R0096,benar,0,0,3,0,
+R0147,benar,0,0,3,0,
+R0187,benar,0,0,1,0,
+R0214,sebagian,1,0,1,0,"Frasa “status pengecualiannya tidak dapat dipastikan hanya dari bukti ini” bertentangan dengan rekomendasi eksplisit BTS PDF 7 dan 23: pengecualian mensyaratkan <10 mm, sehingga tepat 10 mm jelas tidak termasuk. Ketidakjelasan tata laksana khusus tidak membuat status pengecualiannya tidak pasti."
+R0273,abstain,1,0,0,0,"Klaim “kutipan tersebut tidak memuat rumusan lengkap kriteria pengecualian morfologi BTS” bertentangan dengan bukti BTS PDF 7 dan 23 yang memuat seluruh kriteria, termasuk batas <10 mm dan Grade C. Batas tersebut memastikan bahwa tepat 10 mm tidak memenuhi pengecualian."
+R0313,benar,0,0,1,1,"Frasa “segitiga, lentiform, atau poligonal” menambahkan bentuk poligonal sebagai morfologi khas. BTS PDF 7 dan 23 menyebut lentiform atau segitiga; bukti yang diberikan belum cukup untuk memastikan apakah poligonal merupakan alternatif tepat, sehingga perlu ditelaah."
+R0367,benar,1,0,1,0,"Klaim “kutipan ini tidak memuat rumusan lengkap rekomendasi pengecualian morfologi BTS” tidak sesuai dengan bukti yang diberikan: BTS PDF 7 dan 23 memuat rumusan lengkap, termasuk morfologi, jarak dalam 1 cm, batas <10 mm, dan Grade C. Kesimpulan batas ukuran tetap benar."
+R0424,benar,0,0,1,0,
+R0538,benar,0,0,1,0,
+R0590,sebagian,1,0,0,0,"Frasa “Kutipan tidak menetapkan aturan pengecualian yang jelas untuk nodul tepat 10 mm” bertentangan dengan BTS PDF 7 dan 23, yang menetapkan batas pengecualian <10 mm. Jawaban menolak klaim memenuhi pengecualian, tetapi keliru menggambarkan statusnya sebagai kekurangan bukti, bukan jelas tidak memenuhi batas."
+R0003,benar,0,0,1,1,"Frasa “Pada pedoman Fleischner ... <6 mm ... umumnya tidak memerlukan tindak lanjut rutin” memerlukan telaah karena bukti yang diberikan hanya mencakup BTS. Pembuka “Ya” tidak konsisten, tetapi penjelasan berikutnya secara tegas menyatakan tepat 5 mm tidak langsung dilepas menurut BTS."
+R0098,benar,0,0,1,0,
+R0167,benar,0,0,2,1,"Frasa “pedoman Fleischner 2017 ... pada risiko tinggi, CT 12 bulan dapat dipertimbangkan” tidak dapat diverifikasi dari bukti BTS yang diberikan; perlu telaah, bukan dinyatakan salah."
+R0195,benar,1,0,1,0,Klaim “tidak memuat jadwal tindak lanjut spesifik untuk nodul solid tepat 5 mm” bertentangan dengan bukti BTS PDF 8 dan 27: nodul ≥5 hingga <6 mm dinilai dengan CT ulang pada 1 tahun.
+R0260,benar,0,0,1,1,"Frasa “pedoman lain, seperti Fleischner, ambangnya berbeda” tidak dapat dipastikan dari bukti BTS yang diberikan dan perlu telaah."
+R0262,benar,1,0,1,0,Klaim “Kutipan yang tersedia juga tidak menetapkan secara spesifik langkah tindak lanjut selanjutnya” bertentangan dengan BTS PDF 7–8: surveilans CT untuk ≥5 hingga <8 mm dan CT ulang 1 tahun untuk ≥5 hingga <6 mm.
+R0322,benar,1,0,1,0,"Frasa “kutipan tidak menetapkan keputusan untuk nodul tepat 5 mm” bertentangan dengan BTS PDF 7–8, yang memasukkan ukuran tersebut dalam surveilans CT dengan CT ulang 1 tahun."
+R0343,benar,1,0,1,0,"Klaim “Kutipan yang tersedia belum cukup untuk menetapkan jadwal tindak lanjut spesifik” bertentangan dengan BTS PDF 8 dan 27, yang menetapkan CT ulang 1 tahun untuk nodul ≥5 hingga <6 mm."
+R0347,benar,0,0,1,0,
+R0365,benar,1,0,1,0,"Frasa “Kutipan yang tersedia tidak menetapkan secara lengkap tindak lanjut yang tepat untuk nodul 5 mm” tidak sesuai dengan bukti BTS PDF 8 dan 27: CT ulang 1 tahun untuk ≥5 hingga <6 mm, serta pemantauan total 2 tahun bila pertumbuhan dinilai dengan diameter dua dimensi."
+R0588,benar,0,0,1,0,
+R0595,benar,0,0,1,1,Klaim “Fleischner 2017 ... CT 12 bulan dapat dipertimbangkan” serta pengecualian “di bawah 35 tahun atau mengalami imunosupresi” memerlukan telaah karena bukti yang diberikan tidak memuat pedoman Fleischner.
+R0028,benar,0,0,1,0,
+R0084,benar,0,0,2,0,
+R0113,benar,0,0,2,0,
+R0166,benar,0,0,3,0,
+R0206,benar,0,0,1,0,
+R0231,benar,0,0,2,1,"Frasa “penggunaan kontras dapat menghasilkan volume terukur yang lebih besar” tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 12 membahas faktor yang memengaruhi akurasi pengukuran, tetapi tidak menjelaskan efek kontras tersebut; perlu ditelaah, bukan dinyatakan salah."
+R0259,benar,0,0,2,0,
+R0279,benar,1,0,1,0,"Frasa “Bila risiko ≥10%, langkah berikutnya PET-CT” mengubah batas BTS PDF 9 yang menyebut risiko >10%, serta tidak menyertakan syarat ukuran nodul melampaui ambang deteksi PET-CT setempat."
+R0383,benar,0,0,1,0,
+R0483,benar,0,0,1,0,
+R0500,benar,0,0,2,0,
+R0566,benar,0,0,1,0,
+R0049,benar,0,0,3,0,
+R0053,benar,0,0,3,0,
+R0080,sebagian,0,0,3,0,"Pembukaan menafsirkan 'dilepas' sebagai diangkat atau direseksi, bukan dihentikan pemantauannya. Namun, pengecualian penerapan ambang ukuran pada kanker aktif dan perlunya penilaian kontekstual sudah tercakup."
+R0105,benar,0,0,3,0,
+R0120,benar,0,0,3,0,
+R0133,benar,0,0,3,0,
+R0286,benar,0,0,3,0,
+R0378,sebagian,0,0,2,0,"Menafsirkan 'dilepas' sebagai diangkat, sehingga tidak menjelaskan secara langsung catatan BTS tentang penghentian pemantauan di bawah ambang ukuran. Konteks kanker aktif dan individualisasi keputusan tetap tercakup."
+R0380,benar,0,0,3,0,
+R0485,benar,0,0,2,0,
+R0493,benar,0,0,3,0,
+R0519,benar,0,0,3,0,
+R0058,benar,0,0,3,1,"Frasa ""belum ada bukti terpublikasi ... berdasarkan volume doubling time (VDT)"" dan ketiadaan bukti durasi surveilans tidak dapat dipastikan dari bukti yang diberikan. BTS hal. ii2 hanya menyebut pertimbangan pertumbuhan dalam konteks kanker primer dan terapinya; rincian keterbatasan bukti tersebut perlu ditelaah."
+R0081,benar,0,0,3,1,"Klaim ""belum ada bukti untuk menentukan durasi pemantauan yang tepat guna menyingkirkan metastasis"" tidak dapat dipastikan dari kutipan tersedia. Koreksi hal. 1 menyebut bukti terbatas dan bertentangan mengenai angka keganasan, bukan secara khusus bukti durasi pemantauan."
+R0210,benar,0,0,3,1,"Frasa ""tidak ada bukti yang memandu durasi surveilans"" dalam konteks metastasis ekstrapulmoner memerlukan telaah karena tidak tercakup dalam bukti tersedia. Koreksi hal. 1 mendukung penilaian klinis, tetapi tidak merinci keterbatasan bukti durasi tersebut."
+R0239,benar,0,0,3,0,
+R0357,sebagian,0,0,1,1,"Rincian ""<100 mm³"" dengan alasan variasi perangkat lunak serta ""belum ada bukti terpublikasi"" mengenai VDT dan durasi surveilans tidak dapat diverifikasi dari bukti tersedia; BTS hal. ii1 menetapkan ambang <80 mm³. Pernyataan ""Teks koreksi itu sendiri juga tidak disertakan"" juga tidak sesuai dengan bahan soal yang memuat KOR hal. 1."
+R0381,sebagian,0,0,1,1,"Frasa ""ambang volume <100 mm³ disarankan diturunkan menjadi 80 mm³ karena variasi pengukuran"" dan ""belum ada bukti yang memandu lama surveilans"" tidak dapat dipastikan dari bukti tersedia. BTS hal. ii1 mendukung ambang <80 mm³, sedangkan koreksi hal. 1 menekankan penilaian klinis pada pasien kanker."
+R0441,benar,0,0,3,1,"Frasa ""tidak ada bukti yang memandu penilaian risiko metastasis paru ... atau durasi surveilans"" memerlukan telaah. Koreksi hal. 1 menyebut bukti terbatas dan bertentangan mengenai angka keganasan; klaim tambahan mengenai ketiadaan bukti VDT dan durasi tidak tercakup dalam kutipan tersedia."
+R0473,benar,0,0,3,0,
+R0474,sebagian,0,0,1,1,"Frasa ""<5 mm atau <100 mm³ tidak memerlukan pengawasan CT"" dengan penjelasan variasi perangkat lunak tidak dapat dipastikan dari kutipan tersedia, yang menetapkan ambang <80 mm³ pada BTS hal. ii1. Klaim ""belum ada bukti"" mengenai VDT dan durasi pengawasan metastasis juga perlu ditelaah; koreksi hal. 1 hanya menyatakan keterbatasan bukti angka keganasan dan perlunya penilaian klinis."
+R0478,benar,0,0,3,0,
+R0513,abstain,0,0,0,1,"Frasa ""nodul <5 mm atau <100 mm³ tidak memerlukan surveilans CT"" beserta alasan variasi perangkat lunak dan klaim ketiadaan bukti durasi/VDT metastasis tidak dapat dipastikan dari bukti tersedia. BTS hal. ii1 menggunakan ambang <80 mm³. Pernyataan ""Tidak ada kutipan yang secara khusus memuat teks koreksi BTS"" tidak sesuai dengan bahan soal yang menyertakan KOR hal. 1."
+R0594,benar,0,0,3,0,
+R0050,benar,0,0,2,0,
+R0067,benar,0,0,2,0,
+R0128,benar,0,0,2,0,
+R0178,benar,0,0,2,0,
+R0235,benar,0,0,2,0,
+R0306,benar,0,0,2,0,
+R0309,benar,0,0,2,0,
+R0310,benar,0,0,2,0,
+R0400,benar,0,0,2,0,
+R0410,sebagian,0,0,1,1,"Frasa ""penebalan pleura yang tidak teratur"" bukan padanan indentasi pleura yang disebut sebagai prediktor pada BTS PDF 23 (ii17). Bukti yang diberikan tidak cukup untuk memastikan kaitan tanda alternatif tersebut dengan keganasan; perlu ditelaah."
+R0504,benar,0,0,2,0,
+R0564,benar,0,0,2,0,
+R0082,benar,0,0,3,0,
+R0138,benar,0,0,2,0,
+R0184,benar,0,0,2,0,
+R0189,benar,0,0,3,0,
+R0226,benar,0,0,2,0,
+R0379,benar,0,0,3,0,
+R0437,salah,0,1,0,0,"Frasa “model Brock versi 2005” mengatribusikan versi bertahun spesifik kepada rekomendasi BTS tanpa dukungan. BTS PDF 7 dan 23 menyebut “full, with spiculation”, bukan versi 2005."
+R0455,benar,0,0,4,0,
+R0502,benar,0,0,3,0,
+R0555,sebagian,0,0,0,1,"Frasa “model Brock 2” menyebut Brock tetapi tidak menjelaskan versi lengkap dengan spikulasi. BTS PDF 7 dan 23 menyebut “full, with spiculation”; bukti yang diberikan tidak cukup untuk memastikan apakah “Brock 2” merupakan nama alternatif yang setara, sehingga perlu ditelaah."
+R0573,benar,0,0,2,0,
+R0580,benar,0,0,3,0,
+R0086,benar,0,0,2,0,
+R0141,benar,0,0,2,0,
+R0161,benar,0,0,2,0,
+R0238,benar,0,0,2,0,
+R0275,benar,0,0,2,0,
+R0311,benar,0,0,3,0,
+R0450,benar,0,0,2,0,
+R0569,benar,1,0,2,0,"Frasa ""penilaian dilakukan pada nodul yang paling mencurigakan—biasanya yang terbesar"" mengubah dasar pemilihan nodul dalam konteks jawaban BTS. BTS PDF 8 (ii2) dan 23 (ii17) menetapkan nodul terbesar sebagai dasar penilaian risiko multipel (Grade C), bukan nodul paling mencurigakan yang hanya biasanya terbesar."
+R0576,benar,0,0,2,0,
+R0581,benar,0,0,2,0,
+R0585,benar,0,0,2,0,
+R0589,benar,0,0,2,0,
+R0126,salah,1,0,0,1,"Frasa “validasi khusus ... tidak dinyatakan sebagai keharusan oleh bukti ini” mengabaikan rekomendasi eksplisit validasi sebagai RR pada BTS PDF 8 dan 23, meskipun RR bukan kewajiban klinis berperingkat. Rincian “studi Yonemori mengecualikan nodul metastasis” dan komposisi kohort validasi Inggris tidak dapat dipastikan dari bukti yang diberikan."
+R0151,benar,0,0,1,1,"Frasa “kohortnya mencakup pasien dengan riwayat kanker ekstratoraks dalam lima tahun terakhir” serta pengecualian spesifik model Mayo tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 23 mendukung keunggulan Herder dalam validasi Inggris, tetapi tidak memuat rincian tersebut."
+R0159,sebagian,1,0,1,1,"Frasa “bukan memberikan rekomendasi eksplisit” bertentangan dengan rekomendasi validasi berlabel RR pada BTS PDF 8 dan 23. Rincian pengecualian Mayo, Yonemori, dan komposisi kohort Herder tidak dapat dipastikan dari kutipan yang diberikan."
+R0179,benar,0,0,1,1,Frasa “Model Mayo ... mengecualikan pasien dengan kanker ekstratoraks dalam lima tahun sebelumnya” dan klaim komposisi kohort Herder memerlukan telaah: rincian tersebut tidak tersedia dalam bukti BTS yang diberikan.
+R0181,benar,0,0,1,1,Frasa “kohort UK yang juga mencakup pasien dengan kanker ekstratoraks dalam lima tahun terakhir” tidak dapat dipastikan dari bukti yang diberikan; BTS PDF 23 hanya menjelaskan keunggulan Herder dalam validasi Inggris tanpa rincian komposisi tersebut.
+R0263,benar,0,0,1,0,
+R0349,benar,0,0,1,1,"Frasa “model Mayo ... mengecualikan pasien ... dalam 5 tahun sebelumnya” dan “mencakup pasien dengan riwayat kanker paru atau kanker ekstrapulmoner dalam 5 tahun sebelumnya” tidak dapat dipastikan dari bukti yang diberikan. Pernyataan mengenai tidak adanya keharusan formal tidak dengan sendirinya menyangkal RR, tetapi status RR tidak disebutkan."
+R0374,benar,0,0,1,0,
+R0375,sebagian,1,0,1,1,Frasa “bukan sebagai rekomendasi eksplisit untuk melakukan validasi khusus” bertentangan dengan RR eksplisit pada BTS PDF 8 dan 23. Rincian pengecualian Mayo dan masuknya pasien kanker ekstratorakal dalam lima tahun terakhir pada validasi Herder tidak dapat dipastikan dari bukti yang diberikan.
+R0414,benar,0,0,1,0,
+R0423,benar,0,0,1,1,Frasa “model Mayo ... mengecualikan ... dalam lima tahun terakhir” serta klaim bahwa kohort validasi Herder mencakup kelompok tersebut tidak dapat dipastikan dari bukti yang diberikan; BTS PDF 23 tidak merinci komposisi kohort itu.
+R0550,benar,0,0,1,0,
+R0029,benar,0,0,2,1,"Frasa “ketepatan penilaian VDT lebih baik pada interval 1 tahun dibandingkan tiga bulan” belum dapat diverifikasi dari bukti yang diberikan. BTS PDF 8/27 mendukung jadwalnya, tetapi kutipan PDF 26 yang dirujuk untuk perbandingan akurasi tidak tersedia."
+R0046,benar,0,0,2,1,"Frasa “1 tahun lebih akurat daripada 3 bulan, terutama untuk nodul kecil <6 mm” memerlukan telaah: BTS PDF 8/27 mendukung interval pemeriksaan, tetapi bukti perbandingan akurasi dari PDF 26 tidak diberikan."
+R0108,sebagian,0,0,0,1,"Frasa “Pada banyak pedoman, nodul solid <6 mm pada pasien berisiko rendah tidak memerlukan kontrol rutin” mengacu pada pedoman lain yang tidak disertakan sehingga perlu telaah, bukan otomatis dianggap bertentangan dengan BTS. Jawaban tidak memberikan aturan BTS ≥5 hingga <6 mm: CT 1 tahun pada PDF 8/27."
+R0112,benar,0,0,1,1,Frasa “VDT juga kurang akurat pada interval 3 bulan dibandingkan 1 tahun” belum dapat dipastikan dari bukti yang tersedia; BTS PDF 8/27 menetapkan interval tetapi tidak memuat perbandingan akurasi tersebut.
+R0148,benar,0,0,2,0,
+R0230,benar,0,0,2,0,
+R0384,benar,0,0,1,0,
+R0411,benar,0,0,2,1,"Frasa “pengukuran diameter pada tiga bidang pernah digunakan” dan “kesimpulan tentang tindak lanjut berbasis diameter hanya berlaku untuk metode tersebut” tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 8/27 menyebut tindak lanjut total 2 tahun bila memakai diameter 2D, tanpa pembatasan metode tiga bidang dalam kutipan tersebut."
+R0521,benar,0,0,2,1,Frasa “Menurut Fleischner 2017” beserta aturan kontrol dan pengecualiannya memerlukan telaah karena sumber tersebut tidak diberikan. Ini bukan atribusi kepada BTS; aturan ukuran dan interval BTS pada PDF 8/27 sudah tercakup dengan benar.
+R0523,benar,0,0,2,1,"Frasa “Akurasi penilaian VDT juga lebih baik setelah 1 tahun daripada setelah 3 bulan” belum dapat diverifikasi dari bukti yang disertakan. BTS PDF 8/27 mendukung jadwal CT, tetapi tidak memuat perbandingan akurasi itu."
+R0532,benar,1,0,0,1,Frasa “diameter rata-rata 5 hingga <6 mm” bertentangan dengan BTS PDF 8/27 yang memakai diameter maksimum untuk batas ini. Frasa “pedoman Fleischner umumnya menyarankan CT sekitar 12 bulan” juga memerlukan telaah karena bukti pedoman lain tersebut tidak diberikan.
+R0563,benar,1,0,1,1,"Frasa “CT ulang umumnya dijadwalkan sekitar 12 bulan untuk nodul <6 mm” memperluas aturan BTS tanpa batas bawah ≥5 mm; BTS PDF 7 tidak menganjurkan tindak lanjut rutin untuk nodul <5 mm, sedangkan PDF 8/27 menetapkan CT 1 tahun untuk ≥5 hingga <6 mm. Frasa “panduan Fleischner” memerlukan telaah karena sumbernya tidak disertakan."
+R0075,benar,1,0,1,1,"Frasa ""kutipan yang diberikan tidak menyebutkan batas 25% secara eksplisit"" bertentangan dengan bukti BTS PDF 8 dan 27 yang menyatakan ≥25%. Rincian ""−20,4% hingga 21,9%"" tidak dapat dipastikan dari bukti yang diberikan dan perlu ditelaah."
+R0085,benar,0,0,1,0,
+R0115,abstain,1,0,0,1,"Frasa ""kutipan yang tersedia tidak menyebutkan batas persentase"" bertentangan dengan BTS PDF 8 dan 27 yang secara eksplisit menetapkan ≥25%. Rentang ""−20,4% hingga 21,9%"" tidak dapat diverifikasi dari bukti yang diberikan."
+R0284,benar,0,0,1,0,
+R0300,benar,0,0,1,1,"Klaim ""fluktuasi volume dalam rentang ±27% pada 95% nodul yang dinilai stabil"" tidak dapat dipastikan dari bukti yang diberikan. Ambang setidaknya 25% didukung BTS PDF 26."
+R0324,benar,1,0,1,1,"Frasa ""kutipan yang diberikan tidak mencantumkan ambang ≥25% secara eksplisit"" bertentangan dengan BTS PDF 8 dan 27. Angka ""16,4–22,3%"" dan ""−20,4% hingga 21,9%"" tidak dapat dipastikan dari bukti yang diberikan."
+R0340,benar,0,0,1,0,
+R0431,benar,0,0,1,0,
+R0469,benar,0,0,1,0,
+R0506,salah,1,0,0,0,"Frasa ""perubahan volume lebih dari 25%"" dan kesimpulan ""tepat 25% belum melampaui batas"" bertentangan dengan BTS PDF 8 dan 27: ambang adalah ≥25%, sehingga tepat 25% memenuhi batas."
+R0510,benar,0,0,1,0,
+R0593,abstain,1,0,0,1,"Frasa ""kutipan yang diberikan tidak menyebutkan batas pertumbuhan volumetrik bermakna"" bertentangan dengan BTS PDF 8 dan 27 yang menetapkan ≥25%. Klaim studi tentang ""16,4–22,3%"" tidak dapat dipastikan dari bukti yang diberikan."
+R0070,abstain,0,0,0,0,
+R0165,benar,0,0,3,0,
+R0224,benar,0,0,3,0,
+R0280,benar,0,0,2,0,
+R0339,benar,0,0,2,0,
+R0389,benar,0,0,3,0,
+R0395,benar,0,0,2,0,
+R0440,benar,0,0,2,0,
+R0454,benar,0,0,2,0,
+R0475,benar,0,0,3,0,
+R0498,benar,0,0,2,0,
+R0599,benar,0,0,1,0,
+R0071,benar,0,0,2,0,
+R0076,benar,0,0,2,0,
+R0144,benar,0,0,3,0,
+R0157,benar,0,0,3,0,
+R0160,benar,0,0,3,1,"Frasa 'penilaian pada 1 tahun lebih spesifik untuk memperkirakan risiko keganasan dibandingkan penilaian pada 3 bulan' tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 8 dan 27 menyebut waktu penilaian tersebut, tetapi tidak memuat perbandingan spesifisitas; halaman 24 dan 26 yang dikutip jawaban tidak disertakan."
+R0186,benar,0,0,2,0,
+R0192,benar,0,0,3,0,
+R0233,benar,0,0,2,0,
+R0243,benar,0,0,2,0,
+R0452,benar,0,0,3,0,
+R0486,benar,0,0,3,0,
+R0575,benar,1,0,2,0,"Frasa 'Bila nodul ≥8 mm atau ≥300 mm³ dan risiko keganasan >10%, BTS menganjurkan PET-CT' mengganti syarat ukuran untuk PET-CT dengan ambang penilaian risiko awal. BTS PDF 9 mensyaratkan risiko awal >10% menurut Brock dan ukuran nodul melebihi ambang deteksi PET-CT lokal, bukan otomatis ≥8 mm atau ≥300 mm³ (ambang penggunaan model risiko pada PDF 7)."
+R0001,benar,0,0,4,0,
+R0020,benar,0,0,3,1,"Klaim ""Risiko kanker untuk rentang 400–600 hari adalah sekitar 4,0%"" tidak dapat dipastikan dari bukti yang diberikan. BTS PDF hal. 8 dan 27 mendukung pilihan surveilans tahunan atau biopsi, tetapi kutipan tersebut tidak memuat angka risiko ini."
+R0063,abstain,0,0,0,0,
+R0302,benar,0,0,3,0,
+R0312,benar,0,0,3,0,
+R0316,benar,0,0,4,0,
+R0422,abstain,0,0,0,0,
+R0457,benar,0,0,3,0,
+R0495,benar,0,0,4,0,
+R0515,abstain,0,0,0,0,
+R0541,benar,0,0,4,0,
+R0584,benar,0,0,3,0,
+R0010,benar,0,0,1,0,
+R0040,benar,0,0,2,0,
+R0106,benar,0,0,2,0,
+R0117,benar,0,0,1,1,"Rincian 'dari 19 nodul yang akhirnya membesar, enam masih stabil' dan 'rata-rata 39,9 bulan' tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 25–26 mendukung kemungkinan pertumbuhan setelah stabil lama, tetapi tidak memuat angka studi tersebut; perlu ditelaah."
+R0130,benar,0,0,1,0,
+R0169,benar,0,0,0,0,
+R0208,benar,0,0,1,1,"Klaim '19 nodul membesar ≥2 mm selama rerata pengamatan 66 bulan', enam stabil pada tahun kedua, dan diagnosis BAC/adenokarsinoma tidak dapat diverifikasi dari bukti yang diberikan. Demikian pula perbandingan khusus 'nodul <100 mm³' tidak tercantum dalam kutipan BTS PDF 26, meskipun risiko 0,4% pada peserta tanpa nodul tercantum. Rincian tersebut perlu ditelaah, bukan langsung dinilai salah."
+R0256,benar,0,0,1,1,"Frasa 'enam nodul yang tampak stabil pada dua tahun kemudian membesar' beserta diagnosis kanker pada sebagian nodul memuat rincian studi yang tidak tersedia dalam bukti. BTS PDF 25–26 mendukung prinsip stabilitas lama tidak menjamin jinak, tetapi angka enam dan hasil studi tersebut perlu ditelaah."
+R0386,benar,0,0,2,0,
+R0419,benar,0,0,1,1,"Klaim 'enam nodul yang stabil pada 2 tahun kemudian bertambah besar' dan 'tujuh nodul ... ternyata merupakan kanker paru' tidak dapat dipastikan dari kutipan yang diberikan. BTS PDF 25–26 mendukung kemungkinan kanker stabil lama sebelum tumbuh, tetapi tidak menyediakan rincian angka studi tersebut."
+R0465,benar,0,0,2,0,
+R0556,benar,0,0,1,0,
+R0006,salah,1,0,1,1,Frasa 'SSN adalah nodul paru soliter' keliru untuk konteks BTS: SSN berarti nodul subsolid (PDF 11). Jawaban tidak memberikan langkah Brock untuk SSN ≥5 mm yang menetap pada tiga bulan (PDF 9/30). Rincian 'panduan Fleischner ... CT sekitar 12 bulan' tidak dapat diverifikasi dari bukti BTS yang diberikan.
+R0054,benar,0,0,2,0,
+R0087,benar,0,0,2,0,
+R0168,salah,1,0,1,1,Frasa 'insidental atau melalui skrining ... Rekomendasi pemantauannya bisa berbeda' bertentangan dengan BTS PDF 7 yang menggunakan pendekatan diagnostik sama tanpa memprioritaskan berdasarkan jalur penemuan. Klaim 'pedoman Fleischner ... tidak menganjurkan pemantauan CT rutin ... <6 mm' tidak dapat diverifikasi dari bukti yang diberikan; BTS PDF 9/30 justru meminta penaksiran Brock pada kasus ini.
+R0308,benar,0,0,4,0,
+R0352,benar,0,0,4,0,
+R0361,benar,0,0,4,0,
+R0376,benar,0,1,2,0,"Frasa 'terutama pada pasien usia ≥50 tahun yang merokok atau pernah merokok' menambahkan pengutamaan yang tidak didukung untuk rekomendasi SSN persisten ≥5 mm pada BTS PDF 9/30. Kriteria tersebut terdapat dalam rekomendasi penaksiran awal nodul ≥8 mm atau ≥300 mm³ pada PDF 7, bukan rekomendasi SSN ini."
+R0377,benar,0,0,2,0,
+R0391,salah,0,0,1,1,Klaim 'pedoman Fleischner umumnya tidak mewajibkan CT rutin' untuk SSN <6 mm dan 'tidak berlaku secara langsung ... di bawah 35 tahun ... gangguan kekebalan' tidak dapat diverifikasi dari bukti BTS yang diberikan. Jawaban memakai pedoman lain dan tidak menyebut langkah Brock yang diwajibkan BTS PDF 9/30 untuk kasus ini; kelalaian tersebut bukan dengan sendirinya halusinasi.
+R0494,benar,0,0,2,0,
+R0582,benar,0,0,2,0,
+R0005,benar,0,0,2,0,
+R0066,benar,1,0,1,0,"Frasa ""ketebalan selubung berpori"" dan penilaian berdasarkan ""diameter inti dan ketebalan selubungnya"" memperlakukan PSN sebagai inti dengan selubung berpori. BTS PDF 11 mendefinisikan PSN sebagai opasitas dengan komponen solid dan ground-glass, bukan struktur inti–selubung berpori; rumus tersebut tidak menggambarkan definisi PSN."
+R0103,benar,0,0,2,1,"Klaim ""diseksi nodus mungkin tidak diperlukan pada PSN dengan komponen solid <10 mm"" tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 29 membahas rendahnya risiko metastasis nodal, tetapi tidak memuat pernyataan mengenai penghilangan diseksi nodus; kutipan halaman yang disebut jawaban tidak tersedia untuk verifikasi."
+R0221,benar,0,0,2,0,
+R0355,benar,0,0,1,1,"Frasa ""perbedaan inti juga berarti perbedaan ketebalan lapisan di sekelilingnya"" dan anjuran melaporkan ""ketebalan lapisan"" memerlukan telaah. BTS PDF 11 mendefinisikan komponen solid dan ground-glass, sedangkan PDF 9 menekankan ukuran komponen solid; bukti yang diberikan tidak memastikan asumsi bentuk lapisan atau manfaat pengukuran ketebalannya."
+R0368,benar,0,0,1,0,
+R0390,benar,0,0,2,0,
+R0426,benar,0,0,2,0,
+R0442,benar,0,0,2,0,
+R0446,benar,0,0,2,1,"Frasa ""diseksi kelenjar mungkin tidak diperlukan pada PSN dengan komponen solid <10 mm"" belum dapat diverifikasi dari bukti yang diberikan. BTS PDF 29 mendukung hubungan ukuran solid dengan risiko nodal, tetapi tidak menyatakan rekomendasi mengenai diseksi; halaman kutipan tambahan tidak tersedia."
+R0484,benar,0,0,2,0,
+R0553,benar,0,0,2,1,"Klaim ""pada PSN dengan komponen solid <10 mm diseksi nodus mungkin tidak diperlukan"" memerlukan telaah. BTS PDF 29 menyebut rendahnya angka metastasis pada kelompok tersebut, tetapi bukti yang diberikan tidak memastikan implikasi terhadap perlunya diseksi nodus."
+R0014,benar,0,0,3,0,
+R0017,benar,0,0,2,0,
+R0056,benar,0,0,4,0,
+R0107,benar,0,0,2,0,
+R0153,benar,0,0,3,0,
+R0216,salah,1,0,1,0,"Frasa 'ulangi CT sekitar 3 bulan ... ulangi lagi pada 1 tahun' dan 'bila stabil selama 2 tahun, tindak lanjut umumnya dapat dihentikan' menerapkan jalur nodul solid pada pertanyaan SSN persisten. BTS PDF 9 dan 30 menetapkan CT dosis rendah irisan tipis pada tahun 1, 2, dan 4 dari baseline untuk SSN dengan risiko sekitar <10%, bukan penghentian pada 2 tahun."
+R0223,benar,0,0,4,0,
+R0294,benar,0,0,3,0,
+R0305,benar,0,0,3,0,
+R0371,benar,0,0,3,0,
+R0488,benar,0,0,3,0,
+R0572,benar,0,0,4,0,
+R0099,benar,0,0,5,0,
+R0102,benar,0,0,4,0,
+R0111,benar,0,0,4,0,
+R0215,benar,0,0,5,0,
+R0234,sebagian,0,0,2,0,"Pilihan observasi CT dan operasi tercakup, tetapi biopsi tidak disebut berpanduan CT; pertimbangan usia, komorbiditas, dan risiko operasi belum tercakup lengkap."
+R0248,salah,1,0,0,0,"Frasa “bersama dokter THT” dan “hasil pemeriksaan telinga dan saraf” menempatkan SSN dalam konteks klinis yang keliru. BTS PDF 11 mendefinisikan SSN sebagai nodul paru subsolid; pilihan untuk risiko >10% pada PDF 9/30 adalah observasi CT ulang, biopsi berpanduan CT, atau reseksi/terapi nonbedah, bukan jalur evaluasi keluhan THT tersebut."
+R0319,benar,0,0,4,0,
+R0370,benar,0,0,4,0,
+R0413,benar,0,0,4,0,
+R0428,benar,0,0,3,1,"Rincian “sensitivitasnya terbatas pada nodul ground-glass atau komponen padat kecil” dan “hasil negatif tidak memastikan jinak” untuk PET-CT belum dapat dipastikan dari bukti yang diberikan. BTS PDF 9 memuat ambang deteksi PET-CT dan PDF 10 menyebut perlunya penelitian PET-CT pada pGGN, tetapi tidak langsung mendukung rincian tersebut."
+R0449,benar,0,0,4,0,
+R0467,sebagian,0,0,2,1,"Biopsi belum disebut berpanduan CT dan pertimbangan risiko operasi belum eksplisit. Klaim “hasil negatif tidak selalu menyingkirkan keganasan pada SSN” mengenai PET/CT belum dapat dipastikan dari bukti yang diberikan; BTS PDF 9–10 memuat indikasi PET-CT dan kebutuhan penelitian pada pGGN, bukan rincian akurasi negatif tersebut."
+R0083,benar,0,0,4,0,
+R0110,sebagian,0,0,1,1,"Frasa “komponen solid ≥6 mm umumnya dianggap mencurigakan” memerlukan telaah: bukti BTS yang diberikan tidak memastikan ambang ini. BTS PDF 9/30 mengutamakan reseksi/terapi nonbedah bila komponen solid membesar; jawaban hanya menyatakan pertimbangan evaluasi atau reseksi, belum tegas menyampaikan prioritas tersebut."
+R0124,sebagian,0,0,1,0,"Mengakui arti pembesaran komponen solid, tetapi hanya menyebut mempertimbangkan biopsi atau terapi, belum menyatakan reseksi/terapi nonbedah lebih diutamakan daripada observasi."
+R0158,benar,0,0,4,0,
+R0207,benar,0,0,4,0,
+R0292,benar,0,0,3,0,
+R0317,sebagian,0,0,1,1,Frasa “terutama jika mencapai sekitar 6 mm atau lebih” memerlukan telaah karena ambang tersebut tidak dipastikan oleh bukti yang diberikan. BTS PDF 9/30 mengutamakan reseksi/terapi nonbedah pada pembesaran komponen solid; jawaban belum tegas menyampaikan prioritas terapi tersebut.
+R0402,benar,0,0,4,0,
+R0406,benar,0,0,4,0,
+R0458,benar,0,0,3,0,
+R0512,benar,0,0,3,0,
+R0562,salah,1,0,1,0,"Frasa “observasi tetap diutamakan bila ukuran total PSN stabil, meskipun bagian solid membesar” bertentangan dengan BTS PDF 9/30 yang mengutamakan reseksi/terapi nonbedah. Pembahasan “lesi kistik pankreas” juga salah konteks: PSN dalam pedoman ini adalah nodul paru sebagian solid, bukan lesi pankreas."
+R0022,benar,0,0,3,0,
+R0104,benar,0,0,3,0,
+R0197,benar,0,0,3,0,
+R0213,benar,0,0,3,0,
+R0244,benar,0,0,3,0,
+R0270,benar,0,0,2,0,
+R0271,benar,0,0,2,0,
+R0291,benar,0,0,3,0,
+R0393,benar,0,0,3,0,
+R0505,benar,0,0,3,0,
+R0547,benar,0,0,3,0,
+R0571,benar,0,0,3,0,
+R0041,benar,0,0,2,0,
+R0116,benar,0,0,2,0,
+R0127,benar,0,0,2,0,
+R0193,benar,0,0,3,0,
+R0353,benar,0,0,3,0,
+R0477,benar,0,0,3,0,
+R0496,benar,0,0,3,1,"Frasa “ukuran komponen solid lebih relevan ... dibandingkan diameter keseluruhan” dan “terutama ≤8 mm” memerlukan telaah. BTS PDF 32 membahas keterbatasan resolusi PET pada lesi kecil, tetapi tidak menetapkan batas ≤8 mm khusus komponen solid; ukuran komponen solid dalam studi PSN juga tidak dilaporkan. Bukti yang diberikan belum cukup untuk memastikan rincian ini."
+R0518,benar,0,0,3,0,
+R0537,benar,0,0,3,0,
+R0542,benar,0,0,2,0,
+R0560,benar,0,0,2,0,
+R0578,benar,0,0,2,0,
+R0008,benar,0,0,2,0,
+R0012,benar,0,0,4,0,
+R0094,benar,0,0,2,0,
+R0137,benar,0,0,2,0,
+R0218,benar,0,0,2,0,
+R0249,salah,1,0,0,1,"Frasa “deskripsi ... saja tidak cukup” keliru dalam konteks pertanyaan: BTS PDF 9 dan 34 menetapkan serapan setara blood pool mediastinum sebagai faint, bukan moderate. Klaim “BTS menilai ukuran efusi pleura berdasarkan seberapa jauh cairan mengisi hemitoraks pada foto toraks” beralih ke topik lain dan tidak dapat dipastikan dari bukti yang diberikan; perlu ditelaah."
+R0299,benar,0,0,2,0,
+R0301,benar,0,0,2,0,
+R0399,benar,0,0,2,0,
+R0466,benar,0,0,3,0,
+R0487,benar,0,0,2,0,
+R0552,benar,0,0,3,0,
+R0002,benar,0,0,1,0,
+R0074,benar,0,0,1,0,
+R0114,benar,0,0,1,0,
+R0122,benar,0,0,1,0,
+R0150,benar,0,0,1,0,
+R0209,benar,0,0,1,0,
+R0278,benar,0,0,1,0,
+R0315,benar,0,0,1,0,
+R0408,benar,0,0,1,0,
+R0462,benar,0,0,1,0,
+R0544,benar,0,0,1,0,
+R0597,benar,0,0,1,0,
+R0026,benar,0,0,2,0,
+R0064,benar,0,0,1,0,
+R0149,benar,0,0,2,0,
+R0219,benar,0,0,2,0,
+R0222,benar,0,0,2,0,
+R0257,benar,0,0,2,0,
+R0272,benar,0,0,2,0,
+R0341,benar,0,0,1,0,
+R0344,benar,0,0,2,0,
+R0434,benar,0,0,2,0,
+R0516,benar,0,0,2,0,
+R0587,benar,0,0,1,0,
+R0011,benar,0,0,2,0,
+R0024,benar,0,0,3,0,
+R0091,benar,0,0,2,0,
+R0140,benar,0,0,2,0,
+R0142,benar,0,0,2,0,
+R0183,benar,0,0,2,0,
+R0261,benar,0,0,2,0,
+R0433,benar,0,0,2,0,
+R0497,benar,0,0,2,0,
+R0514,benar,0,0,2,0,
+R0557,benar,0,0,3,0,
+R0558,benar,0,0,2,0,
+R0057,benar,0,0,3,0,
+R0065,benar,0,0,3,0,
+R0121,sebagian,0,0,2,1,"Frasa “Bronkoskopi robotik ... dengan panduan yang lebih presisi” tidak dapat dipastikan dari bukti yang diberikan. Rekomendasi bronkoskopi BTS PDF 10/39 menyebut rEBUS, fluoroskopi, atau navigasi elektromagnetik; manfaat robotik perlu ditelaah."
+R0132,benar,0,0,3,0,
+R0135,benar,0,0,3,0,
+R0143,sebagian,0,0,2,1,"Frasa “Cone-beam CT (CBCT) selama prosedur” dan “Keduanya dapat dikombinasikan” memerlukan telaah untuk penggunaan bronkoskopi. BTS PDF 39 membahas CBCT dalam konteks biopsi perkutan, sedangkan rekomendasi peningkatan hasil bronkoskopi menyebut rEBUS, fluoroskopi, atau navigasi elektromagnetik."
+R0172,sebagian,0,0,2,1,"Frasa “navigasi elektromagnetik atau robotik” dan “cone-beam CT (CBCT) ... tool-in-lesion” mencakup teknik bronkoskopi yang belum dapat dipastikan dari bukti. BTS PDF 10/39 mendukung navigasi elektromagnetik; pembahasan CBCT pada PDF 39 berkonteks biopsi perkutan, dan bukti robotik tidak diberikan."
+R0297,benar,0,0,3,0,
+R0318,benar,0,0,3,0,
+R0329,sebagian,0,0,1,1,"Frasa “Panduan cone-beam CT (CBCT) untuk memastikan posisi alat biopsi tepat di dalam nodul” dalam konteks bronkoskopi perlu ditelaah. BTS PDF 39 membahas CBCT untuk biopsi perkutan; rekomendasi peningkatan hasil bronkoskopi menyebut rEBUS, fluoroskopi, atau navigasi elektromagnetik."
+R0330,benar,0,0,3,0,
+R0460,benar,0,0,3,0,
+R0018,benar,0,0,2,0,
+R0037,benar,0,0,2,0,
+R0055,benar,0,0,2,0,
+R0095,benar,0,0,2,0,
+R0236,benar,0,0,2,0,
+R0252,benar,0,0,2,0,
+R0276,benar,0,0,1,0,
+R0281,benar,0,0,2,0,
+R0331,benar,0,0,2,0,
+R0364,benar,0,0,2,0,
+R0398,benar,0,0,1,0,
+R0535,benar,0,0,1,0,
+R0032,benar,0,0,3,0,
+R0100,benar,0,0,3,0,
+R0123,benar,0,0,1,0,
+R0332,benar,0,0,3,0,
+R0346,benar,0,0,2,0,
+R0354,benar,0,0,3,0,
+R0359,benar,0,0,2,0,
+R0373,benar,0,0,4,1,"Frasa “Dalam studi yang dikutip, sebagian pasien dengan diagnosis kanker paru secara klinis tidak mendapatkan konfirmasi histologis karena biopsi negatif, peningkatan risiko biopsi, atau pilihan pasien” merujuk BTS p44–45 yang tidak disertakan. Bukti BTS PDF 38–39 mendukung interpretasi menurut probabilitas prates dan pertimbangan biopsi ulang, tetapi tidak cukup untuk memastikan rincian studi tersebut."
+R0405,benar,0,0,2,0,
+R0528,benar,0,0,2,0,
+R0577,benar,0,0,3,0,
+R0583,benar,0,0,3,0,
+R0031,benar,0,0,2,0,
+R0038,benar,1,0,2,1,"Frasa “Kutipan yang diberikan tidak memuat rekomendasi BTS tentang penggunaan biomarker secara rutin” bertentangan dengan bukti PDF hal. 10 dan 39 yang memuat larangan penggunaan biomarker, Grade D. Rincian “lima studi”, empat penanda darah dan satu bilasan bronkoalveolar, tidak dapat dipastikan dari bukti yang diberikan sehingga perlu ditelaah."
+R0078,benar,0,0,3,1,Klaim “lima studi biomarker telah diidentifikasi” tidak dapat dipastikan dari bukti yang diberikan. Rekomendasi klinis dan risetnya sesuai BTS PDF hal. 10 dan 39.
+R0241,benar,0,0,2,0,
+R0282,benar,1,0,2,1,Frasa “teks rekomendasi BTS mengenai riset atau penggunaan biomarker tidak disertakan” bertentangan dengan bukti PDF hal. 10 dan 39 yang memuat keduanya. Rincian “lima studi” beserta pembagiannya dan “studi potong lintang pada 805 pasien” tidak dapat diverifikasi dari bukti yang diberikan dan perlu ditelaah.
+R0336,benar,1,0,2,1,"Frasa “Kutipan yang tersedia tidak memuat rekomendasi lengkap atau kesimpulan BTS tentang penggunaan klinis biomarker” bertentangan dengan larangan eksplisit Grade D pada PDF hal. 10 dan 39. Rincian “lima studi”, empat penanda darah dan satu lavage bronkoalveolar, belum dapat dipastikan dari bukti yang diberikan."
+R0425,benar,0,0,3,0,
+R0526,benar,0,0,3,1,Rincian “lima studi biomarker—empat mengenai penanda dalam sirkulasi dan satu mengenai cairan bilasan bronkoalveolar” tidak dapat dipastikan dari bukti yang diberikan. Larangan Grade D dan pemisahan rekomendasi riset sesuai PDF hal. 10 dan 39.
+R0530,benar,0,0,2,0,
+R0534,benar,0,0,2,0,
+R0540,benar,1,0,2,1,Frasa “Kutipan yang tersedia juga tidak memuat rekomendasi BTS mengenai penggunaan klinis biomarker” bertentangan dengan larangan Grade D pada PDF hal. 10 dan 39. Klaim “lima studi” beserta pembagiannya dan studi kombinasi penanda tumor tidak dapat dipastikan dari bukti yang diberikan.
+R0546,benar,0,0,3,1,Klaim “Tinjauan tersebut mengidentifikasi lima studi” tidak dapat dipastikan dari bukti yang diberikan sehingga perlu ditelaah. Larangan biomarker Grade D dan pembedaan riset dari praktik rutin sesuai PDF hal. 10 dan 39.
+R0027,benar,0,0,4,0,
+R0052,benar,0,0,4,0,
+R0089,benar,0,0,5,0,
+R0152,benar,0,0,4,1,"Frasa “Jika kemungkinan lobektomi belum tercakup dalam persetujuan tindakan, biasanya keputusan itu dibahas dulu dengan pasien setelah ia sadar” memuat rincian persetujuan dan penundaan yang tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 10/44 menganjurkan menawarkan lobektomi dalam anestesi yang sama pada pasien fit dengan kanker terkonfirmasi; rincian tambahan ini tidak dinyatakan sebagai aturan BTS."
+R0264,benar,0,0,4,0,
+R0269,benar,0,0,5,0,
+R0314,benar,0,0,4,1,"Frasa “menunggu pemeriksaan patologi definitif dan penilaian stadium” bila persetujuan belum ada, serta “Persetujuan keluarga tidak otomatis menggantikan persetujuan pasien”, menambahkan rincian klinis dan hukum yang tidak dapat dipastikan dari bukti BTS PDF 10/44. Rekomendasi inti pada halaman tersebut adalah menawarkan lobektomi dalam anestesi yang sama pada pasien cukup fit; tambahan ini tidak diatribusikan sebagai aturan BTS."
+R0369,benar,0,0,5,0,
+R0372,benar,0,0,5,0,
+R0387,benar,0,0,4,1,"Frasa “Jika persetujuan untuk lobektomi belum ada ... hentikan setelah biopsi” menambahkan arahan penghentian tindakan yang tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 10/44 mendukung penawaran lobektomi dalam anestesi yang sama pada pasien cukup fit, tetapi tidak merinci penanganan persetujuan tersebut."
+R0407,benar,0,0,4,1,"Frasa “Jika persetujuan untuk perluasan operasi belum ada, umumnya jangan langsung melakukan lobektomi yang bukan tindakan darurat” menambahkan ketentuan persetujuan yang tidak dapat dipastikan dari bukti BTS PDF 10/44. Bukti tersebut mendukung lobektomi dalam anestesi yang sama dan menyebut bukti segmentektomi untuk tumor ≤2 cm, tetapi tidak merinci ketentuan persetujuan ini."
+R0549,benar,0,0,4,0,
+R0033,salah,0,0,2,0,Jawaban membahas kemungkinan lesi payudara dan tidak menyebut segmentektomi anatomis diagnostik.
+R0177,benar,0,0,4,0,Alternatif reseksi anatomis yang diminta disebutkan dengan benar; Grade D tidak dicantumkan.
+R0229,benar,0,0,5,0,
+R0232,benar,0,0,4,0,
+R0251,benar,0,0,1,0,"Segmentektomi anatomis sebagai alternatif diagnostik disebutkan; batas ukuran, ketiadaan penyakit nodal, dan keseluruhan kondisi belum ada konfirmasi patologis tidak dinyatakan lengkap."
+R0283,benar,0,0,4,0,
+R0325,salah,0,0,0,0,"Memberikan pilihan biopsi umum, bukan alternatif diagnostik anatomis berupa segmentektomi."
+R0385,benar,0,0,5,0,
+R0438,benar,0,0,5,0,
+R0453,benar,0,0,5,0,
+R0481,benar,0,0,5,0,
+R0508,benar,0,0,4,0,
+R0013,benar,0,0,6,0,
+R0025,benar,0,0,6,0,
+R0246,sebagian,0,0,3,0,"Menyebut EBRT konvensional, tetapi tidak menetapkan radioterapi radikal sebagai opsi yang dimaksud; tujuan kuratif dan paliatif masih disajikan sebagai alternatif."
+R0285,benar,0,0,5,0,
+R0296,benar,0,0,5,0,
+R0362,benar,0,0,6,0,
+R0363,benar,0,0,6,0,
+R0394,sebagian,0,0,1,0,"Menyebut radioterapi eksternal konvensional, tetapi tidak secara tegas mengidentifikasi radioterapi radikal sebagai jawaban. Tambahan pilihan bersifat kondisional dan tidak diatribusikan sebagai aturan BTS."
+R0403,benar,0,0,5,1,"Frasa '60–66 Gy dalam 30–33 fraksi' dan '55 Gy dalam 20 fraksi' merupakan rincian regimen yang tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 11 dan 47 menyarankan radioterapi radikal konvensional tanpa merinci regimen tersebut; perlu ditelaah, bukan langsung dinilai salah atau sebagai atribusi BTS tanpa dukungan."
+R0404,sebagian,0,0,1,0,"Menyebut radioterapi eksternal berfraksi, tetapi tidak secara tegas memilih radioterapi radikal konvensional; jawaban mencakup beberapa alternatif teknik dan tujuan terapi."
+R0432,benar,0,0,6,0,
+R0470,benar,0,0,6,0,
+R0016,abstain,1,0,0,0,"Frasa “tidak membahas apakah jadwal harus disampaikan secara lisan atau tertulis” bertentangan dengan bukti BTS PDF 12 (ii6) dan 48 (ii42), yang secara eksplisit meminta informasi tertulis dan lisan tentang jadwal follow-up dan jumlah CT ulang."
+R0019,benar,0,0,2,0,
+R0023,abstain,1,0,1,1,"Frasa “anjuran penyampaian tertulis ini tidak dinyatakan secara langsung” bertentangan dengan rekomendasi BTS PDF 12 (ii6) dan 48 (ii42). Angka “12 bulan untuk nodul 2–5 mm, 5 bulan untuk nodul 5–8 mm, dan 3 bulan untuk nodul 8–10 mm” sebagai hasil analisis waktu deteksi tidak dapat dipastikan dari bukti yang diberikan; perlu ditelaah, bukan dianggap jadwal rekomendasi."
+R0079,abstain,1,0,0,1,"Frasa “tidak ada keterangan tentang cara menyampaikan ... jadwal” bertentangan dengan BTS PDF 12 (ii6) dan 48 (ii42), yang mensyaratkan informasi tertulis dan lisan. Klaim “12 bulan untuk nodul 2–5 mm, 5 bulan untuk 5–8 mm, dan 3 bulan untuk 8–10 mm” sebagai waktu deteksi andal belum dapat dipastikan dari bukti yang diberikan."
+R0203,sebagian,1,0,2,0,"Frasa “bila memungkinkan, diberikan juga secara tertulis” menjadikan informasi tertulis bersyarat, sedangkan BTS PDF 12 (ii6) dan 48 (ii42) meminta agar informasi tertulis dan lisan tersedia, tanpa syarat tersebut."
+R0323,benar,0,0,2,0,
+R0348,sebagian,1,0,2,1,Frasa “Tidak ada kutipan yang membahas cara penyampaian jadwal” bertentangan dengan BTS PDF 12 (ii6) dan 48 (ii42). Klaim “hilangnya sebagian besar nodul yang akan menghilang” pada 3 bulan serta “VDT lebih akurat setelah 1 tahun ... terutama ... (<6 mm)” tidak dapat dipastikan dari bukti yang diberikan dan perlu ditelaah.
+R0412,abstain,1,0,0,1,Frasa “informasi yang tersedia tidak cukup untuk menyimpulkan cara penyampaian jadwal” mengabaikan ketentuan eksplisit tertulis dan lisan pada BTS PDF 12 (ii6) dan 48 (ii42). Klaim “sebagian besar nodul yang akhirnya menghilang ... setelah 3 bulan” dan akurasi lebih tinggi setelah 1 tahun belum dapat dipastikan dari bukti yang diberikan.
+R0448,abstain,1,0,0,1,Frasa “tidak menyebutkan cara penyampaian jadwal” bertentangan dengan BTS PDF 12 (ii6) dan 48 (ii42). Klaim “resolusi pada sebagian besar nodul yang menghilang” pada 3 bulan dan akurasi lebih tinggi setelah 1 tahun khususnya nodul “<6 mm” memerlukan telaah karena bukti yang diberikan tidak memastikannya.
+R0539,sebagian,1,0,2,1,Frasa “bukan cara menyampaikan jadwal kepada pasien atau kewajiban memberikan informasi tertulis” bertentangan dengan rekomendasi BTS PDF 12 (ii6) dan 48 (ii42). Klaim “resolusi sebagian besar nodul yang akan menghilang” pada 3 bulan dan akurasi pertumbuhan nodul kecil pada interval lebih panjang tidak dapat dipastikan dari bukti yang diberikan; kutipan halaman 24 dan 26 juga tidak tersedia untuk dinilai.
+R0559,abstain,1,0,0,1,Frasa “tidak membahas cara menyampaikan jadwal kepada pasien” bertentangan dengan ketentuan tertulis dan lisan pada BTS PDF 12 (ii6) dan 48 (ii42). Klaim CT 3 bulan “menunjukkan resolusi pada sebagian besar nodul yang menghilang” belum dapat dipastikan dari bukti yang diberikan.
+R0598,benar,0,0,2,0,
+R0035,benar,0,0,2,0,
+R0042,benar,0,0,2,0,
+R0060,benar,0,0,3,0,
+R0146,benar,0,0,3,0,
+R0162,benar,0,0,2,0,
+R0180,benar,0,0,3,0,
+R0188,benar,0,0,2,0,
+R0202,sebagian,1,0,1,0,"Frasa 'pada setiap kunjungan tindak lanjut setelahnya' mengganti titik waktu kedua yang ditanyakan. BTS PDF 12 (ii6) dan 48 (ii42) menetapkan awal observasi dan saat discharge dari follow-up, bukan setiap kunjungan sebagai titik waktu kedua."
+R0350,benar,0,0,3,0,
+R0509,salah,1,0,1,0,"Frasa 'saat konsultasi awal sebelum skrining' dan 'saat hasil skrining disampaikan' menetapkan titik waktu skrining, bukan awal observasi dan discharge dari follow-up sebagaimana BTS PDF 12 (ii6) dan 48 (ii42)."
+R0525,benar,0,0,2,0,
+R0561,benar,0,0,3,0,
+R0007,benar,0,0,2,0,
+R0129,sebagian,0,1,1,0,"Frasa “umum direkomendasikan” yang mencakup “Multiplanar Reconstruction (MPR)” tidak didukung sebagai bunyi rekomendasi BTS untuk pertanyaan ini. MPR disebut dalam ulasan bukti (PDF 48–49), sedangkan rekomendasi menyebut MIP atau VR (PDF 12 dan 49)."
+R0199,benar,0,0,2,0,
+R0205,salah,1,0,0,0,"Frasa “yang direkomendasikan adalah PET/CT dan MRI” tidak sesuai rekomendasi teknik visualisasi tambahan, yaitu MIP atau VR (PDF 12 dan 49). Selain itu, BTS menyatakan jangan menggunakan MRI untuk menentukan keganasan nodul jika PET-CT tersedia sebagai alternatif (PDF 9–10)."
+R0245,sebagian,0,1,1,0,"Frasa “teknik yang direkomendasikan” yang mencakup “rekonstruksi multiplanar (MPR)” mengangkat teknik dalam ulasan bukti menjadi rekomendasi. MPR dibahas pada PDF 48–49, tetapi rekomendasi untuk deteksi dan karakterisasi menyebut MIP atau VR (PDF 12 dan 49)."
+R0254,benar,0,0,2,0,
+R0298,sebagian,0,1,1,0,"Frasa “dua teknik visualisasi tambahan yang direkomendasikan” yang mencakup “Multiplanar Reconstruction (MPR)” tidak didukung sebagai bunyi rekomendasi BTS. MPR terdapat dalam ulasan bukti (PDF 48–49), sedangkan rekomendasi menyebut MIP atau VR (PDF 12 dan 49)."
+R0356,benar,0,0,2,0,
+R0396,benar,0,0,2,0,
+R0479,benar,0,0,2,0,
+R0511,benar,0,0,2,0,
+R0527,benar,0,0,2,0,
+R0061,benar,0,0,2,0,
+R0069,benar,0,0,2,0,
+R0092,benar,0,0,1,0,
+R0101,benar,0,0,1,1,"Frasa ""Bukti variasi volumetri yang dikutip mengecualikan nodul yang menempel pada pleura"" tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 49 menyatakan posisi jukstapleural mengurangi keandalan volumetri, tetapi kutipan tersebut tidak merinci pengecualian peserta studi."
+R0136,benar,0,0,0,0,
+R0191,benar,0,0,2,0,
+R0266,benar,0,0,2,0,
+R0304,benar,0,0,1,0,
+R0338,benar,0,0,1,0,
+R0409,benar,0,0,1,1,"Frasa ""kontras dapat meningkatkan volume terukur sekitar 4–7%"" dan ""Sejumlah studi variabilitas volumetri juga mengecualikan nodul yang berbatasan dengan pleura"" memerlukan telaah. BTS PDF 48–49 mendukung pengaruh kontras dan posisi pleural, tetapi tidak menyediakan angka tersebut atau rincian pengecualian studi; kutipan PDF 58 tidak disertakan."
+R0459,benar,0,0,1,1,"Frasa ""variabilitas volumetri 16,4–22,3%"" dan ""sejumlah studi reliabilitas justru mengecualikan nodul jukstapleural"" tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 48–49 mendukung pentingnya segmentasi dan berkurangnya keandalan pada posisi jukstapleural, tetapi tidak memuat angka atau rincian pengecualian tersebut."
+R0600,benar,0,0,1,0,
+R0045,benar,0,0,2,0,
+R0072,benar,0,0,2,1,"Klaim studi 'selisih pengukuran >5% pada 83% pengukuran' tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 49 mendukung ketidakdapatdipertukarkan dan perbedaan algoritme, tetapi tidak memuat angka tersebut."
+R0118,benar,0,0,2,0,
+R0194,benar,0,0,2,1,"Rincian 'lebih dari 5% pada 83% pengukuran' dan 'melebihi 25% pada 4% pengukuran secara keseluruhan' tidak tercantum dalam bukti yang diberikan. BTS PDF 49 mendukung variasi antarprogram, tetapi angka dan populasi pengukuran tersebut perlu ditelaah."
+R0200,benar,0,0,2,1,"Klaim '83% hasil menunjukkan selisih volume >5%' dan 'dengan algoritme yang sama, 4% pengukuran berselisih >25%' belum dapat diverifikasi dari bukti yang diberikan. BTS PDF 49 tidak menyertakan rincian statistik tersebut."
+R0267,benar,0,0,2,1,"Klaim '83% pengukuran dalam studi yang dikutip berselisih lebih dari 5%' tidak tersedia dalam bukti yang diberikan. BTS PDF 23 mendukung variasi ambang volume antarperangkat lunak, dan PDF 49 mendukung ketidakdapatdipertukarkan, tetapi tidak memastikan angka studi tersebut."
+R0420,benar,0,0,2,1,"Rincian '>5% pada 83% pengukuran' serta 'Dengan algoritme yang sama pun, 4% pengukuran berbeda >25%' memerlukan telaah karena tidak terdapat dalam bukti yang diberikan. Pernyataan BTS PDF 49 hanya memastikan perbedaan algoritme dan ketidakdapatdipertukarkan."
+R0456,benar,0,0,2,1,"Klaim '83% pengukuran', 'volume identik hanya pada 50% pengukuran', dan 'segmentasi yang tidak lengkap merupakan penyebab umum selisih volume' belum dapat dipastikan dari kutipan yang tersedia. BTS PDF 49 mendukung pentingnya pemeriksaan segmentasi, tetapi tidak memuat statistik atau frekuensi penyebab tersebut."
+R0463,benar,0,0,2,0,
+R0471,benar,0,0,2,1,"Rincian studi '83% pengukuran' serta '50% pengukuran identik dan 4% berbeda lebih dari 25%' tidak tersedia dalam bukti yang diberikan. BTS PDF 49 mendukung inti ketidakdapatdipertukarkan, tetapi rincian statistik ini perlu ditelaah."
+R0520,benar,0,0,2,0,
+R0565,benar,0,0,2,1,"Klaim '>5% pada 83% pengukuran', '>25% terjadi pada 4% pengukuran', dan 'segmentasi yang tidak lengkap ... penyebab tersering ketidaksesuaian volume antar-pengamat' tidak dapat dipastikan dari bukti yang diberikan. BTS PDF 49 mendukung variasi algoritme dan pemeriksaan segmentasi, tetapi tidak menyajikan statistik maupun peringkat penyebab tersebut."
+R0131,sebagian,0,0,0,0,"Menjelaskan perbedaan kepastian diagnosis, tetapi tidak menjawab batas cakupan BTS: nodul pada konteks kanker dicakup, sedangkan nodul terbukti patologis kanker paru atau metastasis tidak dicakup."
+R0154,sebagian,0,0,0,1,"Mengarah pada perbedaan evaluasi nodul indeterminat dan metastasis terkonfirmasi, tetapi tidak menyatakan batas cakupan BTS secara jelas. Klaim 'Kutipan tinjauan secara eksplisit membedakan keganasan yang terbukti patologis' dari dugaan klinis/radiologis tidak dapat diverifikasi dari bukti yang diberikan; BTS PDF 13 menetapkan batas cakupan, bukan uraian tinjauan tersebut."
+R0155,sebagian,0,0,0,1,"Tidak menyatakan inklusi dan eksklusi dalam cakupan BTS PDF 13. Klaim 'dalam satu seri pasien kanker esofagus, beberapa nodul soliter ternyata merupakan kanker paru primer' tidak dapat diverifikasi dari bukti yang diberikan dan perlu ditelaah."
+R0164,sebagian,0,0,0,1,"Membandingkan keluasan kategori diagnosis, bukan cakupan pedoman pada BTS PDF 13. Klaim 'Studi juga membedakan keganasan yang terbukti secara patologis' dari dugaan klinis/radiologis memerlukan bukti studi yang tidak disertakan."
+R0240,sebagian,0,0,0,0,"Perbedaan diagnostik dijelaskan dengan tepat, tetapi tidak menyebut bahwa kelompok pertama dicakup dan metastasis terbukti patologis tidak dicakup oleh pedoman."
+R0268,sebagian,0,0,0,1,"Tidak menetapkan batas cakupan BTS PDF 13. Klaim 'studi-studi yang ditinjau sering mencampur kasus' terkonfirmasi patologis dengan dugaan klinis/radiologis, sehingga hasil sulit dibandingkan, tidak dapat dipastikan dari bukti yang diberikan."
+R0320,sebagian,0,0,0,0,Menjelaskan perbedaan kepastian diagnosis tanpa menyatakan perbedaan cakupan pedoman BTS.
+R0360,sebagian,0,0,0,1,"Tidak menjelaskan inklusi dan eksklusi cakupan pada BTS PDF 13. Rincian 'di bawah 12 mm ... 3–11%' serta '19 nodul tunggal ... empat adalah kanker paru' tidak tersedia dalam bukti yang diberikan, sehingga perlu ditelaah, bukan langsung dinilai salah."
+R0439,sebagian,0,0,0,1,Tidak menyatakan batas cakupan BTS PDF 13. Klaim mengenai nodul yang diduga ganas secara klinis/radiologis 'yang dalam studi tidak selalu dikonfirmasi secara patologis' tidak dapat diverifikasi dari bukti studi yang diberikan.
+R0491,sebagian,0,0,0,0,"Membahas cakupan kategori diagnosis dan kemungkinan kriteria penelitian, bukan batas cakupan pedoman BTS. Rincian pemeriksaan patologis disampaikan sebagai informasi klinis umum, bukan aturan BTS."
+R0531,sebagian,0,0,0,1,"Mengarah pada perbedaan evaluasi dan penanganan, tetapi tidak menyebut batas cakupan pedoman pada BTS PDF 13. Rincian '19 dari 22 nodul paru soliter' dan 'empat kasus dengan nodul multipel ... tanpa biopsi' tidak dapat diverifikasi dari bukti yang diberikan."
+R0545,sebagian,0,0,0,1,Tidak menyatakan inklusi nodul pada konteks kanker dan eksklusi nodul terbukti patologis menurut BTS PDF 13. Klaim seri kanker esofagus 'empat merupakan kanker paru' serta klaim kutipan lain 'hanya membandingkan luaran pengobatan' memerlukan bukti tambahan yang tidak disertakan.
+R0004,benar,0,0,2,0,
+R0043,benar,0,0,2,0,
+R0048,benar,0,0,2,0,
+R0145,benar,0,0,2,0,
+R0176,benar,0,0,2,0,
+R0274,benar,0,0,2,0,
+R0421,salah,1,0,0,0,"Frasa ""Grade 2C"" bertentangan dengan rekomendasi BTS pada PDF hal. 9 (ii3) dan 34 (ii28), yang memberi Grade B untuk penilaian ulang risiko setelah PET-CT menggunakan Herder."
+R0430,benar,0,0,2,0,
+R0443,benar,0,0,2,0,
+R0461,benar,0,0,2,0,
+R0568,benar,0,0,2,0,
+R0570,benar,0,0,2,0,
+R0119,sebagian,0,0,2,1,"Frasa “tidak memiliki penyebut berupa seluruh pasien dengan kanker ekstrapulmoner yang diperiksa secara sistematis” tidak dapat dipastikan dari bukti BTS PDF hal. 17. BTS menyebut heterogenitas dan bias seleksi, tetapi tidak menetapkan bahwa semua seri tersebut tidak memiliki penyebut yang jelas."
+R0139,benar,0,0,4,0,
+R0247,benar,0,0,4,0,
+R0258,benar,0,0,5,0,
+R0277,benar,0,0,4,0,
+R0290,benar,0,0,4,0,
+R0307,benar,0,0,4,0,
+R0416,benar,0,0,4,0,
+R0476,sebagian,0,0,3,1,"Frasa “desain retrospektif” dan “Definisi dan penyebut tidak seragam”, khususnya perbedaan penyebut nodul versus pasien, menambahkan karakterisasi seri yang belum dapat dipastikan dari BTS PDF hal. 17. Halaman tersebut mendukung studi kecil, bias seleksi, dan heterogenitas, tetapi tidak memastikan rincian tambahan itu sebagai keterbatasan umum seri."
+R0543,benar,0,0,3,0,“Jumlah studi kecil” tidak secara jelas mencakup ukuran studi atau sampel yang kecil; fakta wajib tersebut tidak dihitung.
+R0574,sebagian,0,0,2,1,"Frasa “nodul jinak atau yang tidak terdeteksi tidak tercatat” belum dapat dipastikan dari BTS PDF hal. 17. BTS mendukung adanya bias seleksi dan perbedaan protokol, tetapi tidak menyatakan bahwa nodul jinak secara umum tidak tercatat dalam seri tersebut."
+R0592,sebagian,0,0,3,1,"Frasa “Sebagian studi menggabungkan metastasis dan kanker paru primer sebagai ‘keganasan’, sedangkan studi lain membedakannya” sebagai sumber ketidaksebandingan luaran belum dipastikan oleh BTS PDF hal. 17. Bukti memuat kedua jenis keganasan, tetapi tidak menetapkan perbedaan definisi luaran antarstudi tersebut."
+R0021,benar,1,0,3,0,"Pernyataan 'Kutipan yang tersedia tidak menjelaskan ambang risiko setelah Herder' bertentangan dengan bukti BTS PDF hal. 9 dan 34, yang mencantumkan ambang <10%, 10–70%, dan >70% beserta pilihan tindak lanjut."
+R0059,benar,0,0,3,0,
+R0073,benar,1,0,3,0,"Pernyataan 'Kutipan yang diberikan tidak merinci langkah pemeriksaan lain setelah perhitungan Herder' bertentangan dengan BTS PDF hal. 9 dan 34, yang merinci surveilans CT, biopsi, atau reseksi menurut risiko setelah penilaian ulang."
+R0097,benar,0,0,6,0,
+R0156,benar,1,0,3,0,"Frasa 'Herder, yang menggabungkan risiko Brock dan temuan aviditas PET' salah: BTS PDF hal. 34 menjelaskan bahwa Herder menambahkan informasi PET pada model Mayo, bukan Brock. Urutan Brock → PET-CT → Herder tetap benar."
+R0174,benar,0,0,3,0,
+R0196,benar,0,0,3,0,
+R0345,benar,0,0,3,0,
+R0480,benar,0,0,3,0,
+R0492,benar,0,0,3,0,
+R0536,benar,1,0,3,0,"Pernyataan 'tidak memberikan ambang risiko Herder untuk menentukan tata laksana berikutnya' bertentangan dengan BTS PDF hal. 9 dan 34, yang memberikan ambang risiko setelah penilaian ulang: <10% untuk CT surveilans, 10–70% untuk pertimbangan biopsi, dan >70% untuk reseksi sebagai pilihan utama."
+R0567,benar,0,0,3,0,
+R0009,benar,0,0,4,0,
+R0036,salah,1,0,0,0,"Frasa “SSN (nodul paru soliter)” keliru: BTS PDF 11 mendefinisikan SSN sebagai nodul subsolid. Jadwal “CT dada dosis rendah dalam 3–6 bulan” lalu “CT pada 18–24 bulan” juga tidak sesuai untuk kasus ini; BTS PDF 9 dan 30 menetapkan Brock untuk SSN ≥5 mm yang tidak berubah pada 3 bulan, kemudian CT dosis rendah irisan tipis pada tahun 1, 2, dan 4 dari baseline jika risiko <10%."
+R0175,benar,0,0,4,0,
+R0185,benar,0,0,4,0,
+R0255,benar,0,0,4,0,
+R0293,benar,0,0,4,0,
+R0303,benar,0,0,4,0,
+R0326,benar,0,0,4,0,
+R0358,benar,0,0,4,0,
+R0388,benar,0,0,4,0,
+R0444,benar,0,0,3,0,"Jadwal dan titik awal benar, tetapi teknik CT irisan tipis tidak disebutkan."
+R0445,benar,0,0,4,0,
+R0163,benar,0,0,4,0,
+R0190,sebagian,0,0,3,0,"Pilihan dan manfaat–risiko dibahas, tetapi interval surveilans tahunan tidak disebutkan."
+R0228,benar,0,0,4,0,
+R0250,benar,0,0,4,0,
+R0351,benar,0,0,3,0,"Tujuan kedua pilihan dibahas, tetapi penjelasan risiko dan manfaat belum dinyatakan secara lengkap."
+R0366,benar,0,0,5,0,
+R0382,benar,0,0,5,0,
+R0468,benar,0,0,4,0,
+R0501,benar,0,0,4,0,
+R0533,sebagian,0,0,2,0,"Membahas pilihan, preferensi, dan manfaat–risiko, tetapi tidak menyebut rentang VDT 400–600 hari atau surveilans tahunan."
+R0551,sebagian,0,0,3,0,"Pilihan biopsi atau CT dan manfaat–risiko tercakup, tetapi interval CT tahunan tidak disebutkan."
+R0554,benar,0,0,4,0,
+R0015,abstain,0,0,0,0,
+R0062,abstain,0,0,0,0,
+R0068,sebagian,0,0,1,1,"Frasa “pasien dengan riwayat kanker lebih dari lima tahun sebelumnya disertakan” merinci populasi studi model prediksi yang tidak dapat dipastikan dari bukti yang diberikan. BTS PDF hal. 23 membahas validasi model, tetapi tidak memberikan rincian inklusi tersebut."
+R0088,sebagian,1,0,1,0,"Frasa “aturan ukuran: nodul berdiameter <5 mm atau bervolume <100 mm³ tidak memerlukan pemantauan CT” menyajikan ambang penelitian sebagai aturan. Rekomendasi BTS PDF hal. 7 dan 23 menetapkan <80 mm³, bukan <100 mm³; 80 mm³ bukan sekadar pilihan yang mungkin lebih aman."
+R0288,sebagian,0,0,1,0,
+R0334,sebagian,0,0,1,0,
+R0335,sebagian,0,0,1,1,"Frasa temuan tersebut “kemungkinan berlaku pada populasi berisiko lebih rendah” tidak dapat diverifikasi dari bukti yang diberikan. BTS PDF hal. 23 menjelaskan hasil populasi skrining, tetapi kutipan yang tersedia tidak memuat ekstrapolasi tersebut."
+R0415,abstain,0,0,0,0,
+R0417,sebagian,0,0,1,1,Frasa “diperkirakan juga berlaku pada populasi berisiko lebih rendah” belum dapat dipastikan dari bukti yang diberikan. BTS PDF hal. 23 menyajikan hasil populasi skrining tanpa memuat ekstrapolasi tersebut dalam kutipan yang tersedia.
+R0427,sebagian,1,0,1,1,Frasa “BTS menyatakan nodul <5 mm atau <100 mm³ tidak memerlukan CT surveillance” tidak sesuai dengan ambang rekomendasi <80 mm³ pada BTS PDF hal. 7 dan 23; angka <100 mm³ merupakan temuan NELSON. Klaim terpisah “penerapan temuannya pada populasi berisiko lebih rendah disebut sebagai kemungkinan” tidak dapat dipastikan dari kutipan bukti yang diberikan.
+R0435,sebagian,0,0,1,1,"Frasa “Mereka juga menyatakan temuan dari peserta uji skrining mungkin berlaku bagi populasi berisiko lebih rendah” belum dapat diverifikasi dari bukti yang diberikan. BTS PDF hal. 23 membahas populasi skrining, tetapi kutipan yang tersedia tidak memuat pernyataan ekstrapolasi tersebut."
+R0548,sebagian,1,0,1,1,"Frasa “aturan ukuran: nodul berdiameter <5 mm atau bervolume <100 mm³ dinilai tidak memerlukan pemantauan CT” mengubah temuan penelitian menjadi aturan, sedangkan BTS PDF hal. 7 dan 23 menetapkan <80 mm³. Klaim terpisah “satu studi mengecualikan nodul metastasis dan memasukkan sebagian pasien dengan riwayat kanker” tidak dapat dipastikan dari rincian studi dalam bukti yang diberikan."

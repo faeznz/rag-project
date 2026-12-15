@@ -1,0 +1,1 @@
+{"penugasan": 600, "ulangan": 3, "berhasil_setelah_ulangan": 600, "detail": [{"id": "N122", "model": "cx/gpt-6-astra", "arm": "A", "status": "ok"}, {"id": "N096", "model": "cx/gpt-6.1-terra", "arm": "B0", "status": "ok"}, {"id": "N169", "model": "cx/gpt-6-luna", "arm": "B0", "status": "ok"}]}

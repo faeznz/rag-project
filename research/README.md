@@ -2,7 +2,7 @@
 
 **Generasi selesai: 200/200 soal memiliki jawaban di ketiga kondisi (600/600 jawaban).** Pada A, seluruh permintaan baru hanya berisi teks pertanyaan sebagai satu pesan pengguna. B0 dan B masing-masing memakai 200 jawaban dari v1. [Hasil per soal (CSV)](results/batch200_v2/jawaban_200.csv) · [Audit teknis v2](results/batch200_v2/audit_teknis.json). Isi jawaban belum dinilai secara klinis.
 
-[Run v1](results/batch200_v1/) adalah arsip sumber B0/B. Jawaban A dari v1 memakai instruksi sistem dan awalan acuan, sehingga tidak digunakan sebagai kondisi A langsung.
+Folder hasil hanya menyimpan run lengkap v2. Seluruh 400 rekaman B0/B dari v1 sudah diperiksa identik dengan salinannya di v2. Jawaban A lama tidak dipakai; run v3 tanpa petunjuk sumber hanya menghasilkan 21 dari 600 penugasan. Arsip asli v1 dan v3 dapat ditelusuri di commit `5396e2b`.
 
 | Artefak | Fungsi |
 |---|---|

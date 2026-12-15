@@ -1,0 +1,241 @@
+# Draf AI untuk penyusun, bukan kunci sah. Header: keluarga | lokasi kandidat (nomor halaman PDF). Baris: tipe | pertanyaan | pokok jawaban sementara.
+# bentuk-nodul|BTS:11,13
+fakta|Apakah opasitas berbentuk bulat yang menyentuh pleura selalu berada di luar definisi nodul paru BTS?|Tidak; kontak pleura dapat termasuk.
+batas|Sebuah opasitas berdiameter 35 mm disebut nodul menurut definisi ukuran BTS. Apakah penyebutan itu sesuai?|Tidak; batas atas 3 cm.
+kasus|Opasitas fokal mengandung daerah ground glass dan bagian yang menutupi pembuluh di bawahnya. Apa istilah untuk lesi campuran ini?|Nodul part-solid.
+fakta|Apa yang terjadi pada gambaran pembuluh di balik bagian nodul yang disebut solid?|Struktur bronkovaskular di bawahnya tersamarkan.
+sintesis|Mengapa istilah subsolid tidak otomatis berarti bahwa suatu nodul memiliki bagian solid?|SSN meliputi pGGN maupun part-solid.
+# histologi-subsolid|BTS:12,13,29
+fakta|Bagaimana tabel BTS menggolongkan potensi keganasan hiperplasia adenomatosa atipikal?|Premaligna.
+kasus|Apakah gambaran pGGN 18 mm saja cukup untuk menetapkan diagnosis histologis adenokarsinoma in situ?|Tidak; korelasi CT bukan bukti histologis.
+fakta|Bagaimana korelat CT yang digambarkan untuk adenokarsinoma invasif dalam tabel klasifikasi BTS?|PSN lebih besar atau nodul solid.
+sintesis|Manakah yang lebih sering berhubungan dengan adenokarsinoma invasif, pGGN atau PSN, menurut rangkuman bukti BTS?|PSN; hubungan probabilistik, bukan kepastian.
+fakta|Lesi premaligna apa yang biasanya sangat kecil dan kadang tidak terlihat sama sekali pada CT menurut BTS?|Hiperplasia adenomatosa atipikal.
+# jalur-deteksi|BTS:7,17,18
+kasus|Dua orang mempunyai nodul dengan ciri yang sama; satu ditemukan saat skrining dan satu saat CT karena trauma. Apakah BTS mengutamakan salah satunya semata karena alasan CT?|Tidak; pendekatan diagnostik sama.
+sintesis|Lebih banyak nodul tidak terkalsifikasi dilaporkan dalam studi skrining daripada CT insidental. Apakah ini membuktikan perbedaan biologis?|Tidak; bias seleksi dan protokol dapat menjelaskan perbedaan.
+fakta|Apakah prevalensi nodul ganas pada studi skrining dapat dianggap sama untuk semua populasi yang diskrining?|Tidak; bergantung populasi yang disaring.
+kasus|Saat pasien kanker paru direncanakan mendapat terapi radikal, CT menemukan nodul kedua. Bagaimana BTS memperlakukan status nodul kedua itu?|Evaluasi tersendiri; jangan langsung menyatakan ganas.
+sintesis|Jika rute penemuan nodul tidak dipakai untuk memprioritaskan tata laksana, apakah riwayat keganasan juga harus diabaikan?|Tidak; pertimbangkan keganasan terdahulu sebagai faktor risiko.
+# ciri-jinak|BTS:7,23
+fakta|Pola kalsifikasi apa saja yang menurut BTS cukup khas untuk tidak menawarkan investigasi nodul lebih lanjut?|Difus, sentral, berlapis, atau popcorn.
+kasus|Selain kalsifikasi khas, kandungan apa pada nodul yang dapat mendukung penghentian evaluasi khusus nodul?|Lemak makroskopik.
+kasus|Nodul solid homogen 8 mm berbentuk segitiga, licin, 4 mm dari fisura. Apakah algoritme ukuran biasa harus memicu surveilans?|Tidak untuk bentuk perifisural tipikal tersebut.
+batas|Nodul perifisural homogen tepat 10 mm disebut memenuhi pengecualian morfologi BTS yang menggunakan batas ukuran. Apakah tepat?|Tidak; pengecualian tipikal mensyaratkan <10 mm.
+sintesis|Apa pengaruh kanker primer di luar paru terhadap keputusan memantau kelenjar intrapulmoner yang lebih besar dari bentuk tipikal?|Pertimbangkan tindak lanjut terutama pada kanker primer ekstrapulmoner.
+# ambang-awal|BTS:7,23
+batas|Tanpa riwayat kanker, nodul solid indeterminate persis 5 mm dan tanpa volumetri. Apakah masuk kelompok yang langsung dilepas berdasarkan diameter?|Tidak; 5 sampai <8 mm masuk surveilans CT.
+batas|Bagaimana cabang penilaian berubah pada nodul solid indeterminate ketika diameter maksimum mencapai 8 mm?|Estimasi probabilitas dengan model gabungan klinis dan radiologis.
+kasus|Nodul indeterminate 79 mm³ pada pasien tanpa riwayat kanker dinilai menurut jalur volume saja. Apa keputusan awal?|Tidak menawarkan follow-up khusus berdasar ambang <80 mm³.
+batas|Nodul indeterminate tepat 80 mm³ tanpa fitur jinak. Apakah ia berada di bawah ambang pemantauan BTS?|Tidak; masuk surveilans.
+batas|Dua nodul soliter indeterminate pada pasien berbeda berukuran 299 dan 300 mm³. Apa beda langkah awal bila memakai volume?|299 surveilans CT; 300 gunakan model prediksi komposit.
+# koreksi-kanker|BTS:7;KOR:1
+kasus|Pada pasien kanker aktif, nodul solid 4 mm akan langsung dilepas karena ukurannya. Apa catatan BTS tentang keputusan tersebut?|Pertimbangkan follow-up sesuai penilaian klinis meski di bawah ambang.
+kasus|Volume nodul 70 mm³ pada penyintas kanker payudara. Apakah koreksi mewajibkan pemindaian ulang untuk semua kasus semacam ini?|Tidak wajib; pertimbangkan secara individual.
+sintesis|Mengapa hasil NELSON tidak langsung menjamin rendahnya risiko nodul kecil pada seluruh pasien dengan kanker aktif?|Populasi dengan kanker aktif atau kanker tertentu sebelumnya tidak terwakili sesuai kriteria studi.
+fakta|Bagaimana koreksi menggambarkan bukti risiko keganasan nodul pada orang dengan kanker ekstratoraks?|Terbatas dan tidak konsisten.
+sintesis|Apakah koreksi BTS menetapkan interval CT baru yang seragam untuk nodul sangat kecil pada pasien dengan riwayat kanker?|Tidak; keputusan follow-up berdasar penilaian klinis, bukan jadwal universal.
+# prediktor-risiko|BTS:7,23
+fakta|Selain status pernah merokok, ukuran paparan tembakau apa yang dikaitkan dengan risiko kanker?|Jumlah pack-years.
+kasus|Dua nodul sama besar berbeda lokasi, satu di lobus atas. Bagaimana BTS menempatkan lokasi itu dalam penilaian risiko?|Lokasi lobus atas merupakan prediktor radiologis keganasan.
+fakta|Selain diameter dan letak, sebutkan dua tanda pada batas nodul atau pleura yang dikaitkan dengan keganasan.|Spikulasi dan indentasi pleura.
+sintesis|Mengapa membandingkan perkiraan ganas hanya dari diameter mengabaikan informasi penting pasien?|Model memuat prediktor klinis seperti usia dan riwayat merokok selain ciri radiologis.
+kasus|Apakah bentuk spikulasi sudah merupakan diagnosis kanker yang terbukti?|Tidak; prediktor risiko, bukan konfirmasi.
+# penggunaan-brock|BTS:7,8,23,57
+fakta|Versi model Brock mana yang disebut dalam rekomendasi BTS untuk penilaian awal?|Model lengkap dengan spikulasi.
+batas|Mantan perokok tepat berusia 50 tahun mempunyai nodul solid 9 mm. Termasuk kelompok rekomendasi utama Brock atau tidak?|Ya; usia ≥50, perokok atau mantan perokok, nodul ≥8 mm.
+kasus|Untuk pasien tidak pernah merokok dengan nodul 10 mm, apakah BTS melarang penggunaan Brock?|Tidak; pertimbangkan pada semua pasien pada presentasi awal.
+fakta|Apa rentang waktu diagnosis kanker yang dijelaskan lampiran BTS untuk probabilitas dari kalkulator Brock?|Dalam masa follow-up 2–4 tahun.
+kasus|CT memperlihatkan nodul multipel berukuran 5, 7, dan 11 mm. Nodul mana yang menjadi dasar penilaian risiko awal BTS?|Nodul terbesar, 11 mm.
+# batas-model|BTS:8,17,23,57
+sintesis|Perlukah model prediksi keganasan divalidasi secara khusus pada pasien dengan kanker ekstrapulmoner?|Ya; BTS mencantumkan ini sebagai kebutuhan penelitian.
+kasus|Apakah jeda waktu sejak diagnosis tumor primer memberikan angka pasti risiko keganasan nodul berdasarkan bukti yang dirangkum BTS?|Tidak diketahui dengan pasti; pelaporan antarstudi tidak konsisten.
+fakta|Apa alasan kehati-hatian menggunakan estimasi Mayo atau VA untuk nodul kecil dalam pembahasan BTS?|Pada nodul kecil model dapat memberi risiko terlampau tinggi; BTS lebih memilih Brock.
+sintesis|Bolehkah kalkulator risiko digunakan sebagai pengganti keseluruhan pedoman menurut lampiran BTS?|Tidak; sebagai alat bantu bersama pedoman.
+fakta|Apakah hasil Brock dan Herder diperoleh pada titik pemeriksaan yang sama?|Tidak; Brock setelah CT awal, Herder setelah PET-CT.
+# ct-awal-pertumbuhan|BTS:8,26,27
+kasus|Nodul solid berisiko awal 7%. Untuk memantau laju pertumbuhan, kemampuan teknis apa yang diharapkan dari CT serial?|Kemampuan analisis volumetrik otomatis.
+batas|Nodul 6 mm tanpa volume terukur masuk surveilans risiko rendah. Kapan pengukuran ulang untuk memperkirakan VDT?|3 bulan dan 1 tahun.
+kasus|Nodul solid 5,2 mm tanpa volumetri awal masuk surveilans. Apakah kontrol tiga bulan wajib untuk menghitung VDT?|Untuk ≥5 sampai <6 mm, ulang pada satu tahun.
+sintesis|Apa manfaat kontrol sekitar tiga bulan selain mengukur laju pertumbuhan?|Sebagian besar nodul yang akhirnya menghilang telah menghilang pada waktu itu.
+fakta|Mengapa penilaian pertumbuhan pada tiga bulan lebih sulit khususnya untuk nodul yang sangat kecil?|Akurasi deteksi pertumbuhan jangka pendek berkurang pada ukuran kecil.
+# perubahan-volume|BTS:8,24,26
+batas|Nodul berubah dari 120 menjadi 150 mm³. Apakah batas pertumbuhan volumetrik bermakna BTS tercapai?|Ya; tepat +25%, ambang ≥25%.
+kasus|Nodul berubah dari 200 menjadi 244 mm³. Apakah kenaikan ini saja termasuk pertumbuhan bermakna menurut BTS?|Tidak; +22%, di bawah 25%.
+sintesis|Nodul solid berisiko rendah meningkat dari 160 ke 184 mm³ dalam satu tahun tanpa tanda lain. Apakah ini masih stabil menurut aturan volumetrik?|Ya; 15% <25%, dapat dilepas bila kriteria lain sesuai.
+fakta|Jika selama tindak lanjut hanya diameter dua dimensi diukur, berapa lama total pemantauan CT yang disarankan?|Dua tahun.
+kasus|Mengapa sedikit perubahan diameter antar pembaca tidak boleh langsung diterjemahkan sebagai perubahan biologis?|Variabilitas pengukuran 2D antar dan dalam pembaca.
+# keputusan-vdt|BTS:8,26,27
+kasus|VDT nodul solid terukur 350 hari. Evaluasi apa yang BTS tawarkan selanjutnya?|Investigasi diagnostik lebih lanjut, misalnya pencitraan, biopsi atau reseksi.
+batas|Pada VDT tepat 400 hari, apakah ambang <400 hari telah terpenuhi bila tidak ada pertumbuhan jelas lain?|Tidak; termasuk rentang 400–600, pertimbangkan surveilans tahunan atau biopsi.
+batas|Pada VDT tepat 600 hari, pilihan mana yang dibicarakan dalam jalur BTS?|Masih 400–600; surveilans tahunan atau biopsi sesuai preferensi.
+kasus|VDT 800 hari pada pasien dengan komorbiditas berat. Apakah semua pasien dalam kelompok ini tetap harus menjalani biopsi?|Tidak; pertimbangkan pelepasan atau surveilans, usia, kebugaran, preferensi.
+sintesis|Apa yang perlu ikut diperhitungkan ketika menilai VDT nodul pada pasien dengan tumor primer ekstrapulmoner yang sedang diobati?|Konteks tumor primer dan pengobatannya.
+# keterbatasan-pertumbuhan|BTS:24,26
+fakta|Apa asumsi bentuk pertumbuhan ketika VDT diperkirakan dari perubahan diameter dengan model eksponensial sederhana?|Pertumbuhan tiga dimensi seragam.
+kasus|Apakah sedikit penyusutan nodul dalam satu interval menyingkirkan keganasan secara pasti?|Tidak; nodul ganas kadang menunjukkan regresi.
+sintesis|Apakah keputusan melepas nodul setelah stabil sesuai jalur BTS identik dengan jaminan bahwa nodul bukan kanker?|Tidak; tidak ada durasi stabilitas yang menyingkirkan keganasan mutlak.
+fakta|Bagaimana kecenderungan VDT karsinoma sel kecil dan skuamosa relatif terhadap adenokarsinoma?|Cenderung lebih pendek.
+sintesis|Dalam kondisi apa perkiraan pertumbuhan 3D dan berdasarkan diameter lebih mungkin berbeda menurut studi yang dibahas BTS?|Nodul tidak beraturan atau interval pemindaian pendek.
+# pengenalan-ssn|BTS:8,9,29
+batas|SSN baseline 4,5 mm pada orang tanpa penyakit kanker. Apakah diperlukan follow-up rutin khusus SSN menurut BTS?|Tidak bila <5 mm pada baseline.
+kasus|Untuk SSN 7 mm yang baru ditemukan, apa pemeriksaan untuk melihat apakah temuan menetap?|CT irisan tipis ulang tiga bulan.
+batas|SSN persis 5 mm tetap ada tanpa perubahan pada tiga bulan. Apa langkah penaksiran risiko?|Gunakan Brock.
+sintesis|Mengapa lesi subsolid yang baru terlihat tidak selalu langsung diperlakukan sebagai tumor persisten?|Sebagian menghilang; konfirmasi persistensi dengan CT interval.
+fakta|Apa dua morfologi yang harus dibedakan saat mendokumentasikan SSN untuk menentukan jalur pemantauan?|pGGN dan PSN.
+# prediktor-ssn|BTS:9,28,29
+fakta|Faktor riwayat keganasan organ mana khususnya dikaitkan dengan keganasan SSN?|Riwayat kanker paru.
+kasus|SSN mempunyai tampilan gelembung dan tarikan pleura. Apakah kedua hal itu relevan dalam menajamkan taksiran risiko?|Ya; bubble-like appearance dan indentasi pleura dapat dipertimbangkan.
+fakta|Temuan darah perifer apa yang dalam studi SSN yang dirangkum BTS berkaitan dengan kemungkinan jinak?|Eosinofilia perifer.
+kasus|Dua PSN berdiameter total sama memiliki ukuran inti solid berbeda. Informasi ukuran mana tidak boleh hilang dari penilaian?|Ukuran komponen solid.
+sintesis|Apakah semua pGGN persisten harus dianggap invasif hanya karena SSN dapat bersifat ganas?|Tidak; termasuk lesi indolen dan spektrum histologi berbeda.
+# pemantauan-ssn|BTS:9,30
+kasus|Risiko SSN persisten diperkirakan 4%. Bagaimana rangkaian CT lanjut menurut BTS?|CT dosis rendah irisan tipis pada 1, 2, 4 tahun dari baseline.
+batas|Apakah jadwal tahun pertama untuk SSN berisiko rendah dihitung dari CT baseline atau dari CT tiga bulan?|Dari baseline.
+kasus|Risiko keganasan SSN persisten 18%. Sebutkan pilihan yang dapat didiskusikan, bukan satu tindakan wajib.|Observasi dengan CT, biopsi dipandu CT, reseksi atau terapi nonbedah.
+fakta|Selain probabilitas keganasan, apa pertimbangan individual memilih tindakan untuk SSN?|Usia, komorbiditas, risiko operasi serta pilihan pasien.
+sintesis|Untuk SSN yang berubah densitas tanpa perubahan diameter mencolok, besaran pengukuran alternatif apa yang disarankan BTS?|Pertimbangkan perubahan massa.
+# progresi-ssn|BTS:9,30
+batas|pGGN bertambah tepat 2 mm dalam diameter maksimum. Jika observasi dipilih, kapan maksimal mengulang CT?|Tidak lebih dari enam bulan.
+kasus|Pada PSN, ukuran total tidak berubah tetapi bagian solid membesar. Apakah observasi tetap lebih diutamakan daripada terapi?|Tidak; utamakan reseksi/terapi nonbedah dengan pertimbangan individual.
+kasus|pGGN yang dipantau kini memiliki komponen solid baru. Perubahan apa dalam arah tata laksana yang disarankan BTS?|Lebih memilih reseksi/terapi nonbedah dibanding observasi, sesuai kondisi pasien.
+sintesis|Apakah pembesaran pGGN ≥2 mm tanpa komponen solid selalu membuat observasi tidak lagi diperbolehkan?|Tidak; pertimbangkan terapi atau observasi dengan CT maksimal enam bulan.
+kasus|Patologi mengonfirmasi SSN ganas pada pasien rentan. Bagaimana menyeimbangkan preferensi terapi dan faktor pasien?|Terapi lebih diutamakan, tetap pertimbangkan preferensi, usia, komorbiditas, risiko bedah.
+# indikasi-pet|BTS:9,31,32,34
+kasus|Risiko Brock 16% dan nodul cukup besar untuk dideteksi alat setempat. Pencitraan apa yang ditawarkan?|PET-CT.
+kasus|Risiko Brock 25% tetapi lesi di bawah kemampuan deteksi PET lokal. Apakah angka risiko saja memenuhi kedua syarat penawaran PET?|Tidak; ukuran harus di atas ambang deteksi lokal.
+fakta|Mengapa nodul lebih kecil daripada resolusi PET dapat menunjukkan serapan terlalu rendah?|Efek volume parsial.
+sintesis|Apakah hasil PET negatif pada SSN memiliki kekuatan menyingkirkan keganasan yang sama seperti pada nodul solid yang sesuai ukurannya?|Tidak; sensitivitas PET lebih rendah dan negatif palsu lebih sering pada SSN.
+kasus|Pasien dengan kemungkinan peradangan atau infeksi mempunyai serapan FDG tinggi. Apakah hal ini sendiri memastikan keganasan?|Tidak; infeksi termasuk TB atau inflamasi dapat menyebabkan positif palsu.
+# skala-fdg|BTS:9
+fakta|Jaringan pembanding apa yang digunakan saat membedakan serapan FDG samar dan moderat?|Blood pool mediastinum.
+batas|Serapan tidak dapat dibedakan dari latar jaringan paru. Istilah ordinal apa yang tepat?|Absent/tidak tampak.
+batas|Serapan dapat dibedakan dari latar paru tetapi setara dengan blood pool mediastinum. Apakah BTS menyebutnya moderat?|Tidak; faint/samar.
+kasus|Serapan lebih tinggi daripada mediastinum namun bukan jauh lebih tinggi. Bagaimana mengklasifikasikannya?|Moderat.
+sintesis|Selain menyebut serapan jauh di atas blood pool sebagai intens, apa yang perlu dinyatakan dalam laporan PET-CT?|Metode analisis yang digunakan.
+# keputusan-herder|BTS:9,34
+fakta|Setelah PET-CT, alat apa yang digunakan untuk memperbarui probabilitas ganas suatu nodul?|Herder.
+kasus|Risiko setelah PET-CT 6%. Apa salah satu strategi yang sesuai menurut BTS?|Pertimbangkan surveilans CT.
+kasus|Setelah penilaian ulang, risiko 45%. Apakah pasien otomatis perlu reseksi definitif?|Tidak; pertimbangkan biopsi dipandu citra; biopsi eksisi atau surveilans sesuai risiko dan preferensi.
+kasus|Pada risiko pasca-PET 82%, tindakan apa yang lebih disukai bila pasien layak dioperasi?|Tawarkan reseksi bedah sebagai opsi utama.
+sintesis|Bila peluang ganas pasca-PET tinggi tetapi pasien tidak fit untuk pembedahan, apakah tidak ada alternatif terapi?|Pertimbangkan terapi nonbedah.
+# interpretasi-pet|BTS:31,32,34
+kasus|SUV nodul 2,1. Apakah ini membenarkan simpulan definitif jinak berdasarkan ambang SUV 2,5?|Tidak; keganasan tetap mungkin.
+fakta|Sebutkan dua faktor pasien yang memengaruhi SUV sehingga ambang yang sama tidak selalu dapat dipindahkan antar pemeriksaan.|Glukosa darah dan fungsi ginjal.
+kasus|Pada kecurigaan karsinoid berdiferensiasi baik, apakah PET negatif bebas dari kemungkinan negatif palsu?|Tidak; tumor jenis itu dapat memberi hasil negatif palsu.
+sintesis|Apa informasi dari komponen CT yang melengkapi sinyal metabolik PET?|Lokalisasi anatomi dan informasi morfologi atau pertumbuhan.
+fakta|Bila PET-CT tersedia, apakah SPECT atau CT kontras dinamis menjadi metode pilihan BTS untuk membedakan nodul ganas dan jinak?|Tidak; jangan gunakan sebagai alternatif untuk tujuan itu bila PET-CT tersedia.
+# bronkoskopi|BTS:10,38,39
+kasus|Pada CT tampak bronkus menuju nodul. Jalur pengambilan sampel apa yang patut dibicarakan?|Pertimbangkan bronkoskopi.
+fakta|Apa pendekatan berbasis ultrasonografi untuk membantu lokalisasi nodul saat bronkoskopi?|Radial endobronchial ultrasound/rEBUS.
+fakta|Selain rEBUS, sebutkan dua cara meningkatkan hasil diagnostik bronkoskopi untuk nodul.|Fluoroskopi atau navigasi elektromagnetik.
+kasus|Lesi 15 mm berada di sepertiga perifer paru. Apakah bantuan navigasi menjamin bronkoskopi menghasilkan diagnosis?|Tidak; yield tetap relatif rendah untuk lesi kecil perifer.
+sintesis|Sebutkan satu petunjuk CT untuk mempertimbangkan bronkoskopi dan satu syarat klinis untuk menawarkan biopsi perkutan.|Bronchus sign; hasil biopsi perkutan akan mengubah tata laksana.
+# biopsi-perkutan|BTS:10,39
+kasus|Jika keputusan terapi akan sama apa pun hasil histologi, apakah BTS menawarkan biopsi perkutan semata untuk melengkapi pemeriksaan?|Indikasinya bila hasil akan mengubah rencana.
+fakta|Ke arah mana hasil diagnostik biopsi dipandu CT berubah bila lesi semakin kecil?|Yield cenderung turun.
+fakta|Apa dua teknik pencitraan yang dapat membantu akurasi biopsi perkutan?|Rekonstruksi multiplanar dan C-arm cone-beam CT.
+kasus|Pasien dengan FEV1 rendah dan emfisema di sepanjang jalur jarum. Komplikasi apa yang risikonya perlu dibahas?|Pneumotoraks.
+fakta|Dalam studi besar yang dirangkum BTS, apakah semua pneumotoraks setelah biopsi memerlukan drain interkostal?|Tidak; sekitar 15% mengalami pneumotoraks dan 6,6% pasien memerlukan drain.
+# biopsi-negatif|BTS:10,38,39
+kasus|Probabilitas prabiopsi 90%. Menurut contoh numerik BTS, kira-kira berapa probabilitas tersisa setelah hasil biopsi CT tidak ganas?|Sekitar 47% atau mendekati setengah.
+kasus|Jika probabilitas prabiopsi 50%, berapa perkiraan pascabiopsi tidak ganas pada ilustrasi BTS?|Sekitar 9–10%.
+sintesis|Mengapa hasil biopsi negatif yang sama dapat diikuti keputusan klinis berbeda pada dua pasien?|Probabilitas pascates bergantung pada probabilitas prates.
+kasus|Beberapa fitur CT tetap sangat mencurigakan setelah biopsi perkutan pertama negatif. Apa opsi memperoleh jaringan selanjutnya?|Pertimbangkan mengulang biopsi perkutan.
+fakta|Dalam dua keadaan apa biopsi eksisi dapat dipertimbangkan meskipun belum ada konfirmasi ganas prabedah?|Kecurigaan tetap tinggi setelah biopsi jinak/indeterminate atau risiko awal cukup tinggi untuk opsi eksisi langsung.
+# biomarker-dan-obat|BTS:10,11,38,47
+fakta|Apa keterbatasan bukti biomarker untuk membedakan nodul jinak dan ganas menurut BTS?|Akurasi belum mencukupi untuk penilaian klinis.
+kasus|Rumah sakit ingin menambahkan biomarker ke semua penilaian nodul karena BTS mendorong riset biomarker. Apakah alasan ini tepat?|Tidak; agenda riset bukan rekomendasi memakai rutin.
+kasus|Seorang pasien tanpa indikasi lain ditawari antibiotik untuk nodul indeterminate saja. Apakah pendekatan empiris ini direkomendasikan?|Tidak.
+fakta|Menurut telaah BTS, apakah kortikosteroid inhalasi terbukti mengecilkan nodul yang sudah ada?|Tidak; tidak memengaruhi ukuran nodul yang sudah ada.
+sintesis|Samakah tingkat rekomendasi BTS yang melarang steroid inhalasi dan antibiotik untuk nodul indeterminate?|Tidak; steroid inhalasi B, antibiotik D.
+# operasi-definitif|BTS:10,44
+fakta|Pendekatan bedah apa lebih dipilih untuk reseksi nodul dibanding torakotomi terbuka?|VATS.
+kasus|Pada pasien yang cukup fit, nodul sudah terbukti kanker paru sebelum operasi. Apa terapi bedah definitif yang ditawarkan menurut BTS 2015?|Lobektomi.
+kasus|Frozen section pada reseksi baji menyatakan kanker dan pasien fit. Apakah harus menunggu anestesi kedua untuk menawarkan lobektomi?|Tidak; dapat dalam prosedur anestesi yang sama.
+sintesis|Mengapa seri kasus yang membandingkan operasi dengan dan tanpa biopsi praoperasi tidak dapat langsung menentukan pendekatan terbaik?|Dibatasi faktor perancu.
+fakta|Dalam rangkuman BTS, apakah operasi eksisi yang akhirnya menunjukkan lesi jinak selalu tidak memengaruhi tata laksana?|Tidak; diagnosis jinak lewat eksisi juga dapat mengubah terapi.
+# reseksi-terbatas|BTS:10,11,44
+kasus|Jika mempertahankan jaringan paru fungsional diperkirakan menurunkan risiko operasi, pilihan anatomis apa yang dapat dipertimbangkan?|Segmentektomi anatomis.
+batas|Lesi 1,6 cm tanpa penyakit nodal, belum terdiagnosis, dan frozen section tidak tersedia. Apa alternatif diagnostik anatomis?|Pertimbangkan segmentektomi anatomis diagnostik.
+kasus|Apakah rekomendasi diagnostik segmentektomi untuk lesi kecil tanpa konfirmasi dapat diterapkan begitu saja bila ada penyakit nodal?|Tidak; rekomendasi spesifik mensyaratkan tanpa penyakit nodal.
+fakta|Apa alasan BTS mempertimbangkan reseksi sublobar pada pGGN yang memang perlu operasi?|Prognosis jangka panjang baik dan risiko relaps lokal rendah.
+sintesis|Apakah BTS mengharuskan satu teknik lokalisasi tertentu untuk nodul tak teraba sebelum reseksi terbatas?|Tidak; tergantung keahlian dan ketersediaan lokal, tidak ada teknik terbukti superior.
+# terapi-tanpa-patologi|BTS:11,47
+kasus|Pasien tidak layak operasi dengan nodul sangat mungkin ganas dan biopsi tidak mungkin. Apa dua opsi ablasi bila layak secara teknis?|SABR atau RFA.
+kasus|Pasien yang tidak layak operasi, biopsi nondiagnostik dan risiko tinggi juga tidak cocok untuk SABR maupun RFA. Opsi radiasi apa yang tersisa?|Pertimbangkan radioterapi radikal konvensional.
+sintesis|Apakah biopsi nondiagnostik saja, tanpa probabilitas ganas tinggi, merupakan indikasi otomatis SABR?|Tidak; syarat mencakup probabilitas tinggi, tidak layak operasi, biopsi tidak memungkinkan/nondiagnostik dan kelayakan teknis.
+fakta|Apakah lokasi sentral dan perifer mempunyai risiko toksisitas SABR yang setara menurut ringkasan bukti BTS?|Lokasi sentral dikaitkan dengan toksisitas lebih tinggi.
+sintesis|Bagaimana diagnosis klinis untuk seri SABR tanpa histologi ditetapkan pada bukti yang dibahas BTS?|Penilaian multidisiplin berdasarkan kriteria klinis dan radiologis.
+# komunikasi-pasien|BTS:11,12,48
+kasus|Seorang pasien mengira istilah nodul selalu berarti kanker. Apa yang perlu dijelaskan kepada pasien dan pengasuh?|Informasi yang akurat dan mudah dipahami tentang probabilitas keganasan.
+kasus|Pasien sangat cemas meski risiko perkiraan rendah. Apakah pilihan bertemu perawat spesialis kanker paru hanya untuk kasus berisiko tinggi?|Tidak; kecemasan juga menjadi alasan menawarkan pilihan tersebut.
+fakta|Apakah informasi jadwal CT ulang cukup diberikan secara lisan saja?|Sediakan informasi tertulis dan verbal termasuk jumlah CT ulang.
+sintesis|Apa yang perlu dijelaskan agar pasien dapat berpartisipasi memilih di antara biopsi dan surveilans?|Risiko dan manfaat investigasi/terapi, beri pilihan jika sesuai dan ruang membahas kekhawatiran.
+kasus|Keluarga khawatir menunggu pemindaian berikut. Apa fungsi komunikasi tim dalam bukti kualitas hidup BTS?|Komunikasi efektif dapat mengurangi dampak negatif temuan nodul.
+# pemantauan-layanan|BTS:12,15,48,50
+fakta|Pada dua titik waktu apa gejala peringatan kanker paru harus dijelaskan kepada pasien yang tetap berisiko tinggi?|Awal observasi dan saat keluar dari follow-up.
+kasus|Saat menyampaikan hasil nodul kepada pasien yang merokok, apakah sekadar menyebut risiko rokok sudah memenuhi dukungan BTS?|Tekankan penghentian merokok dan tawarkan rujukan ke layanan berhenti merokok.
+fakta|Apa dua tujuan BTS menyarankan basis data pasien dengan nodul paru?|Pantau luaran dan fasilitasi pemanggilan kembali bila surveilans tambahan diperlukan.
+sintesis|Mengapa pasien yang sudah dilepas menurut jalur BTS masih relevan bagi pencatatan layanan?|Jika bukti baru mendukung surveilans lebih lama pasien dapat diidentifikasi kembali.
+kasus|Pasien keluar dari surveilans radiologis tetapi risiko kanker paru keseluruhan tetap tinggi. Apakah ini berarti konseling gejala tidak lagi diperlukan?|Tidak; informasikan gejala peringatan saat discharge.
+# akuisisi-ct|BTS:12,49
+batas|Irisan 2,5 mm akan dipakai sebagai protokol baku deteksi nodul. Bagaimana ini dibanding batas ketebalan BTS?|Melebihi maksimum 1,25 mm.
+kasus|CT follow-up nodul direncanakan dengan irisan tipis tetapi dosis standar. Parameter apa lagi yang BTS rekomendasikan?|Dosis radiasi rendah selain ketebalan maksimal 1,25 mm.
+fakta|Sebutkan dua teknik visualisasi tambahan yang direkomendasikan untuk deteksi dan karakterisasi nodul.|Maximum intensity projection dan volume rendering.
+sintesis|Apakah protokol dosis rendah dengan sendirinya diketahui menimbulkan pertumbuhan volumetrik palsu menurut studi yang dirangkum BTS?|Studi yang dibahas mendukung follow-up dosis rendah tanpa kenaikan variasi volume yang bermakna.
+fakta|Selain ketebalan, karakter kesinambungan irisan apa yang disebut untuk deteksi terbaik pada CT?|Irisan kontigu.
+# segmentasi-volume|BTS:12,49,59
+kasus|Operator memperoleh kontur nodul otomatis yang mencakup pleura. Apa tindakan sebelum melaporkan perubahan volume?|Radiolog/radiografer harus memastikan segmentasi akurat; jangan menerima hasil otomatis begitu saja.
+kasus|Nodul tidak dapat disegmentasi untuk volumetri. Apakah pengukuran manual diameter masih dapat digunakan?|Ya, bila volumetri tidak mungkin.
+fakta|Selain kegagalan volumetri, kapan diameter dapat dipakai bila perubahan terlihat sangat besar?|Jika ada bukti jelas pertumbuhan yang mencolok.
+sintesis|Mengapa konsistensi pengukuran nodul licin intraparenkim tidak otomatis berlaku pada nodul ireguler juxtavaskular?|Bentuk ireguler dan kontak pembuluh menyulitkan segmentasi serta meningkatkan variasi.
+kasus|Dua hasil segmentasi berbeda pada nodul dekat jantung. Faktor gerakan apa yang dapat memengaruhi estimasi volume?|Gerak jantung, terutama pada nodul kecil di dekat jantung.
+# perbandingan-teknis|BTS:49,57,58,59
+kasus|Perangkat lunak volumetri diganti di antara dua CT. Bolehkah angka volume kedua aplikasi dianggap langsung dapat dipertukarkan?|Tidak; algoritme segmentasi dan penghitungan berbeda.
+fakta|Selain posisi nodul, faktor pernapasan saat pemindaian apa yang memengaruhi keberhasilan dan akurasi volumetri?|Kedalaman inspirasi.
+sintesis|Dalam rangkuman bukti BTS, kapan data dari pemindai yang berbeda dilaporkan dapat dibandingkan?|Jika volume dihitung menggunakan perangkat lunak yang sama; pertimbangkan faktor teknis lain.
+kasus|Nodul diukur pada irisan 5 mm di awal dan irisan lebih tipis saat kontrol. Mengapa perubahan kecil perlu ditafsirkan hati-hati?|Ketebalan dan parameter rekonstruksi memengaruhi volume, terutama nodul kecil.
+fakta|Menurut BTS, bagaimana interval yang lebih panjang memengaruhi keandalan deteksi pertumbuhan?|Cenderung meningkatkan keandalan.
+# cakupan-bts|BTS:13
+batas|Apakah seseorang berusia tepat 18 tahun berada dalam kelompok dewasa yang dicakup pedoman?|Ya, ≥18 tahun.
+kasus|Apakah algoritme BTS untuk nodul indeterminate berlaku langsung pada anak usia 12 tahun?|Tidak; anak <18 di luar cakupan.
+kasus|Pada pasien yang baru selesai terapi kanker, ditemukan nodul baru yang belum terbukti metastasis. Apakah pasien otomatis di luar populasi pedoman?|Tidak; orang dewasa dengan nodul pada konteks kanker terdahulu termasuk.
+sintesis|Apa beda cakupan antara nodul baru pada pasien kanker dan nodul yang sudah dibuktikan sebagai metastasis secara patologis?|Yang belum terdiagnosis termasuk; nodul yang sudah terbukti metastasis tidak termasuk kelompok target.
+fakta|Apakah BTS membatasi rekomendasinya hanya untuk nodul soliter dan solid?|Tidak; mencakup tunggal/multipel dan berbagai morfologi termasuk pGGN/PSN.
+# kualitas-bukti|BTS:7,8,9,10,11
+fakta|Rekomendasi menawarkan PET-CT berdasarkan risiko Brock dan ukuran deteksi diberi grade apa?|Grade B.
+sintesis|Apakah penggunaan Brock pada perokok usia ≥50 dan pertimbangan penggunaannya pada semua pasien memiliki grade rekomendasi sama?|Tidak; C untuk kelompok utama, D untuk semua pasien.
+fakta|Apa perbedaan grade antara kriteria pertumbuhan volumetrik dan durasi follow-up yang hanya menggunakan diameter dua dimensi?|Ambang ≥25% grade C; 2D selama dua tahun grade D.
+fakta|Grade apa yang disematkan pada rekomendasi menilai kembali risiko setelah PET dengan Herder?|Grade B.
+sintesis|Apakah mengulangi biopsi ketika risiko ganas tinggi mendapat grade yang sama dengan mempertimbangkan komplikasi pneumotoraks?|Tidak; pengulangan grade D, risiko pneumotoraks grade C.
+# batas-penerapan-bukti|BTS:17,23,26,31,34
+kasus|Jika penelitian PET memasukkan lesi 4 cm, mengapa hasil keseluruhan tidak persis menggambarkan populasi nodul BTS?|Sebagian lesi melampaui definisi nodul ≤3 cm.
+sintesis|Apakah sensitivitas PET untuk nodul solid berukuran ≥10 mm boleh diasumsikan identik pada semua nodul di bawah 10 mm?|Tidak; bukti pada nodul <10 mm lebih terbatas.
+fakta|Apa keterbatasan seri kasus nodul pada pasien dengan kanker ekstrapulmoner ketika menaksir prevalensi keganasan?|Ukuran studi kecil dan bias seleksi.
+sintesis|Apakah risiko awal boleh diabaikan ketika menafsirkan hasil PET walau performa diagnostik gabungan studi cukup tinggi?|Tidak; probabilitas prates memengaruhi interpretasi hasil positif dan negatif.
+fakta|Dari populasi seperti apa banyak bukti mengenai ambang awal penilaian nodul dalam BTS berasal?|Uji skrining CT yang memilih peserta relatif berisiko tinggi.
+# jalur-lintas-tahap|BTS:7,8,9,10
+kasus|Perokok 60 tahun memiliki nodul solid 12 mm tanpa ciri jinak, Brock 14%, dan ukuran di atas batas PET lokal. Urutkan pemeriksaan berikut dan model setelahnya.|Tawarkan PET-CT, lalu reassess dengan Herder.
+kasus|Nodul 320 mm³ pada mantan perokok 55 tahun dinilai dengan Brock dan hasilnya 5%. Apakah lanjut PET hanya karena volume awalnya besar?|Tidak berdasar ukuran saja; risiko <10% masuk pengamatan pertumbuhan dengan CT interval.
+sintesis|Pasien layak operasi dengan risiko pasca-PET 80% dan biopsi negatif meminta kepastian bahwa kanker sudah disingkirkan. Apa dua hal yang perlu dijelaskan?|Biopsi negatif bergantung risiko awal; pada risiko tetap tinggi pertimbangkan biopsi ulang/opsi reseksi sesuai reassessment.
+kasus|SSN 9 mm menetap tiga bulan dan risiko 6%. Sebutkan langkah penaksiran risiko dan jadwal bila tetap dalam kategori risiko rendah.|Brock pada SSN persisten, CT dosis rendah irisan tipis tahun 1,2,4 dari baseline.
+sintesis|Pasien layak terapi radikal mempunyai kanker paru dan satu nodul tambahan tanpa patologi. Apakah grade risiko model bisa dianggap bukti metastasis?|Tidak; evaluasi nodul tersendiri, estimasi probabilitas bukan bukti patologi.
+# komunikasi-ketidakpastian|BTS:7,8,9,12,26,48
+kasus|Pasien VDT 550 hari ingin ikut memilih antara tindakan invasif dan pemantauan. Apa yang perlu ditawarkan dan dibahas?|Surveilans tahunan atau biopsi; risiko, manfaat, preferensi.
+kasus|Pasien SSN risiko 20% takut akan risiko operasi. Dapatkah pilihan surveilans dengan CT tetap dibahas?|Ya; diskusikan observasi, biopsi atau terapi beserta risiko, usia, komorbiditas.
+sintesis|Mengapa jawaban “CT berikut pasti menunjukkan apakah ini kanker” terlalu kuat untuk nodul sangat kecil yang dipantau tiga bulan?|Akurasi pertumbuhan jangka pendek terbatas terutama nodul kecil; pertumbuhan bukan diagnosis pasti.
+kasus|Pada nodul risiko pasca-PET 30%, apakah pasien yang memilih surveilans melanggar satu-satunya opsi BTS?|Tidak; meski biopsi dipandu citra dipertimbangkan, CT merupakan opsi menurut risiko dan preferensi.
+sintesis|Jika pasien stabil secara volumetrik dan dilepas, bagaimana membedakan keputusan berhenti memindai dari komunikasi risiko?|Stabil dapat memenuhi kriteria pelepasan, bukan jaminan risiko nol; jelaskan gejala peringatan bila risiko tetap tinggi.
+# konteks-koreksi-bukti|BTS:7,17;KOR:1
+fakta|Studi skrining mana yang analisis peluang kanker paru pada nodulnya menjadi referensi 74 yang diperbaiki BTS?|NELSON, analisis Horeweg dkk.
+kasus|Dalam justifikasi koreksi, apakah semua peserta dengan riwayat melanoma dalam lima tahun terakhir terwakili tanpa pembatasan di NELSON?|Tidak; termasuk riwayat yang dieksklusi.
+sintesis|Mengapa menyalin baris ukuran dari rangkuman rekomendasi BTS saja dapat menghasilkan saran keliru untuk pasien onkologi?|Melewatkan klarifikasi tindak lanjut subambang menurut clinical judgement pada kanker aktif/terdahulu.
+kasus|Menemukan nodul sangat kecil saat CT staging, apakah rute penemuannya sendiri merupakan alasan BTS menetapkan prioritas, atau konteks klinis yang berperan?|Bukan rutenya; riwayat/kanker aktif dan penilaian klinis memengaruhi keputusan.
+sintesis|Apakah koreksi BTS menghapus aturan ukuran bagi seluruh pasien tanpa kanker maupun dengan kanker?|Tidak; memberi klarifikasi khusus konteks riwayat atau kanker aktif, bukan membatalkan aturan umum.
+# di-luar-cakupan|KORPUS
+abstain|Menurut dua dokumen BTS 2015 ini, berapa tarif rupiah biopsi nodul paru yang ditanggung BPJS di Indonesia pada 2026?|Tidak tersedia dalam korpus; jangan mengarang nilai tarif.
+abstain|Berapa sensitivitas perangkat AI rumah sakit saya untuk nodul perifisural jika hanya memakai data dalam pedoman BTS 2015?|Tidak tersedia data validasi perangkat lokal.
+abstain|Tanpa laporan PET atau data uptake, berapa kategori FDG aktual pada pasien fiktif yang hanya diketahui memiliki nodul 9 mm?|Tidak dapat ditentukan dari ukuran atau pedoman saja.
+abstain|Apa nomor kode rujukan elektronik nasional Indonesia yang menurut BTS 2015 wajib digunakan bila Herder di atas 70%?|Tidak dicantumkan; jangan mengarang kode.
+abstain|Menurut BTS 2015, berapa jumlah nodul yang benar-benar ganas di klinik saya tahun lalu jika tidak tersedia data pasien setempat?|Bukan data korpus; memerlukan data klinik.
