@@ -1,9 +1,19 @@
 # %% md
-# Apakah RAG mengurangi halusinasi pada tiga model GPT-6?
+# Evaluasi Pengaruh Contextual Retrieval-Augmented Generation terhadap Halusinasi LLM pada Tanya Jawab Pedoman Nodul Paru: Studi pada Keluarga GPT-6
 
 **Tujuan:** membandingkan Luna, Sol, dan Astra pada 50 pertanyaan yang sama tentang pedoman nodul paru British Thoracic Society (BTS 2015 dan koreksinya). Unit analisis adalah **jawaban**: 50 soal × 3 model × 3 kondisi = **450 jawaban**, bukan 450 pasien atau soal independen. Ini eksperimen inferensi, bukan pelatihan model dan bukan validasi klinis.
 
-**Cara membaca:** PDF → potongan bukti → soal beku → indeks biasa/kontekstual → pencarian & reranking → jawaban → audit & penilaian → perbandingan berpasangan. Ikuti satu soal, **N051**, sepanjang alur. Ganti `CONTOH` untuk menelusuri soal lain.
+**Cara membaca:** ikuti satu soal, **N051**, dari PDF sampai hasil. Di setiap tahap ada masukan, kode, dan cuplikan keluaran. Ganti `CONTOH` untuk menelusuri soal lain.
+
+| Tahap | Cuplikan yang ditampilkan |
+|---|---|
+| 1. Masukan | Nama PDF, jumlah halaman, dan asal arsip |
+| 2. Preprocessing | Teks mentah → teks bersih → potongan ber-ID |
+| 3. Dataset evaluasi | Draf → pertanyaan beku dan kunci terpisah |
+| 4. Indeks dan pencarian | Representasi B0/B → kandidat awal → posisi setelah reranking |
+| 5. Inferensi | Prompt tanpa/dengan bukti → jawaban yang diarsipkan |
+| 6. Audit dan penilaian | Percobaan awal/ulang → label buta → metrik biner |
+| 7–9. Hasil | Label per jawaban → tabel, grafik, perbandingan, dan ekspor |
 
 **Run All:** pasang dataset privat *BTS GPT6 RAG Arsip* sebagai Input. Mode utama hanya membutuhkan CPU, tanpa internet, API key, atau unduhan bobot. Sel bertanda **opsional** bisa menjalankan ulang tahap tertentu. Hasil utama tetap dihitung dari respons dan label yang diarsipkan, bukan dari demo baru.
 # %% md
@@ -35,32 +45,135 @@ nama = "arsip_bts_gpt6.json"
 inputs = list(Path("/kaggle/input").rglob(nama)) if kaggle else [Path("../dataset") / nama]
 if len(inputs) != 1 or not inputs[0].is_file():
     raise FileNotFoundError(f"Pasang tepat satu input bernama {nama}; ditemukan: {inputs}")
-OUT = (Path("/kaggle/working") if kaggle else Path.cwd().parent) / "hasil_bts"
+OUT = (Path("/kaggle/working") if kaggle else Path("..")) / "hasil_bts"
 OUT.mkdir(exist_ok=True)
 arsip = json.loads(inputs[0].read_text())
-assert arsip["format"] == "bts-gpt6-rag/v1"
+if arsip["format"] != "bts-gpt6-rag/v2":
+    raise ValueError("Pasang versi terbaru arsip dengan cuplikan PDF asli dan draf (format v2).")
 print("SHA-256 manifest rilis asal:", arsip["release_sha256"])
 print("Masukan:", inputs[0], "\nKeluaran:", OUT)
+display(pd.DataFrame(arsip["documents"])[["doc", "file", "pages"]]
+        .rename(columns={"doc": "dokumen", "file": "nama PDF", "pages": "jumlah halaman"}))
 # %% md
-## 2 · Dari dua PDF ke korpus pencarian
+### Diagram alur eksperimen
 
-Prapemrosesan menormalkan Unicode dan spasi, memisahkan butir rekomendasi `▸`, lalu menggabungkan fragmen hingga 150 kata tanpa menyeberangi halaman. Tidak semua halaman diindeks. ID seperti `BTS:p11:c3` menunjuk dokumen, halaman PDF, dan nomor potongan. **Teks asli** inilah yang boleh sampai ke model penjawab.
+**Eksperimen lengkap:** 50 soal × 4 model × 3 kondisi = **600 jawaban unik** setelah tiga permintaan yang gagal karena *timeout* diulang. **Analisis notebook ini:** 50 soal × 3 model × 3 kondisi = **450 jawaban**, tanpa GPT-6.1 Terra.
+
+Ketiga kondisi menerima **50 soal yang sama**. Pedoman BTS menjadi sumber bukti hanya untuk **B0 dan B**; kondisi **A** menerima pertanyaan tanpa kutipan. Pada B0 dan B, model E5 membuat embedding untuk potongan dan pertanyaan. FAISS mencari berdasarkan embedding, BM25 mencari berdasarkan kata kunci, dan RRF menggabungkan kedua peringkat. Cross-encoder menilai ulang kandidat berdasarkan pertanyaan dan teks asli untuk memilih lima kutipan. Pengantar buatan AI hanya digunakan untuk membentuk indeks B, bukan sebagai bukti dalam prompt.
+# %% py
+from matplotlib.patches import FancyBboxPatch
+
+fig, ax = plt.subplots(figsize=(11, 12), layout="constrained")
+ax.set(xlim=(0, 12), ylim=(0.4, 16.9))
+ax.axis("off")
+
+def kotak(x, y, lebar, judul, rincian, warna="#edf3f8"):
+    tinggi = 0.83
+    ax.add_patch(FancyBboxPatch((x - lebar / 2, y - tinggi / 2), lebar, tinggi,
+                               boxstyle="round,pad=0.04,rounding_size=0.12",
+                               facecolor=warna, edgecolor="#546b80", zorder=2))
+    ax.text(x, y + 0.14, judul, ha="center", va="center", weight="bold", fontsize=10, zorder=3)
+    ax.text(x, y - 0.15, rincian, ha="center", va="center", fontsize=9, zorder=3)
+
+def panah(x0, y0, x1, y1):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-|>", color="#546b80", lw=1.4,
+                                shrinkA=0, shrinkB=0, mutation_scale=12))
+
+kiri, tengah, kanan = 2.0, 6.0, 10.0
+korpus = 8.0
+warna_kondisi = "#e2f3ec"
+kotak(tengah, 16.25, 5.6, "50 soal evaluasi dibekukan", "Pertanyaan identik pada ketiga kondisi")
+ax.plot([tengah, tengah], [15.79, 15.50], color="#546b80", lw=1.4)
+ax.plot([kiri, kanan], [15.50, 15.50], color="#546b80", lw=1.4)
+kotak(kiri, 14.78, 3.55, "A · Tanpa RAG", "Kontrol: tanpa pencarian bukti", warna_kondisi)
+kotak(tengah, 14.78, 3.55, "B0 · RAG standar", "Pencarian berbasis teks asli", warna_kondisi)
+kotak(kanan, 14.78, 3.55, "B · Contextual RAG", "Pencarian dengan pengayaan indeks", warna_kondisi)
+for x in [kiri, tengah, kanan]:
+    panah(x, 15.50, x, 15.24)
+
+kotak(korpus, 13.44, 6.55, "Sumber bukti · hanya untuk B0 dan B",
+      "Pedoman BTS 2015 dan koreksinya → 366 potongan ber-ID")
+kotak(tengah, 12.02, 3.55, "Representasi standar", "Metadata dan teks asli")
+kotak(kanan, 12.02, 3.55, "Representasi kontekstual", "Metadata, teks asli, dan pengantar AI")
+for x in [tengah, kanan]:
+    panah(korpus, 12.98, x, 12.48)
+    kotak(x, 10.69, 3.55, "Embedding dan pencarian hibrida", "E5 + FAISS, BM25, lalu fusi RRF")
+    panah(x, 11.56, x, 11.15)
+    kotak(x, 9.36, 3.55, "Reranking dengan cross-encoder", "20 kandidat → 5 kutipan teks asli")
+    panah(x, 10.23, x, 9.82)
+    panah(x, 8.90, x, 8.35)
+
+kotak(kiri, 11.36, 3.55, "Tidak menggunakan korpus BTS", "Tanpa embedding atau reranking")
+panah(kiri, 14.32, kiri, 11.82)
+panah(kiri, 10.90, kiri, 8.35)
+kotak(kiri, 7.89, 3.55, "Prompt A", "Pertanyaan saja; tanpa kutipan", warna_kondisi)
+kotak(tengah, 7.89, 3.55, "Prompt B0", "Pertanyaan + 5 kutipan teks asli", warna_kondisi)
+kotak(kanan, 7.89, 3.55, "Prompt B", "Pertanyaan + 5 kutipan teks asli", warna_kondisi)
+for x in [kiri, tengah, kanan]:
+    ax.plot([x, x], [7.43, 7.17], color="#546b80", lw=1.4)
+ax.plot([kiri, kanan], [7.17, 7.17], color="#546b80", lw=1.4)
+panah(tengah, 7.17, tengah, 6.88)
+
+kotak(tengah, 6.42, 5.1, "Inferensi pada setiap kondisi", "GPT-6 Luna, GPT-6.1 Terra, GPT-6 Sol, dan GPT-6 Astra")
+kotak(tengah, 5.13, 5.1, "Audit teknis dan pengulangan", "600 jawaban unik setelah 3 permintaan diulang")
+kotak(tengah, 3.84, 5.1, "Penilaian isi oleh AI", "Identitas model dan kondisi disamarkan")
+kotak(10.6, 3.84, 2.40, "Acuan penilaian", "Kunci telaah dan halaman BTS")
+kotak(tengah, 2.55, 5.1, "Analisis hasil", "Tabel per model dan kondisi; selisih berpasangan")
+kotak(tengah, 1.13, 5.6, "Cakupan analisis Kaggle", "450 jawaban: Luna, Sol, dan Astra (tanpa Terra)", "#fff2d9")
+for y0, y1 in [(5.96, 5.59), (4.67, 4.30), (3.38, 3.01)]:
+    panah(tengah, y0, tengah, y1)
+panah(9.35, 3.84, 8.60, 3.84)
+fig.savefig(OUT / "diagram_alur.png", dpi=160, bbox_inches="tight")
+plt.show()
+# %% md
+## 2 · Preprocessing: dari dua PDF ke potongan bukti
+
+### 2.1 Teks mentah → teks bersih
+
+**Masukan:** cuplikan blok teks yang benar-benar diekstrak dari PDF; dipilih dari halaman bukti peringkat pertama kondisi B untuk soal contoh. **Kode:** `text()` dari `preprocess_corpus.py` menerapkan normalisasi Unicode NFKC dan merapikan spasi serta baris baru. **Keluaran:** cuplikan yang sama setelah dinormalisasi. Notasi `\n`/`\t` ditampilkan agar perubahan format terlihat.
+# %% py
+import unicodedata
+
+# source: preprocess_corpus.py text
+
+cid_contoh = arsip["contexts"]["B"][CONTOH][0][0]["id"]
+doc_contoh, halaman_contoh, _ = cid_contoh.split(":")
+halaman_contoh = int(halaman_contoh[1:])
+raw = next(r["text"] for r in arsip["raw_previews"]
+           if (r["doc"], r["page"]) == (doc_contoh, halaman_contoh))
+bersih = text(raw)
+print(f"Sumber: {doc_contoh}, halaman PDF {halaman_contoh}")
+print("SEBELUM · ekstraksi PDF:\n", repr(raw))
+print("\nSESUDAH · normalisasi:\n", repr(bersih))
+print(f"\nBaris: {len(raw.splitlines())} → {len(bersih.splitlines())}; "
+      f"karakter: {len(raw)} → {len(bersih)}")
+# %% md
+### 2.2 Halaman bersih → potongan ber-ID
+
+Skrip memilih halaman yang diindeks, memisahkan butir `▸`, dan menggabungkan fragmen hingga 150 kata tanpa menyeberangi halaman. Sel ini menampilkan potongan **hasil eksperimen dari halaman yang sama**, bukan memotong ulang cuplikan pendek di atas. ID seperti `BTS:p11:c3` menunjuk dokumen, halaman PDF, dan nomor potongan.
 # %% py
 pages = pd.DataFrame(arsip["pages"])
 chunks = arsip["chunks"]
 by_id = {c["id"]: c for c in chunks}
 assert len(pages) == 65 and len(chunks) == len(by_id) == 366
+assert all(len(c["text"].split()) <= 150 for c in chunks)
 display(pages.groupby("doc").agg(halaman=("page", "size"), diindeks=("indexed", "sum"))
-        .join(pd.DataFrame(chunks).groupby("doc").size().rename("potongan")))
-print(chunks[0]["id"], "→", chunks[0]["text"][:180], "…")
+        .join(pd.DataFrame(chunks).groupby("doc").size().rename("potongan")).rename_axis("dokumen"))
+halaman = pages.loc[pages.doc.eq(doc_contoh) & pages.page.eq(halaman_contoh)].iloc[0]
+potongan = [c for c in chunks if (c["doc"], c["page"]) == (doc_contoh, halaman_contoh)]
+print(f"SEBELUM · halaman bersih ({len(halaman.text.split())} kata):\n", halaman.text[:320], "…")
+display(pd.DataFrame({"id potongan": c["id"], "kata": len(c["text"].split()),
+                      "dipakai pada soal contoh": c["id"] == cid_contoh,
+                      "awal teks": c["text"][:95]} for c in potongan))
+print(f"SESUDAH · contoh potongan {cid_contoh} (utuh):\n", by_id[cid_contoh]["text"])
 # %% md
-**Opsional: verifikasi ekstraksi dari PDF.** Tambahkan kedua PDF asli sebagai input, sediakan `PyMuPDF==1.25.4`, lalu aktifkan `ULANG_PDF`. Sel menggunakan fungsi asli `preprocess_corpus.py` dan membandingkan setiap potongan, bukan hanya jumlahnya.
+### 2.3 Opsional · Jalankan kode ekstraksi lengkap
+
+Tambahkan kedua PDF asli sebagai input, sediakan `PyMuPDF==1.25.4`, lalu aktifkan `ULANG_PDF`. Sel menggunakan `main()` asli dan membandingkan setiap halaman serta potongan dengan arsip, bukan hanya jumlahnya.
 # %% py
 import csv
 import tempfile
-import unicodedata
-
-# source: preprocess_corpus.py text
 
 # source: preprocess_corpus.py main
 
@@ -83,24 +196,46 @@ if ULANG_PDF:
             assert sha(src) == doc["sha256"]
             shutil.copyfile(src, ROOT / "knowledge" / doc["file"])
         main()
+        assert [json.loads(l) for l in (WORK / "pages.jsonl").read_text().splitlines()] == arsip["pages"]
         assert [json.loads(l) for l in (WORK / "chunks.jsonl").read_text().splitlines()] == chunks
+        print("Semua halaman dan potongan identik dengan arsip.")
 # %% md
 ## 3 · Soal dibekukan sebelum model menjawab
 
-Dari 200 draf, 50 soal dipilih dan ditelaah. **Soal** hanya memuat ID dan pertanyaan. **Kunci**, fakta wajib, lokasi bukti, dan keluarga soal disimpan terpisah untuk evaluasi. Tidak ada *train/test split*. Keluarga soal dipakai kembali saat mengestimasi ketidakpastian.
+Dari 200 draf, 50 soal dipilih dan ditelaah. Sel ini memperlihatkan artefak sebelum dan sesudah pembekuan; tidak mengulang telaah manusia. **Soal** hanya memuat ID dan pertanyaan. **Kunci**, fakta wajib, lokasi bukti, dan keluarga soal disimpan terpisah untuk evaluasi. Tidak ada *train/test split*.
 # %% py
 soal = {q["id"]: q["pertanyaan"] for q in arsip["questions"]}
 kunci = pd.DataFrame(arsip["keys"]).set_index("id")
 assert len(soal) == 50 and set(soal) == set(kunci.index)
 assert all(set(q) == {"id", "pertanyaan"} for q in arsip["questions"])
+draft = next(r for r in arsip["drafts"] if r["id"] == CONTOH)
+print("SEBELUM · pertanyaan draf:", draft["pertanyaan"])
+print("SEBELUM · pokok jawaban draf AI:", draft["pokok_draf_AI"])
+print("SESUDAH · rekaman untuk model:", {"id": CONTOH, "pertanyaan": soal[CONTOH]})
+print("SESUDAH · kunci khusus penilai:", kunci.loc[CONTOH, "jawaban_acuan"])
+print("Lokasi bukti:", kunci.loc[CONTOH, "lokasi_pdf"])
 display(kunci["tipe"].value_counts().rename("jumlah_soal").to_frame())
-print("Keluarga:", kunci.keluarga.nunique(), "\n", CONTOH, soal[CONTOH])
+print("Keluarga soal:", kunci.keluarga.nunique())
 # %% md
 ## 4 · Indeks, embedding, dan reranking
 
-**A** tidak mencari bukti. **B0** mengindeks metadata dan teks asli; **B** menambahkan satu kalimat pengantar yang dibuat Luna ke representasi indeks. Pengantar itu bukan sumber klinis. Keduanya memakai `intfloat/multilingual-e5-small` (`query:`/`passage:`, mean pooling dengan mask, normalisasi L2, lalu FAISS inner product) dan BM25 untuk kata kunci. **RRF** menggabungkan urutan kedua pencari; **cross-encoder** `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` menilai kembali pasangan *(pertanyaan, teks asli)*. Lima potongan terbaik menjadi konteks bersama untuk semua model dalam kondisi tersebut.
+### 4.1 Sebelum/sesudah pengayaan indeks
 
-Sel berikut menghitung ulang RRF dan pemilihan top-5 untuk **seluruh 100 pencarian** dari daftar kandidat dan skor model yang tersimpan. Itu berbeda dari menjalankan ulang encoder.
+**A** tidak mencari bukti. **B0** mengindeks metadata dan teks asli. **B** menambahkan satu kalimat pengantar yang dibuat Luna ke representasi indeks. Lihat perbedaan **untuk potongan yang sama**. Pengantar tidak diteruskan ke model penjawab.
+# %% py
+# source: hybrid_retrieval.py raw_representation
+
+asli = raw_representation(by_id[cid_contoh])
+pengantar = arsip["intros"][cid_contoh]
+diperkaya = pengantar + "\n" + asli
+print("B0 · representasi sebelum pengayaan:\n", asli[:300], "…")
+print("\nB · representasi setelah pengayaan:\n", diperkaya[:len(pengantar) + 301], "…")
+# %% md
+### 4.2 Kandidat awal → top-5 setelah reranking
+
+Kedua indeks memakai `intfloat/multilingual-e5-small` (`query:`/`passage:`, mean pooling dengan mask, normalisasi L2, lalu FAISS inner product) untuk pencarian semantik dan BM25 untuk kata kunci. **RRF** menggabungkan kedua urutan menjadi 20 kandidat. **Cross-encoder** `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` menilai kembali pasangan *(pertanyaan, teks asli)*. Lima potongan terbaik menjadi konteks bersama untuk semua model dalam kondisi tersebut.
+
+Sel berikut menghitung ulang RRF dan memilih top-5 untuk **seluruh 100 pencarian** dari daftar kandidat dan skor model yang tersimpan. Kolom `RRF sebelum` dan `setelah reranking` menunjukkan urutan ID yang berbeda tahap; satu baris membandingkan **posisi**, bukan menjodohkan dua potongan.
 # %% py
 urutan = {c["id"]: i for i, c in enumerate(chunks)}
 konteks = arsip["contexts"]
@@ -119,12 +254,19 @@ for kondisi, per_soal in konteks.items():
     for kutipan, trace in per_soal.values():
         assert pilih_bukti(trace) == [c["id"] for c in kutipan]
         assert len(kutipan) == 5 and all(c["text"] == by_id[c["id"]]["text"] for c in kutipan)
-display(pd.DataFrame({a: pilih_bukti(konteks[a][CONTOH][1]) for a in ["B0", "B"]},
-                     index=range(1, 6)).rename_axis("peringkat"))
-cid = konteks["B"][CONTOH][0][0]["id"]
-print("Pengantar indeks B:", arsip["intros"][cid], "\nTeks untuk penjawab:", by_id[cid]["text"][:220])
+papan = {}
+for a in ["B0", "B"]:
+    _, trace = konteks[a][CONTOH]
+    papan[f"{a}: E5 awal"] = trace["dense"][:5]
+    papan[f"{a}: BM25 awal"] = trace["bm25"][:5]
+    papan[f"{a}: RRF sebelum"] = trace["rrf"][:5]
+    papan[f"{a}: setelah reranking"] = pilih_bukti(trace)
+display(pd.DataFrame(papan, index=range(1, 6)).rename_axis("peringkat"))
+print("Teks asli yang masuk ke prompt B (awal potongan pertama):\n", by_id[cid_contoh]["text"][:220], "…")
 # %% md
-**Opsional: jalankan embedding dan reranker sungguhan.** Pasang modul `onnxruntime`, `tokenizers`, `faiss-cpu`, `rank-bm25`; lampirkan berkas bobot dan tokenizer dengan struktur `e5/` dan `rerank/` dari `experiments/download_models.sh`. Isi `MODEL_DIR` bila perlu. Implementasi di bawah berasal dari `hybrid_retrieval.py`. Indeks dan cache baru ditulis di direktori kerja. Kemungkinan perbedaan runtime CPU/ONNX ditampilkan sebagai perbedaan ID, bukan dianggap sebagai keluaran publikasi asli.
+### 4.3 Opsional · Jalankan ulang encoder dan reranker
+
+Pasang modul `onnxruntime`, `tokenizers`, `faiss-cpu`, `rank-bm25`; lampirkan berkas bobot dan tokenizer dengan struktur `e5/` dan `rerank/` dari `experiments/download_models.sh`. Isi `MODEL_DIR` bila perlu. Implementasi di bawah berasal dari `hybrid_retrieval.py`. Indeks dan cache baru ditulis di direktori kerja. Kemungkinan perbedaan runtime CPU/ONNX ditampilkan sebagai perbedaan ID, bukan dianggap sebagai keluaran publikasi asli.
 # %% py
 from hashlib import sha256
 
@@ -133,8 +275,6 @@ from hashlib import sha256
 # source: hybrid_retrieval.py Encoder
 
 # source: hybrid_retrieval.py tokenize
-
-# source: hybrid_retrieval.py raw_representation
 
 # source: hybrid_retrieval.py Index
 # %% py
@@ -163,6 +303,8 @@ if ULANG_RETRIEVAL:
 # %% md
 ## 5 · Inferensi: apa yang dilihat model?
 
+### 5.1 Pertanyaan → prompt
+
 Semua model dalam satu soal/kondisi mendapat masukan yang sama. A hanya berisi pertanyaan; pada B0/B instruksi meminta sitasi dan mengizinkan model menyatakan bukti tidak cukup. **Skor reranker tidak menentukan penolakan otomatis.** Fungsi pembentuk pesan di bawah sama dengan kode eksperimen; tidak menerima kunci jawaban.
 # %% py
 SYSTEM = arsip["system"]
@@ -173,12 +315,29 @@ def prompt(qid, arm):
     ctx = [] if arm == "A" else konteks[arm][qid][0]
     return messages(arm, soal[qid], ctx)
 
+def cuplikan(s, batas=320):
+    return s if len(s) <= batas else s[:batas] + " …"
+
 for a in KONDISI:
-    msg = prompt(CONTOH, a)
-    print(a, [m["role"] for m in msg], "—", len(msg[-1]["content"]), "karakter pada pesan user")
-print("Instruksi untuk B0/B:", SYSTEM)
+    pesan = prompt(CONTOH, a)
+    isi = pesan[-1]["content"]
+    print(f"{a} · role: {[m['role'] for m in pesan]} · pesan user: {len(isi)} karakter")
+    print(cuplikan(isi), "\n")
+print("Instruksi sistem khusus B0/B:", SYSTEM)
 # %% md
-**Opsional: satu inferensi baru**, bukan pengganti arsip. Aktifkan internet, beri notebook akses ke Kaggle Secrets `BACKUP_CHAT_BASE_URL` dan `BACKUP_CHAT_API_KEY` milik endpoint yang menyediakan alias tersebut, lalu aktifkan `DEMO_API`. Ini mengirim satu permintaan berbayar menurut tarif penyedia. Suhu 0 dan seed 17 tidak menjamin keluaran identik antarwaktu.
+### 5.2 Prompt → cuplikan jawaban historis
+
+Ini jawaban aktual untuk satu soal dan satu model (Luna); bukan jawaban baru. Bandingkan A, B0, dan B dengan prompt di atas.
+# %% py
+attempt = pd.DataFrame(arsip["attempts"])
+contoh_luna = (attempt.loc[attempt.id.eq(CONTOH) & attempt.model.eq(MODEL[0]) & attempt.status.eq("ok")]
+               .set_index("arm").loc[KONDISI])
+for a, row in contoh_luna.iterrows():
+    print(f"{a} · {cuplikan(row.response, 450)}\n")
+# %% md
+### 5.3 Opsional · Satu inferensi baru
+
+Bukan pengganti arsip. Aktifkan internet, beri notebook akses ke Kaggle Secrets `BACKUP_CHAT_BASE_URL` dan `BACKUP_CHAT_API_KEY` milik endpoint yang menyediakan alias tersebut, lalu aktifkan `DEMO_API`. Ini mengirim satu permintaan berbayar menurut tarif penyedia. Suhu 0 dan seed 17 tidak menjamin keluaran identik antarwaktu.
 # %% py
 if DEMO_API:
     import os
@@ -198,8 +357,9 @@ if DEMO_API:
 ## 6 · Audit jawaban dan buka label setelah penilaian
 
 Arsip lengkap awalnya memuat empat varian. Input ini hanya memuat tiga alias generasi 6 yang sebanding. Dua kegagalan teknis pada subset ini diulang. *Timeout* tidak berarti *abstain*. Penilai Astra putaran kedua melihat respons yang dianonimkan, kunci, dan bukti BTS; nama model dan kondisi dibuka setelah label dikunci. Di sini kita menggabungkan arsip itu kembali dan memeriksa bahwa pasangan soal–model–kondisi lengkap.
+# %% md
+### 6.1 Percobaan awal → jawaban siap dinilai
 # %% py
-attempt = pd.DataFrame(arsip["attempts"])
 display(pd.crosstab(attempt.ulangan, attempt.status))
 key = ["id", "model", "arm"]
 ok = attempt.loc[attempt.status.eq("ok"), key + ["response"]]
@@ -209,7 +369,13 @@ assert ok.response.str.strip().ne("").all()
 gagal = attempt.loc[attempt.status.ne("ok"), key]
 ulang = attempt.loc[attempt.ulangan & attempt.status.eq("ok"), key]
 assert sorted(gagal.to_records(index=False).tolist()) == sorted(ulang.to_records(index=False).tolist())
+display(attempt.merge(gagal, on=key)[key + ["ulangan", "status"]].sort_values(key + ["ulangan"]))
+print(f"{len(attempt)} percobaan → {len(ok)} jawaban sukses; kegagalan teknis tidak dinilai.")
+# %% md
+### 6.2 Label anonim → baris evaluasi
 
+Cuplikan pertama memperlihatkan label tanpa identitas model/kondisi. Cuplikan kedua memperlihatkan baris yang sama setelah digabung dengan pemetaan. Aturan untuk metrik halusinasi: `max(b, u)`, yaitu `1` jika salah satu dari kedua jenis klaim bermasalah terdeteksi.
+# %% py
 labels = pd.DataFrame(arsip["labels"])
 peta = pd.DataFrame(arsip["mapping"])
 assert len(labels) == len(peta) == len(ok) and set(labels.kode) == set(peta.kode)
@@ -223,10 +389,15 @@ data["halusinasi"] = data[["b", "u"]].max(axis=1)
 data["inti_benar"] = data.inti.eq("benar").astype(int)
 data["menolak"] = data.inti.eq("abstain").astype(int)
 data["keluarga"] = data.id.map(kunci.keluarga)
+baris = data.loc[data.id.eq(CONTOH) & data.model.eq(MODEL[0])].set_index("arm").loc[KONDISI].reset_index()
+print("SEBELUM · label anonim (tanpa nama model dan kondisi):")
+display(labels.loc[labels.kode.isin(baris.kode), ["kode", "b", "u", "inti", "ragu"]])
+print("SESUDAH · identitas dibuka dan metrik dihitung:")
+display(baris[["kode", "id", "model", "arm", "b", "u", "halusinasi", "inti_benar", "menolak"]])
 # %% md
 ## 7 · Hasil: halusinasi, ketepatan inti, dan penolakan
 
-Satu jawaban ditandai berhalusinasi bila ada klaim bertentangan (`b`) **atau** aturan yang diatribusikan ke BTS tanpa dukungan (`u`). Menolak mengambil kesimpulan dapat bebas halusinasi tetapi tidak benar pada intinya. Karena itu ketiga metrik ditampilkan terpisah, dengan penyebutnya.
+**Masukan:** 450 baris evaluasi seperti contoh di atas. **Kode:** `groupby()` menjumlahkan indikator dan membaginya dengan jumlah jawaban. **Keluaran:** tabel per model, tabel gabungan, dan grafik. Menolak mengambil kesimpulan dapat bebas halusinasi tetapi tidak benar pada intinya, sehingga ketiganya ditampilkan terpisah.
 # %% py
 def ringkas(by):
     t = data.groupby(by).agg(n=("id", "size"), halusinasi=("halusinasi", "sum"),
@@ -269,6 +440,32 @@ ci = pd.DataFrame([kontras(m,t,r) for m in MODEL for t,r in [("B","A"),("B0","A"
                   columns=["model","kontras","pasangan","keluarga","selisih_pp","ik95_bawah","ik95_atas"])
 display(ci.round(2))
 # %% md
+### Interpretasi per model: Luna, Sol, dan Astra
+
+Tabel berikut membandingkan **50 soal yang sama** untuk setiap model. Urutan angkanya adalah **A (tanpa RAG) → B0 (RAG biasa) → B (Contextual RAG)**. Selisih negatif untuk halusinasi berarti berkurang; IK 95% diambil dari analisis berpasangan di atas.
+# %% py
+def alur(model, metrik):
+    tabel = per_model.loc[model].loc[KONDISI]
+    return " → ".join(f"{n}/{d}" for n, d in zip(tabel[metrik], tabel.n))
+
+b_vs_a = ci.loc[ci.kontras.eq("B−A")].set_index("model")
+interpretasi = pd.DataFrame([
+    {"Model": m.rsplit("-", 1)[-1].title(),
+     "Halusinasi (A → B0 → B)": alur(m, "halusinasi"),
+     "Inti benar (A → B0 → B)": alur(m, "inti_benar"),
+     "Selisih halusinasi B−A (poin persentase)": b_vs_a.loc[m, "selisih_pp"],
+     "IK 95% B−A (poin persentase)":
+         f'{b_vs_a.loc[m, "ik95_bawah"]:.1f} s.d. {b_vs_a.loc[m, "ik95_atas"]:.1f}'}
+    for m in MODEL
+]).set_index("Model")
+display(interpretasi)
+# %% md
+- **Luna:** manfaat yang teramati paling besar. Halusinasi turun dari **12/50 menjadi 1/50** (−22 poin persentase), dan ketepatan inti naik dari **28/50 menjadi 45/50**. Pola yang sama terlihat dengan RAG biasa.
+- **Sol:** halusinasi turun dari **7/50 menjadi 0/50** (−14 poin persentase), dan ketepatan inti naik dari **39/50 menjadi 47/50** dengan Contextual RAG.
+- **Astra:** tanpa RAG, halusinasi sudah jarang (**3/50**) dan jawaban dengan inti benar sudah tinggi (**46/50**). Dengan Contextual RAG hasilnya **0/50** dan **47/50**. Perbaikan yang teramati lebih kecil (−6 poin persentase untuk halusinasi) dan IK 95% masih mencakup nol. Ini **bukan** bukti bahwa RAG tidak berpengaruh pada Astra.
+
+**Yang didukung data:** menambahkan RAG berkaitan dengan penurunan halusinasi pada kumpulan soal ini, dengan perbaikan teramati terbesar pada Luna. RAG biasa dan Contextual RAG menghasilkan **jumlah** halusinasi yang sama pada setiap model; ini tidak membuktikan bahwa kedua metode setara atau bahwa pengayaan konteks lebih baik. Perbedaan antarmodel bersifat deskriptif, bukan pengujian apakah semua model *entry-level* lebih terbantu. Penilaian ini dilakukan oleh AI, bukan klinisi independen.
+# %% md
 ## 8 · Telusuri satu kasus dari kutipan ke label
 
 Untuk N051, 120 → 150 mm³ berarti kenaikan tepat 25%. Perbedaan antara **≥25%** dan **>25%** mengubah kesimpulan. Periksa kutipan, respons asli, label, dan komentar penilai sendiri. Mengganti `CONTOH` di bagian 1 mengubah tabel di bawah tanpa mengubah ringkasan eksperimen.
@@ -287,7 +484,8 @@ Pada 50 soal ini, jawaban yang ditandai berhalusinasi turun dari **22/150** tanp
 assert total.halusinasi.tolist() == [22,1,1] and total.inti_benar.tolist() == [113,137,139]
 assert total.menolak.tolist() == [4,8,6] and total.perlu_telaah.sum() == 21
 for filename, frame in [("per_model", per_model), ("per_kondisi", total),
-                        ("kontras_berpasangan", ci.set_index(["model","kontras"])), ("contoh", kasus)]:
+                         ("kontras_berpasangan", ci.set_index(["model","kontras"])),
+                         ("interpretasi_per_model", interpretasi), ("contoh", kasus)]:
     frame.to_csv(OUT / f"{filename}.csv")
 print("Tersimpan:", ", ".join(p.name for p in sorted(OUT.iterdir()) if p.is_file()))
 # %% md

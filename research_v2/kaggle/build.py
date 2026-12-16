@@ -4,7 +4,9 @@ import ast
 import csv
 import hashlib
 import json
+import os
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -37,7 +39,28 @@ def select(row, *keys):
     return {k: row[k] for k in keys}
 
 
+def raw_previews(documents):
+    """Ambil cuplikan per halaman dari PDF asli, bukan dari teks yang sudah bersih."""
+    import fitz
+
+    previews = []
+    for doc in documents:
+        with fitz.open(ROOT / "knowledge" / doc["file"]) as pdf:
+            for n, page in enumerate(pdf, 1):
+                for block in page.get_text("blocks"):
+                    if block[6] == 0 and block[4].strip():
+                        previews.append(dict(doc=doc["doc"], page=n, text=block[4][:400]))
+                        break
+    return previews
+
+
 def bundle():
+    sys.path.insert(0, str(ROOT / "experiments"))
+    try:
+        from prepare_evaluation_dataset import drafts
+    finally:
+        sys.path.pop(0)
+
     frozen = ROOT / "data/frozen"
     lock = load(frozen / "manifest.json")
     for name, checksum in lock["sha256"].items():
@@ -58,9 +81,14 @@ def bundle():
     intros = [load(p) for p in (ROOT / "work/enrichment").glob("*.json")]
     enrichment = {r["id"]: r["response"] for r in intros}
     assert len(enrichment) == len(chunks) == 366 and set(enrichment) == {c["id"] for c in chunks}
-    return dict(format="bts-gpt6-rag/v1", documents=load(ROOT / "data/manifest.json"),
-                pages=jsonl(ROOT / "work/pages.jsonl"), chunks=chunks, intros=enrichment,
-                questions=load(frozen / "soal.json"),
+    documents = load(ROOT / "data/manifest.json")
+    questions = load(frozen / "soal.json")
+    selected_drafts = drafts()
+    assert {r["id"] for r in selected_drafts} == {r["id"] for r in questions}
+    return dict(format="bts-gpt6-rag/v2", documents=documents,
+                 pages=jsonl(ROOT / "work/pages.jsonl"), raw_previews=raw_previews(documents),
+                 chunks=chunks, intros=enrichment, drafts=selected_drafts,
+                 questions=questions,
                 keys=[select(r, "id", "pertanyaan", "tipe", "keluarga", "jawaban_acuan", "fakta_wajib",
                              "lokasi_pdf", "grup_bukti") for r in load(frozen / "kunci.json")],
                 contexts={"B0": load(RUN / "contexts_B0.json"),
@@ -95,12 +123,24 @@ def notebook():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owner", help="Username Kaggle untuk metadata unggah privat")
+    parser.add_argument("--execute", action="store_true", help="Simpan output Run All lokal di notebook")
     args = parser.parse_args()
     k, d = HERE / "kernel", HERE / "dataset"
     for directory in [k, d]:
         directory.mkdir(exist_ok=True)
+    nb = notebook()
     write(d / "arsip_bts_gpt6.json", bundle())
-    write(k / "evaluasi_rag.ipynb", notebook(), 1)
+    if args.execute:
+        import nbformat
+        from nbclient import NotebookClient
+
+        document = nbformat.reads(json.dumps(nb), as_version=4)
+        executed = NotebookClient(document, timeout=180, record_timing=False,
+                                  resources={"metadata": {"path": str(k)}}).execute(
+            env={**os.environ, "MPLBACKEND": "module://matplotlib_inline.backend_inline"}
+        )
+        nb = json.loads(nbformat.writes(executed))
+    write(k / "evaluasi_rag.ipynb", nb, 1)
     if args.owner:
         if not re.fullmatch(r"[A-Za-z0-9_-]+", args.owner):
             parser.error("Username Kaggle tidak valid")
